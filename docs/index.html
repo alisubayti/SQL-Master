@@ -76,11 +76,14 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 .ht.show{display:block}
 .sb{background:#1a3a1a;border:1px solid #3fb950;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:0.82em;display:none}
 .sb.show{display:block}
-.sb code{color:#7ee787;white-space:pre-wrap;word-break:break-all}
+.sb code{color:#7ee787;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
 
 /* Progress bar */
-.pb{margin:8px 0;height:6px;background:#21262d;border-radius:3px;overflow:hidden}
+.pb{margin:8px 0 4px;height:6px;background:#21262d;border-radius:3px;overflow:hidden}
 .pb>div{height:100%;background:linear-gradient(90deg,#3fb950,#58a6ff);border-radius:3px;transition:width .3s}
+.pmeta{display:flex;justify-content:space-between;align-items:center;font-size:0.78em;color:#8b949e;margin-bottom:12px}
+.pmeta button{background:none;border:none;color:#8b949e;cursor:pointer;font-size:1em;padding:0;text-decoration:underline;text-underline-offset:2px}
+.pmeta button:hover{color:#f85149}
 
 /* Loading */
 #loading{display:flex;align-items:center;justify-content:center;min-height:200px;color:#8b949e}
@@ -102,6 +105,7 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 
     <!-- Progress bar -->
     <div class="pb"><div id="progFill" style="width:0%"></div></div>
+    <div class="pmeta"><span id="progText">0 / 0 solved</span><button id="resetBtn" title="Clear all solved progress">Reset progress</button></div>
 
     <!-- Level selection -->
     <div class="ls" id="levelList"></div>
@@ -289,7 +293,9 @@ function showProblem() {
   const header = document.getElementById('probHeader');
   header.innerHTML = `<div class="desc">${p.desc}</div>`;
 
-  document.getElementById('sqlInput').value = '';
+  const sqlInput = document.getElementById('sqlInput');
+  sqlInput.value = '';
+  sqlInput.focus();
   document.getElementById('resultBox').innerHTML = '';
   document.getElementById('hintBox').className = 'ht';
   document.getElementById('hintBox').textContent = p.hint || '';
@@ -453,8 +459,20 @@ function nextProblem() {
 // PROGRESS
 // ═══════════════════════════════════════
 function updateProgress() {
-  const pct = PROBLEMS.length ? Math.round(solved.size / PROBLEMS.length * 100) : 0;
+  const total = PROBLEMS.length;
+  const pct = total ? Math.round(solved.size / total * 100) : 0;
   document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progText').textContent = `${solved.size} / ${total} solved`;
+}
+
+function resetProgress() {
+  if (!solved.size) return;
+  if (!confirm(`Clear all ${solved.size} solved problems? This cannot be undone.`)) return;
+  solved = new Set();
+  localStorage.removeItem('sql_master_solved');
+  updateProgress();
+  renderLevels();
+  if (currentLevel !== null) renderProbGrid();
 }
 
 // ═══════════════════════════════════════
@@ -463,6 +481,13 @@ function updateProgress() {
 document.addEventListener('DOMContentLoaded', () => {
   const input = document.getElementById('sqlInput');
   input.addEventListener('keydown', function(e) {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const start = this.selectionStart, end = this.selectionEnd;
+      this.value = this.value.slice(0, start) + '  ' + this.value.slice(end);
+      this.setSelectionRange(start + 2, start + 2);
+      return;
+    }
     if (e.key === '"' || e.key === "'") {
       const start = this.selectionStart;
       const end = this.selectionEnd;
@@ -495,6 +520,7 @@ document.getElementById('nextBtn').onclick = nextProblem;
 document.getElementById('hintBtn').onclick = () => document.getElementById('hintBox').classList.toggle('show');
 document.getElementById('solutionBtn').onclick = () => document.getElementById('solutionBox').classList.toggle('show');
 document.getElementById('homeBtn').onclick = goHome;
+document.getElementById('resetBtn').onclick = resetProgress;
 document.getElementById('schemaToggle').onclick = () => document.getElementById('schemaWrap').classList.toggle('closed');
 </script>
 </body>

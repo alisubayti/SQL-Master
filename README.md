@@ -36,10 +36,9 @@ Each level ramps from a gentle introduction of the concept to problems that comb
 - **Runs entirely in your browser** — real SQLite via WebAssembly, no backend, nothing to install
 - **Instant grading** — your query's output is compared against the expected result
 - **Hints & solutions** — toggle them when you want them, ignore them when you don't
-- **Jump to any problem** — grid view, no clicking through one at a time
-- **Concept filters** — drill into JOINs, GROUP BY, subqueries, and more within a level
-- **Progress saved locally** — your solved problems persist between sessions
-- **Quality-of-life touches** — auto-paired quotes, optional autocomplete
+- **Jump to any problem** — grid view shows every problem in a level at a glance, colour-coded by solved state
+- **Progress saved locally** — your solved problems persist between sessions, with a one-click reset
+- **Quality-of-life touches** — auto-paired quotes, Tab-to-indent, `Ctrl`/`Cmd`+`Enter` to run, collapsible schema viewer
 
 ## How the grading works
 

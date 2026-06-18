@@ -1,14 +1,26 @@
 {
-  "name": "sql-game-static",
+  "name": "sql-master",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Browser-based SQL course — 277 hands-on problems across 10 levels, graded instantly against a real SQLite engine compiled to WebAssembly.",
+  "homepage": "https://alisubayti.github.io/SQL-Master/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alisubayti/SQL-Master.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Ali Subayti",
+  "license": "MIT",
+  "keywords": [
+    "sql",
+    "sqlite",
+    "learning",
+    "education",
+    "sql.js",
+    "webassembly"
+  ],
+  "scripts": {
+    "start": "python3 -m http.server 8000 --directory docs",
+    "verify": "python3 verify_parity.py"
+  },
   "dependencies": {
     "sql.js": "^1.14.1"
   }
