@@ -179,7 +179,7 @@
   "seq": 12,
   "ordered": true,
   "title": "Top 3 Salaries",
-  "desc": "Show the top 3 highest paid employees \u2014 display their name and salary only.",
+  "desc": "Show the top 3 highest paid employees — display their name and salary only.",
   "concepts": [
    "SELECT",
    "ORDER BY",
@@ -239,7 +239,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT, department TEXT,\n  salary INTEGER, hire_date TEXT, city TEXT);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
   "solution": "SELECT * FROM employees WHERE department IN ('Sales', 'HR')",
-  "hint": "IN checks against any value in a list: IN ('Sales', 'HR'). Note: IN is case-sensitive \u2014 'Sales' matches 'Sales' but not 'sales'."
+  "hint": "IN checks against any value in a list: IN ('Sales', 'HR'). Note: IN is case-sensitive — 'Sales' matches 'Sales' but not 'sales'."
  },
  {
   "id": 106,
@@ -307,7 +307,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT, department TEXT,\n  salary INTEGER, hire_date TEXT, city TEXT);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
   "solution": "SELECT * FROM employees WHERE name LIKE '%e'",
-  "hint": "LIKE '%e' matches any string ending with 'e'. This is a trailing wildcard \u2014 contrast with leading wildcards like 'A%' which match strings starting with a letter. Alice, Charlie, Eve, and Grace all end with 'e'."
+  "hint": "LIKE '%e' matches any string ending with 'e'. This is a trailing wildcard — contrast with leading wildcards like 'A%' which match strings starting with a letter. Alice, Charlie, Eve, and Grace all end with 'e'."
  },
  {
   "id": 110,
@@ -375,7 +375,7 @@
   "schema": "CREATE TABLE products (\n  id INTEGER PRIMARY KEY, name TEXT, category TEXT,\n  price REAL, stock INTEGER);",
   "data": "INSERT INTO products VALUES\n  (1,'Wireless Mouse','Electronics',29.99,150),\n  (2,'Mechanical Keyboard','Electronics',89.99,75),\n  (3,'USB-C Hub','Electronics',45.00,200),\n  (4,'Desk Lamp','Furniture',35.50,60),\n  (5,'Ergonomic Chair','Furniture',299.99,25),\n  (6,'Notebook Set','Stationery',12.99,500),\n  (7,'Whiteboard Markers','Stationery',8.99,300),\n  (8,'Monitor Stand','Furniture',55.00,90),\n  (9,'Webcam HD','Electronics',79.99,45),\n  (10,'Stapler','Stationery',6.50,180);",
   "solution": "SELECT * FROM products WHERE category != 'Electronics'",
-  "hint": "!= also means 'not equal to' \u2014 same as <>."
+  "hint": "!= also means 'not equal to' — same as <>."
  },
  {
   "id": 114,
@@ -512,7 +512,7 @@
   "schema": "CREATE TABLE products (\n  id INTEGER PRIMARY KEY, name TEXT, category TEXT,\n  price REAL, stock INTEGER);",
   "data": "INSERT INTO products VALUES\n  (1,'Wireless Mouse','Electronics',29.99,150),\n  (2,'Mechanical Keyboard','Electronics',89.99,75),\n  (3,'USB-C Hub','Electronics',45.00,200),\n  (4,'Desk Lamp','Furniture',35.50,60),\n  (5,'Ergonomic Chair','Furniture',299.99,25),\n  (6,'Notebook Set','Stationery',12.99,500),\n  (7,'Whiteboard Markers','Stationery',8.99,300),\n  (8,'Monitor Stand','Furniture',55.00,90),\n  (9,'Webcam HD','Electronics',79.99,45),\n  (10,'Stapler','Stationery',6.50,180);",
   "solution": "SELECT * FROM products WHERE price < 10 OR category = 'Stationery'",
-  "hint": "OR can combine filters on different columns \u2014 try price < 10 or Stationery items."
+  "hint": "OR can combine filters on different columns — try price < 10 or Stationery items."
  },
  {
   "id": 122,
@@ -706,7 +706,7 @@
   "seq": 11,
   "ordered": true,
   "title": "Bottom 3 Earners",
-  "desc": "Show the 3 lowest-paid employees \u2014 display their name and salary only.",
+  "desc": "Show the 3 lowest-paid employees — display their name and salary only.",
   "concepts": [
    "SELECT",
    "ORDER BY",
@@ -774,7 +774,7 @@
   "seq": 15,
   "ordered": false,
   "title": "Safe Budget",
-  "desc": "Show each task description and its effective hours budget, treating missing budgets as 0.",
+  "desc": "Show each task description and its effective hours budget, treating missing budgets as 0. Alias the column as <code>effective_budget</code>.",
   "concepts": [
    "SELECT",
    "COALESCE"
@@ -824,7 +824,7 @@
   "seq": 18,
   "ordered": false,
   "title": "The Wrong Way",
-  "desc": "Find tasks where assignee_id is NULL. The hint shows why = NULL fails \u2014 always use IS NULL.",
+  "desc": "Find tasks where assignee_id is NULL. The hint shows why = NULL fails — always use IS NULL.",
   "concepts": [
    "SELECT",
    "WHERE",
@@ -833,7 +833,7 @@
   "schema": "CREATE TABLE assigned_tasks (\n  id INTEGER PRIMARY KEY, description TEXT NOT NULL,\n  assignee_id INTEGER, hours_budget REAL,\n  completed INTEGER NOT NULL DEFAULT 0);",
   "data": "INSERT INTO assigned_tasks VALUES\n  (1,'Update login page',3,8.0,0),\n  (2,'Fix API bug',1,4.0,1),\n  (3,'Write tests',NULL,NULL,0),\n  (4,'Refactor auth',6,12.0,0),\n  (5,'Design review',2,NULL,1),\n  (6,'Deploy v2',NULL,16.0,0),\n  (7,'Performance audit',9,6.0,0),\n  (8,'Code review',NULL,NULL,1),\n  (9,'Server migration',6,20.0,0),\n  (10,'Documentation',5,NULL,1);",
   "solution": "SELECT * FROM assigned_tasks WHERE assignee_id IS NULL",
-  "hint": "NULL is not a value \u2014 it means 'unknown'. Comparisons like = NULL always return false/unknown. Always use IS NULL."
+  "hint": "NULL is not a value — it means 'unknown'. Comparisons like = NULL always return false/unknown. Always use IS NULL."
  },
  {
   "id": 218,
@@ -979,7 +979,7 @@
   "seq": 2,
   "ordered": false,
   "title": "Unique Departments",
-  "desc": "Count how many unique departments exist across the company.",
+  "desc": "Count how many unique departments exist across the company. Alias the column as <code>dept_count</code>.",
   "concepts": [
    "COUNT",
    "DISTINCT"
@@ -995,7 +995,7 @@
   "seq": 3,
   "ordered": false,
   "title": "Average Salary",
-  "desc": "Calculate the average salary across all employees, rounded to 2 decimal places.",
+  "desc": "Calculate the average salary across all employees, rounded to 2 decimal places. Alias the column as <code>avg_salary</code>.",
   "concepts": [
    "AVG"
   ],
@@ -1010,7 +1010,7 @@
   "seq": 4,
   "ordered": false,
   "title": "Highest Salary",
-  "desc": "Find the maximum salary paid to any employee.",
+  "desc": "Find the maximum salary paid to any employee. Alias the column as <code>max_salary</code>.",
   "concepts": [
    "MAX"
   ],
@@ -1025,7 +1025,7 @@
   "seq": 5,
   "ordered": false,
   "title": "Lowest Salary",
-  "desc": "Find the minimum salary paid to any employee.",
+  "desc": "Find the minimum salary paid to any employee. Alias the column as <code>min_salary</code>.",
   "concepts": [
    "MIN"
   ],
@@ -1040,7 +1040,7 @@
   "seq": 6,
   "ordered": false,
   "title": "Total Payroll",
-  "desc": "Calculate the total salary cost across all employees.",
+  "desc": "Calculate the total salary cost across all employees. Alias the column as <code>total_payroll</code>.",
   "concepts": [
    "SUM"
   ],
@@ -1071,7 +1071,7 @@
   "seq": 8,
   "ordered": false,
   "title": "Average Salary per Department",
-  "desc": "Calculate the average salary within each department, rounded to 2 decimal places.",
+  "desc": "Calculate the average salary within each department, rounded to 2 decimal places. Alias the column as <code>avg_salary</code>.",
   "concepts": [
    "AVG",
    "GROUP BY"
@@ -1087,7 +1087,7 @@
   "seq": 9,
   "ordered": false,
   "title": "Top Salary per Department",
-  "desc": "Find the highest salary in each department.",
+  "desc": "Find the highest salary in each department. Alias the column as <code>max_salary</code>.",
   "concepts": [
    "MAX",
    "GROUP BY"
@@ -1103,7 +1103,7 @@
   "seq": 10,
   "ordered": false,
   "title": "Bottom Salary per Department",
-  "desc": "Find the lowest salary in each department.",
+  "desc": "Find the lowest salary in each department. Alias the column as <code>min_salary</code>.",
   "concepts": [
    "MIN",
    "GROUP BY"
@@ -1119,7 +1119,7 @@
   "seq": 11,
   "ordered": false,
   "title": "Department Payroll",
-  "desc": "Calculate the total salary paid per department.",
+  "desc": "Calculate the total salary paid per department. Alias the column as <code>payroll</code>.",
   "concepts": [
    "SUM",
    "GROUP BY"
@@ -1135,7 +1135,7 @@
   "seq": 12,
   "ordered": false,
   "title": "Multiple Stats per Department",
-  "desc": "Show each department's employee count, total payroll, and average salary (rounded to 2 decimal places) in one query.",
+  "desc": "Show each department's employee count, total payroll, and average salary (rounded to 2 decimal places) in one query. Alias the column as <code>avg_salary</code>.",
   "concepts": [
    "COUNT",
    "SUM",
@@ -1153,7 +1153,7 @@
   "seq": 13,
   "ordered": true,
   "title": "Rank Departments by Average Salary",
-  "desc": "List each department with its average salary (rounded to 2 decimal places), sorted from highest average to lowest.",
+  "desc": "List each department with its average salary (rounded to 2 decimal places), sorted from highest average to lowest. Alias the column as <code>avg_salary</code>.",
   "concepts": [
    "AVG",
    "GROUP BY",
@@ -1171,7 +1171,7 @@
   "seq": 14,
   "ordered": true,
   "title": "Highest Paid Department",
-  "desc": "Find the department with the highest average salary (rounded to 2 decimal places).",
+  "desc": "Find the department with the highest average salary (rounded to 2 decimal places). Alias the column as <code>avg_salary</code>.",
   "concepts": [
    "AVG",
    "GROUP BY",
@@ -1190,7 +1190,7 @@
   "seq": 15,
   "ordered": true,
   "title": "Largest Department",
-  "desc": "Find the department with the most employees.",
+  "desc": "Find the department with the most employees. Alias the column as <code>count</code>.",
   "concepts": [
    "COUNT",
    "GROUP BY",
@@ -1209,7 +1209,7 @@
   "seq": 16,
   "ordered": false,
   "title": "High Average Departments",
-  "desc": "Find departments where the average salary (rounded to 2 decimal places) exceeds 70,000.",
+  "desc": "Find departments where the average salary (rounded to 2 decimal places) exceeds 70,000. Alias the column as <code>avg_salary</code>.",
   "concepts": [
    "AVG",
    "GROUP BY",
@@ -1226,7 +1226,7 @@
   "seq": 17,
   "ordered": false,
   "title": "Large Departments",
-  "desc": "Find departments with 3 or more employees.",
+  "desc": "Find departments with 3 or more employees. Alias the column as <code>count</code>.",
   "concepts": [
    "COUNT",
    "GROUP BY",
@@ -1243,7 +1243,7 @@
   "seq": 18,
   "ordered": false,
   "title": "Small Departments",
-  "desc": "Find departments with fewer than 3 employees.",
+  "desc": "Find departments with fewer than 3 employees. Alias the column as <code>count</code>.",
   "concepts": [
    "COUNT",
    "GROUP BY",
@@ -1260,7 +1260,7 @@
   "seq": 19,
   "ordered": false,
   "title": "Department Members",
-  "desc": "List each department and a comma-separated list of its employee names, sorted alphabetically.",
+  "desc": "List each department and a comma-separated list of its employee names, sorted alphabetically. Alias the column as <code>members</code>.",
   "concepts": [
    "GROUP_CONCAT",
    "GROUP BY"
@@ -1276,7 +1276,7 @@
   "seq": 20,
   "ordered": false,
   "title": "City Employees",
-  "desc": "List each city and a comma-separated list of employee names based there.",
+  "desc": "List each city and a comma-separated list of employee names based there. Alias the column as <code>employees</code>.",
   "concepts": [
    "GROUP_CONCAT",
    "GROUP BY"
@@ -1307,7 +1307,7 @@
   "seq": 22,
   "ordered": false,
   "title": "Average Product Price",
-  "desc": "Calculate the average price across all products, rounded to 2 decimal places.",
+  "desc": "Calculate the average price across all products, rounded to 2 decimal places. Alias the column as <code>avg_price</code>.",
   "concepts": [
    "AVG"
   ],
@@ -1322,7 +1322,7 @@
   "seq": 23,
   "ordered": false,
   "title": "Total Stock Count",
-  "desc": "Calculate the total number of units in stock across all products.",
+  "desc": "Calculate the total number of units in stock across all products. Alias the column as <code>total_stock</code>.",
   "concepts": [
    "SUM"
   ],
@@ -1353,7 +1353,7 @@
   "seq": 25,
   "ordered": false,
   "title": "Average Price per Category",
-  "desc": "Calculate the average price (rounded to 2 decimal places) of products in each category.",
+  "desc": "Calculate the average price (rounded to 2 decimal places) of products in each category. Alias the column as <code>avg_price</code>.",
   "concepts": [
    "AVG",
    "GROUP BY"
@@ -1369,7 +1369,7 @@
   "seq": 26,
   "ordered": false,
   "title": "Well-Stocked Categories",
-  "desc": "Find categories with a total of more than 200 units in stock.",
+  "desc": "Find categories with a total of more than 200 units in stock. Alias the column as <code>total_stock</code>.",
   "concepts": [
    "SUM",
    "GROUP BY",
@@ -1386,7 +1386,7 @@
   "seq": 27,
   "ordered": false,
   "title": "Category Product List",
-  "desc": "List each category and a comma-separated list of its product names, sorted alphabetically.",
+  "desc": "List each category and a comma-separated list of its product names, sorted alphabetically. Alias the column as <code>products</code>.",
   "concepts": [
    "GROUP_CONCAT",
    "GROUP BY"
@@ -1402,7 +1402,7 @@
   "seq": 28,
   "ordered": false,
   "title": "Nulls in Count",
-  "desc": "Compare COUNT(*) (which counts all rows) with COUNT(hours_budget) (which excludes NULLs).",
+  "desc": "Compare COUNT(*) (which counts all rows) with COUNT(hours_budget) (which excludes NULLs). Alias the columns as <code>total</code> and <code>with_budget</code>.",
   "concepts": [
    "COUNT",
    "NULL"
@@ -1435,7 +1435,7 @@
   "seq": 30,
   "ordered": false,
   "title": "City Payroll",
-  "desc": "Calculate total salary paid to employees in each city.",
+  "desc": "Calculate total salary paid to employees in each city. Alias the column as <code>payroll</code>.",
   "concepts": [
    "SUM",
    "GROUP BY"
@@ -1458,7 +1458,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);",
   "solution": "SELECT e.name, d.location FROM employees e INNER JOIN departments d ON e.department = d.name",
-  "hint": "JOIN two tables on a shared column \u2014 here department name matches between employees and departments."
+  "hint": "JOIN two tables on a shared column — here department name matches between employees and departments."
  },
  {
   "id": 401,
@@ -1488,7 +1488,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','Active'),\n  (2,'Beta',3,'2024-07-15','Active'),\n  (3,'Gamma',6,'2024-08-01','Active'),\n  (4,'Delta',NULL,'2024-09-01','Planning'),\n  (5,'Epsilon',1,'2024-05-15','Completed'),\n  (6,'Zeta',NULL,'2024-10-01','Planning'),\n  (7,'Eta',9,'2024-06-30','Active');",
   "solution": "SELECT p.name AS project, e.name AS lead FROM projects p INNER JOIN employees e ON p.lead_id = e.id",
-  "hint": "Join projects.lead_id to employees.id. Some projects have no lead \u2014 they are excluded from INNER JOIN."
+  "hint": "Join projects.lead_id to employees.id. Some projects have no lead — they are excluded from INNER JOIN."
  },
  {
   "id": 403,
@@ -1591,7 +1591,7 @@
   "seq": 10,
   "ordered": false,
   "title": "Department Employee Counts",
-  "desc": "Show each department name, location, and how many employees it has. Include departments with zero employees. (INNER = 4 rows, LEFT = 5 rows)",
+  "desc": "Show each department name, location, and how many employees it has. Include departments with zero employees. (INNER = 4 rows, LEFT = 5 rows) Alias the column as <code>employee_count</code>.",
   "concepts": [
    "LEFT JOIN",
    "GROUP BY",
@@ -1632,7 +1632,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);",
   "solution": "SELECT d.name AS department FROM departments d LEFT JOIN employees e ON d.name = e.department WHERE e.id IS NULL",
-  "hint": "LEFT JOIN then filter WHERE the right-side key IS NULL \u2014 that identifies rows with no match."
+  "hint": "LEFT JOIN then filter WHERE the right-side key IS NULL — that identifies rows with no match."
  },
  {
   "id": 412,
@@ -1654,17 +1654,17 @@
   "id": 413,
   "level": 4,
   "seq": 14,
-  "ordered": false,
-  "title": "Full Reporting Line",
-  "desc": "Show every employee and their manager's name, including top-level employees with no manager. (INNER = 6 rows, LEFT = 10 rows)",
+  "ordered": true,
+  "title": "Direct Report Counts",
+  "desc": "For each manager, show their name and how many employees report directly to them. Include only people who manage at least one employee, ordered by report count (highest first), then by name. Alias the columns as <code>manager</code> and <code>report_count</code>.",
   "concepts": [
-   "LEFT JOIN",
-   "self-join"
+   "self-join",
+   "GROUP BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);",
-  "solution": "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id",
-  "hint": "Same as the previous problem but with LEFT JOIN to keep employees who have no manager (NULL manager_id)."
+  "solution": "SELECT m.name AS manager, COUNT(e.id) AS report_count FROM employees m JOIN employees e ON e.manager_id = m.id GROUP BY m.id, m.name ORDER BY report_count DESC, m.name",
+  "hint": "Self-join employees to itself: alias one copy as the manager (m), join the other copy's manager_id to m.id, then COUNT and GROUP BY the manager."
  },
  {
   "id": 414,
@@ -1672,7 +1672,7 @@
   "seq": 15,
   "ordered": false,
   "title": "Same-Department Colleagues",
-  "desc": "Show pairs of employees who work in the same department. Each pair should appear once.",
+  "desc": "Show pairs of employees who work in the same department. Each pair should appear once. Alias the column as <code>colleague</code>.",
   "concepts": [
    "self-join",
    "inequality join"
@@ -1704,7 +1704,7 @@
   "seq": 17,
   "ordered": false,
   "title": "Same-City Colleagues",
-  "desc": "Show pairs of employees who are based in the same city.",
+  "desc": "Show pairs of employees who are based in the same city. Alias the column as <code>colleague</code>.",
   "concepts": [
    "self-join",
    "inequality join"
@@ -1720,14 +1720,14 @@
   "seq": 18,
   "ordered": false,
   "title": "Employee Dept Project",
-  "desc": "Show employees, their department location, and the projects they lead \u2014 all in one query.",
+  "desc": "Show employees, their department location, and the projects they lead — all in one query.",
   "concepts": [
    "multi-table JOIN"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','Active'),\n  (2,'Beta',3,'2024-07-15','Active'),\n  (3,'Gamma',6,'2024-08-01','Active'),\n  (4,'Delta',NULL,'2024-09-01','Planning'),\n  (5,'Epsilon',1,'2024-05-15','Completed'),\n  (6,'Zeta',NULL,'2024-10-01','Planning'),\n  (7,'Eta',9,'2024-06-30','Active');",
   "solution": "SELECT e.name AS employee, d.location, p.name AS project FROM employees e INNER JOIN departments d ON e.department = d.name INNER JOIN projects p ON e.id = p.lead_id",
-  "hint": "Chain JOINs: employees \u2192 departments (by name) and employees \u2192 projects (by id). Only matched rows appear."
+  "hint": "Chain JOINs: employees → departments (by name) and employees → projects (by id). Only matched rows appear."
  },
  {
   "id": 418,
@@ -1777,7 +1777,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','Active'),\n  (2,'Beta',3,'2024-07-15','Active'),\n  (3,'Gamma',6,'2024-08-01','Active'),\n  (4,'Delta',NULL,'2024-09-01','Planning'),\n  (5,'Epsilon',1,'2024-05-15','Completed'),\n  (6,'Zeta',NULL,'2024-10-01','Planning'),\n  (7,'Eta',9,'2024-06-30','Active');",
   "solution": "SELECT d.name AS department, COUNT(p.id) AS projects FROM departments d LEFT JOIN employees e ON d.name = e.department LEFT JOIN projects p ON e.id = p.lead_id GROUP BY d.id ORDER BY projects DESC LIMIT 1",
-  "hint": "GROUP BY, ORDER BY, LIMIT 1 \u2014 but join three tables first. Engineering manages the most."
+  "hint": "GROUP BY, ORDER BY, LIMIT 1 — but join three tables first. Engineering manages the most."
  },
  {
   "id": 421,
@@ -1785,7 +1785,7 @@
   "seq": 22,
   "ordered": false,
   "title": "Avg Salary by Department Location",
-  "desc": "Calculate the average salary of employees at each department location, rounded to 2 decimal places.",
+  "desc": "Calculate the average salary of employees at each department location, rounded to 2 decimal places. Alias the column as <code>avg_salary</code>.",
   "concepts": [
    "JOIN",
    "GROUP BY",
@@ -1802,7 +1802,7 @@
   "seq": 23,
   "ordered": true,
   "title": "Highest Avg Location",
-  "desc": "Which department location has the highest average salary? Show the location and rounded average.",
+  "desc": "Which department location has the highest average salary? Show the location and rounded average. Alias the column as <code>avg_salary</code>.",
   "concepts": [
    "JOIN",
    "GROUP BY",
@@ -1854,7 +1854,7 @@
   "seq": 26,
   "ordered": true,
   "title": "Most Employees per Department",
-  "desc": "Which department has the most employees? Show the department name and count.",
+  "desc": "Which department has the most employees? Show the department name and count. Alias the column as <code>employee_count</code>.",
   "concepts": [
    "LEFT JOIN",
    "GROUP BY",
@@ -1888,7 +1888,7 @@
   "seq": 28,
   "ordered": false,
   "title": "Budget Per Employee Department",
-  "desc": "Show each department's budget divided by its employee count (budget per employee), rounded to 2 decimal places.",
+  "desc": "Show each department's budget divided by its employee count (budget per employee), rounded to 2 decimal places. Alias the column as <code>employees</code>.",
   "concepts": [
    "LEFT JOIN",
    "GROUP BY",
@@ -1933,7 +1933,7 @@
   "schema": "CREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);",
   "data": "INSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);",
   "solution": "SELECT location, SUM(budget) AS total_budget FROM departments GROUP BY location ORDER BY total_budget DESC LIMIT 1",
-  "hint": "No JOIN needed \u2014 this is a pure aggregation across departments. SUM budget per location, ORDER BY DESC, LIMIT 1."
+  "hint": "No JOIN needed — this is a pure aggregation across departments. SUM budget per location, ORDER BY DESC, LIMIT 1."
  },
  {
   "id": 500,
@@ -2180,15 +2180,16 @@
   "level": 5,
   "seq": 16,
   "ordered": false,
-  "title": "No Projects (NOT EXISTS)",
-  "desc": "Find employees not leading any project.",
+  "title": "Above Department Average",
+  "desc": "Find employees who earn more than the average salary of their own department. Show name, department, and salary.",
   "concepts": [
-   "NOT EXISTS"
+   "correlated subquery",
+   "scalar subquery"
   ],
-  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
-  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','active'),\n  (2,'Beta',3,'2024-07-15','active'),\n  (3,'Gamma',6,'2024-08-01','planning'),\n  (4,'Delta',NULL,'2024-06-30','active'),\n  (5,'Epsilon',1,'2024-09-01','planning'),\n  (6,'Zeta',NULL,'2024-10-01','planning'),\n  (7,'Eta',9,'2024-08-15','active');\n",
-  "solution": "SELECT * FROM employees e WHERE NOT EXISTS (SELECT 1 FROM projects WHERE lead_id = e.id)",
-  "hint": "NOT EXISTS returns employees where subquery finds zero matching projects."
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);",
+  "solution": "SELECT name, department, salary FROM employees e WHERE salary > (SELECT AVG(salary) FROM employees WHERE department = e.department)",
+  "hint": "Use a correlated scalar subquery: for each employee row e, compute the average salary of employees in the same department, and keep rows whose salary exceeds it."
  },
  {
   "id": 516,
@@ -2212,7 +2213,7 @@
   "seq": 18,
   "ordered": false,
   "title": "Department Salary Summary",
-  "desc": "Using a derived table, find departments where max-min salary exceeds $8,000.",
+  "desc": "Using a derived table, find departments where max-min salary exceeds $8,000. Alias the column as <code>max_sal</code>.",
   "concepts": [
    "derived table",
    "FROM subquery"
@@ -2228,7 +2229,7 @@
   "seq": 19,
   "ordered": false,
   "title": "Small Departments via Derived Table",
-  "desc": "Using a derived table, find departments with fewer than 3 employees.",
+  "desc": "Using a derived table, find departments with fewer than 3 employees. Alias the column as <code>count</code>.",
   "concepts": [
    "derived table",
    "FROM subquery"
@@ -2277,7 +2278,7 @@
   "seq": 22,
   "ordered": false,
   "title": "Nested Count",
-  "desc": "Using a derived table, find the department with the most employees.",
+  "desc": "Using a derived table, find the department with the most employees. Alias the column as <code>emp_count</code>.",
   "concepts": [
    "derived table",
    "nested subquery"
@@ -2323,7 +2324,7 @@
   "id": 524,
   "level": 5,
   "seq": 25,
-  "ordered": false,
+  "ordered": true,
   "title": "Subquery Order",
   "desc": "Get top 5 highest-paid employees within a subquery, then sort the result alphabetically.",
   "concepts": [
@@ -2342,7 +2343,7 @@
   "seq": 26,
   "ordered": false,
   "title": "Above Company Average",
-  "desc": "Find departments whose avg salary exceeds the company avg.",
+  "desc": "Find departments whose avg salary exceeds the company avg. Alias the column as <code>dept_avg</code>.",
   "concepts": [
    "HAVING",
    "subquery"
@@ -2358,7 +2359,7 @@
   "seq": 27,
   "ordered": false,
   "title": "Project Count per Employee",
-  "desc": "For each employee, show their name and project lead count using a subquery in SELECT.",
+  "desc": "For each employee, show their name and project lead count using a subquery in SELECT. Alias the column as <code>project_count</code>.",
   "concepts": [
    "subquery in SELECT",
    "correlated"
@@ -2407,7 +2408,7 @@
   "seq": 30,
   "ordered": false,
   "title": "Department Budget Breakdown",
-  "desc": "For each department, show name, employee count, and avg salary (rounded) using subqueries in SELECT. Include departments with no employees.",
+  "desc": "For each department, show name, employee count, and avg salary (rounded) using subqueries in SELECT. Include departments with no employees. Alias the column as <code>emp_count</code>.",
   "concepts": [
    "subqueries in SELECT",
    "correlated"
@@ -2600,7 +2601,7 @@
   "schema": "CREATE TABLE suppliers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  city TEXT NOT NULL, status TEXT NOT NULL);\n",
   "data": "INSERT INTO suppliers VALUES\n  (1,'  Acme Parts  ','Detroit','Active'),\n  (2,'Beta Supply  ','Chicago','active'),\n  (3,'  Gamma Goods','New York','Active'),\n  (4,'Delta Dist','  Boston  ','inactive'),\n  (5,'echo materials','Atlanta','Active'),\n  (6,'  Foxtrot Inc  ','Miami','Inactive'),\n  (7,'Zulu Co','Seattle','Active');\n",
   "solution": "SELECT id, TRIM(name) AS clean_name FROM suppliers",
-  "hint": "TRIM() removes whitespace from both sides \u2014 equivalent to LTRIM + RTRIM."
+  "hint": "TRIM() removes whitespace from both sides — equivalent to LTRIM + RTRIM."
  },
  {
   "id": 612,
@@ -2669,13 +2670,13 @@
   "seq": 17,
   "ordered": false,
   "title": "City and Department Profile",
-  "desc": "Show each employee's name followed by ' \u2014 ' and their department as profile.",
+  "desc": "Show each employee's name followed by ' — ' and their department as profile.",
   "concepts": [
    "||"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
-  "solution": "SELECT name || ' \u2014 ' || department AS profile FROM employees",
+  "solution": "SELECT name || ' — ' || department AS profile FROM employees",
   "hint": "Chain multiple || operators to build longer strings."
  },
  {
@@ -2699,7 +2700,7 @@
   "seq": 19,
   "ordered": false,
   "title": "The Concat NULL Trap",
-  "desc": "Build 'name's manager_id is manager_id' as mgr_info using concatenation. Some employees have NULL manager_id \u2014 observe what happens to their row. (Trap: || with NULL produces NULL for the whole string.)",
+  "desc": "Build 'name's manager_id is manager_id' as mgr_info using concatenation. Some employees have NULL manager_id — observe what happens to their row. (Trap: || with NULL produces NULL for the whole string.)",
   "concepts": [
    "||",
    "NULL",
@@ -2708,7 +2709,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
   "solution": "SELECT name || '''s manager_id is ' || manager_id AS mgr_info FROM employees",
-  "hint": "In SQLite, 'abc' || NULL evaluates to NULL, not 'abc'. The entire concatenated string disappears when any part is NULL \u2014 this is the || NULL trap."
+  "hint": "In SQLite, 'abc' || NULL evaluates to NULL, not 'abc'. The entire concatenated string disappears when any part is NULL — this is the || NULL trap."
  },
  {
   "id": 619,
@@ -2770,7 +2771,7 @@
   "schema": "CREATE TABLE products (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL,\n  price REAL NOT NULL, stock INTEGER NOT NULL);\n",
   "data": "INSERT INTO products VALUES\n  (1,'Wireless Mouse','Electronics',29.99,150),\n  (2,'Mechanical Keyboard','Electronics',89.99,75),\n  (3,'USB-C Hub','Electronics',45.00,200),\n  (4,'Desk Lamp','Furniture',35.50,60),\n  (5,'Ergonomic Chair','Furniture',299.99,25),\n  (6,'Notebook Set','Stationery',12.99,500),\n  (7,'Whiteboard Markers','Stationery',8.99,300),\n  (8,'Monitor Stand','Furniture',55.00,90),\n  (9,'Webcam HD','Electronics',79.99,45),\n  (10,'Stapler','Stationery',6.50,180);\n",
   "solution": "SELECT * FROM products WHERE name LIKE '%er%'",
-  "hint": "LIKE '%er%' matches strings with 'er' anywhere \u2014 at the start, middle, or end. The % on both sides means 'anything before and after'."
+  "hint": "LIKE '%er%' matches strings with 'er' anywhere — at the start, middle, or end. The % on both sides means 'anything before and after'."
  },
  {
   "id": 623,
@@ -2793,7 +2794,7 @@
   "seq": 25,
   "ordered": false,
   "title": "GLOB Case-Sensitivity Contrast",
-  "desc": "Show supplier names that start with 'e' using GLOB. Use GLOB 'e*' \u2014 case-sensitive lowercase. Then explain why 'echo materials' matches but 'Echo Materials' wouldn't.",
+  "desc": "Show supplier names that start with 'e' using GLOB. Use GLOB 'e*' — case-sensitive lowercase. Then explain why 'echo materials' matches but 'Echo Materials' wouldn't.",
   "concepts": [
    "GLOB",
    "case-sensitivity"
@@ -2816,7 +2817,7 @@
   "schema": "CREATE TABLE products (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL,\n  price REAL NOT NULL, stock INTEGER NOT NULL);\n",
   "data": "INSERT INTO products VALUES\n  (1,'Wireless Mouse','Electronics',29.99,150),\n  (2,'Mechanical Keyboard','Electronics',89.99,75),\n  (3,'USB-C Hub','Electronics',45.00,200),\n  (4,'Desk Lamp','Furniture',35.50,60),\n  (5,'Ergonomic Chair','Furniture',299.99,25),\n  (6,'Notebook Set','Stationery',12.99,500),\n  (7,'Whiteboard Markers','Stationery',8.99,300),\n  (8,'Monitor Stand','Furniture',55.00,90),\n  (9,'Webcam HD','Electronics',79.99,45),\n  (10,'Stapler','Stationery',6.50,180);\n",
   "solution": "SELECT name, price, CAST(price AS INTEGER) AS price_int FROM products",
-  "hint": "CAST(value AS INTEGER) truncates toward zero \u2014 29.99 becomes 29, not 30. It does NOT round."
+  "hint": "CAST(value AS INTEGER) truncates toward zero — 29.99 becomes 29, not 30. It does NOT round."
  },
  {
   "id": 626,
@@ -2850,7 +2851,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
   "solution": "SELECT name, LOWER(REPLACE(name, ' ', '.')) || '@' || LOWER(REPLACE(department, ' ', '')) || '.com' AS email FROM employees",
-  "hint": "Chain REPLACE (handle any spaces in names like two-part names) inside LOWER, then concatenate with ||. Departments like 'Engineering' \u2192 'engineering'."
+  "hint": "Chain REPLACE (handle any spaces in names like two-part names) inside LOWER, then concatenate with ||. Departments like 'Engineering' → 'engineering'."
  },
  {
   "id": 628,
@@ -3083,7 +3084,7 @@
   "seq": 13,
   "ordered": false,
   "title": "Department Code (Simple CASE)",
-  "desc": "Show each employee's name, department, and a short code using a simple CASE: Engineering\u2192'ENG', Marketing\u2192'MKT', HR\u2192'HR', Sales\u2192'SAL'",
+  "desc": "Show each employee's name, department, and a short code using a simple CASE: Engineering→'ENG', Marketing→'MKT', HR→'HR', Sales→'SAL'",
   "concepts": [
    "CASE",
    "simple CASE"
@@ -3131,7 +3132,7 @@
   "seq": 16,
   "ordered": false,
   "title": "CASE NULL Trap",
-  "desc": "Show each employee's name, salary, and a CASE expression: 'High' when salary >= 100000, no ELSE. Watch what happens to employees who don't meet the condition \u2014 CASE without ELSE returns NULL, not the original value.",
+  "desc": "Show each employee's name, salary, and a CASE expression: 'High' when salary >= 100000, no ELSE. Watch what happens to employees who don't meet the condition — CASE without ELSE returns NULL, not the original value. Alias the column as <code>label</code>.",
   "concepts": [
    "CASE",
    "NULL",
@@ -3156,7 +3157,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
   "solution": "SELECT name, salary, CASE WHEN salary >= 100000 THEN 'High' ELSE 'Standard' END AS category FROM employees",
-  "hint": "ELSE provides a default when no WHEN matches. Without it, CASE returns NULL \u2014 a common source of bugs."
+  "hint": "ELSE provides a default when no WHEN matches. Without it, CASE returns NULL — a common source of bugs."
  },
  {
   "id": 717,
@@ -3189,7 +3190,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
   "solution": "SELECT name, hire_date, CASE CAST(strftime('%m', hire_date) AS INTEGER) WHEN 1 THEN 'Q1' WHEN 2 THEN 'Q1' WHEN 3 THEN 'Q1' WHEN 4 THEN 'Q2' WHEN 5 THEN 'Q2' WHEN 6 THEN 'Q2' WHEN 7 THEN 'Q3' WHEN 8 THEN 'Q3' WHEN 9 THEN 'Q3' WHEN 10 THEN 'Q4' WHEN 11 THEN 'Q4' WHEN 12 THEN 'Q4' END AS quarter FROM employees",
-  "hint": "Extract the month number with strftime('%m'), CAST to INTEGER, then use a simple CASE to map months 1-3\u2192Q1, 4-6\u2192Q2, 7-9\u2192Q3, 10-12\u2192Q4."
+  "hint": "Extract the month number with strftime('%m'), CAST to INTEGER, then use a simple CASE to map months 1-3→Q1, 4-6→Q2, 7-9→Q3, 10-12→Q4."
  },
  {
   "id": 719,
@@ -3222,7 +3223,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
   "solution": "SELECT name, hire_date, CASE WHEN strftime('%Y', hire_date) < '2020' THEN 'Senior' ELSE 'Junior' END AS seniority FROM employees",
-  "hint": "Compare the strftime result as a string \u2014 '2019' < '2020' works correctly because of ISO date format's lexical ordering."
+  "hint": "Compare the strftime result as a string — '2019' < '2020' works correctly because of ISO date format's lexical ordering."
  },
  {
   "id": 721,
@@ -3238,7 +3239,7 @@
   "schema": "CREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
   "data": "INSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','Active'),\n  (2,'Beta',3,'2024-07-15','Active'),\n  (3,'Gamma',6,'2024-08-01','Active'),\n  (4,'Delta',NULL,'2024-09-01','Planning'),\n  (5,'Epsilon',1,'2024-05-15','Completed'),\n  (6,'Zeta',NULL,'2024-10-01','Planning'),\n  (7,'Eta',9,'2024-06-30','Active');\n",
   "solution": "SELECT name AS project, deadline, CASE WHEN deadline < '2024-07-01' THEN 'Overdue' WHEN deadline < '2024-09-01' THEN 'Soon' ELSE 'Later' END AS urgency FROM projects",
-  "hint": "SQLite compares ISO date strings lexicographically \u2014 '2024-06-01' < '2024-07-01' works directly without conversion."
+  "hint": "SQLite compares ISO date strings lexicographically — '2024-06-01' < '2024-07-01' works directly without conversion."
  },
  {
   "id": 722,
@@ -3280,7 +3281,7 @@
   "seq": 25,
   "ordered": false,
   "title": "Weekday Hire Count",
-  "desc": "Count how many employees were hired on each weekday (0=Sunday \u2026 6=Saturday). Show weekday number and count as hired_count.",
+  "desc": "Count how many employees were hired on each weekday (0=Sunday … 6=Saturday). Show weekday number and count as hired_count.",
   "concepts": [
    "strftime",
    "GROUP BY",
@@ -3306,7 +3307,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
   "solution": "SELECT strftime('%Y', hire_date) AS year, COUNT(*) AS hired_count FROM employees GROUP BY year ORDER BY year",
-  "hint": "strftime('%Y') extracts the year for GROUP BY. ORDER BY year gives chronological order. No tie issues \u2014 each year is a single group."
+  "hint": "strftime('%Y') extracts the year for GROUP BY. ORDER BY year gives chronological order. No tie issues — each year is a single group."
  },
  {
   "id": 726,
@@ -3347,7 +3348,7 @@
   "seq": 29,
   "ordered": false,
   "title": "Tenure and Salary Tier",
-  "desc": "Show each employee's name and a tier computed by nested logic: if tenure < 3y \u2192 'New', if 3-5y then if salary >= 80000 \u2192 'Experienced Senior' else 'Experienced', if 5y+ then if salary >= 90000 \u2192 'Veteran Lead' else 'Veteran'. Use CASE with AND conditions (searched CASE).",
+  "desc": "Show each employee's name and a tier computed by nested logic: if tenure < 3y → 'New', if 3-5y then if salary >= 80000 → 'Experienced Senior' else 'Experienced', if 5y+ then if salary >= 90000 → 'Veteran Lead' else 'Veteran'. Use CASE with AND conditions (searched CASE).",
   "concepts": [
    "CASE",
    "AND",
@@ -3356,7 +3357,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
   "solution": "SELECT name, CASE WHEN (julianday('2025-01-01') - julianday(hire_date)) / 365.25 < 3 THEN 'New' WHEN (julianday('2025-01-01') - julianday(hire_date)) / 365.25 < 6 AND salary >= 80000 THEN 'Experienced Senior' WHEN (julianday('2025-01-01') - julianday(hire_date)) / 365.25 < 6 THEN 'Experienced' WHEN salary >= 90000 THEN 'Veteran Lead' ELSE 'Veteran' END AS tier FROM employees",
-  "hint": "Searched CASE with AND lets you combine conditions. Order matters \u2014 the first true WHEN wins. Less-than-6 checks must come before the 6+ else."
+  "hint": "Searched CASE with AND lets you combine conditions. Order matters — the first true WHEN wins. Less-than-6 checks must come before the 6+ else."
  },
  {
   "id": 729,
@@ -3399,7 +3400,7 @@
   "seq": 2,
   "ordered": false,
   "title": "Department Budget Stats",
-  "desc": "Using a CTE, compute each department's employee count and average salary. Then JOIN with the departments table to show budget, count, and rounded average salary.",
+  "desc": "Using a CTE, compute each department's employee count and average salary. Then JOIN with the departments table to show budget, count, and rounded average salary. Alias the columns as <code>emp_count</code> and <code>avg_salary</code>.",
   "concepts": [
    "WITH",
    "CTE",
@@ -3417,7 +3418,7 @@
   "seq": 3,
   "ordered": false,
   "title": "High Earner Report (Multi-Reference)",
-  "desc": "Create a CTE that selects employees earning 85000 or more. Reference it twice: once for the employee list and again in a UNION ALL for a summary row.",
+  "desc": "Create a CTE that selects employees earning 85000 or more. Reference it twice: once for the employee list and again in a UNION ALL for a summary row. Alias the column as <code>info</code>.",
   "concepts": [
    "WITH",
    "CTE",
@@ -3427,7 +3428,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
   "solution": "WITH high_earners AS (SELECT * FROM employees WHERE salary >= 85000) SELECT name AS employee, CAST(salary AS TEXT) AS info FROM high_earners UNION ALL SELECT COUNT(*) || ' high earners', ROUND(AVG(salary), 0) FROM high_earners",
-  "hint": "The CTE is evaluated once but referenced twice \u2014 once for the detail rows and once for the aggregate summary. A subquery would compute the result twice."
+  "hint": "The CTE is evaluated once but referenced twice — once for the detail rows and once for the aggregate summary. A subquery would compute the result twice."
  },
  {
   "id": 803,
@@ -3435,7 +3436,7 @@
   "seq": 4,
   "ordered": false,
   "title": "Multi-Employee Departments",
-  "desc": "Use a CTE to count employees per department, then show only departments with more than 1 employee.",
+  "desc": "Use a CTE to count employees per department, then show only departments with more than 1 employee. Alias the column as <code>cnt</code>.",
   "concepts": [
    "WITH",
    "CTE",
@@ -3444,7 +3445,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
   "solution": "WITH dept_counts AS (SELECT department, COUNT(*) AS cnt FROM employees GROUP BY department) SELECT department, cnt FROM dept_counts WHERE cnt > 1",
-  "hint": "The CTE computes the count. The main query then filters on that count \u2014 cleaner than a HAVING clause on the raw GROUP BY (or a nested subquery)."
+  "hint": "The CTE computes the count. The main query then filters on that count — cleaner than a HAVING clause on the raw GROUP BY (or a nested subquery)."
  },
  {
   "id": 804,
@@ -3469,7 +3470,7 @@
   "seq": 6,
   "ordered": false,
   "title": "Three-Stage Pipeline",
-  "desc": "Chain three CTEs: (1) department stats (count + avg salary), (2) departments with avg salary < 70000, (3) those departments joined with budget info. Show name, budget, count, and rounded avg.",
+  "desc": "Chain three CTEs: (1) department stats (count + avg salary), (2) departments with avg salary < 70000, (3) those departments joined with budget info. Show name, budget, count, and rounded avg. Alias the column as <code>cnt</code>.",
   "concepts": [
    "WITH",
    "chained CTE",
@@ -3478,7 +3479,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);\n",
   "solution": "WITH dept_stats AS (SELECT department, COUNT(*) AS cnt, AVG(salary) AS avg_sal FROM employees GROUP BY department), low_avg_depts AS (SELECT department, cnt, avg_sal FROM dept_stats WHERE avg_sal < 70000), budget_report AS (SELECT d.name, d.budget, l.cnt, ROUND(l.avg_sal, 0) AS avg_salary FROM departments d INNER JOIN low_avg_depts l ON d.name = l.department) SELECT * FROM budget_report",
-  "hint": "Each CTE builds on the previous one. This reads like a data pipeline \u2014 collect, filter, join \u2014 much clearer than 3 levels of nested subqueries."
+  "hint": "Each CTE builds on the previous one. This reads like a data pipeline — collect, filter, join — much clearer than 3 levels of nested subqueries."
  },
  {
   "id": 806,
@@ -3531,7 +3532,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
   "solution": "WITH avg_sal AS (SELECT AVG(salary) AS avg_val FROM employees) SELECT name, salary, ROUND(salary - avg_val, 0) AS diff FROM employees CROSS JOIN avg_sal WHERE salary > avg_val ORDER BY diff DESC, name",
-  "hint": "The CTE's single row is CROSS JOINed to every employee row, making avg_val available in WHERE, SELECT, and ORDER BY. All three references use the same CTE \u2014 no repetition."
+  "hint": "The CTE's single row is CROSS JOINed to every employee row, making avg_val available in WHERE, SELECT, and ORDER BY. All three references use the same CTE — no repetition."
  },
  {
   "id": 809,
@@ -3558,7 +3559,7 @@
   "seq": 11,
   "ordered": false,
   "title": "CTE in IN and NOT IN",
-  "desc": "Create a CTE for project lead IDs (non-NULL). Use the same CTE in two subqueries: IN to list employees with projects, and NOT IN to list those without.",
+  "desc": "Create a CTE for project lead IDs (non-NULL). Use the same CTE in two subqueries: IN to list employees with projects, and NOT IN to list those without. Alias the column as <code>status</code>.",
   "concepts": [
    "WITH",
    "CTE",
@@ -3577,7 +3578,7 @@
   "seq": 12,
   "ordered": false,
   "title": "CTE in SELECT and ORDER BY",
-  "desc": "Create a CTE computing each department's average salary. Reference it in the SELECT clause (to get avg_salary next to each employee) and in ORDER BY (to sort by department average).",
+  "desc": "Create a CTE computing each department's average salary. Reference it in the SELECT clause (to get avg_salary next to each employee) and in ORDER BY (to sort by department average). Alias the column as <code>dept_avg_salary</code>.",
   "concepts": [
    "WITH",
    "CTE",
@@ -3649,7 +3650,7 @@
   "seq": 16,
   "ordered": true,
   "title": "Department Salary Ranking (CTE)",
-  "desc": "Using a CTE, compute each department's employee count and rounded average salary. Show departments ordered by average salary descending.",
+  "desc": "Using a CTE, compute each department's employee count and rounded average salary. Show departments ordered by average salary descending. Alias the columns as <code>emp_count</code> and <code>avg_salary</code>.",
   "concepts": [
    "WITH",
    "CTE",
@@ -3676,7 +3677,7 @@
   "schema": "",
   "data": "",
   "solution": "WITH RECURSIVE numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM numbers WHERE n < 10) SELECT n FROM numbers",
-  "hint": "The base case (SELECT 1) starts the sequence. The recursive step adds 1 each iteration until n reaches 10. The WHERE clause is essential \u2014 it terminates the recursion."
+  "hint": "The base case (SELECT 1) starts the sequence. The recursive step adds 1 each iteration until n reaches 10. The WHERE clause is essential — it terminates the recursion."
  },
  {
   "id": 817,
@@ -3727,7 +3728,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
   "solution": "WITH RECURSIVE manager_chain AS (SELECT id, name, manager_id, 0 AS depth FROM employees WHERE id = 11 UNION ALL SELECT e.id, e.name, e.manager_id, mc.depth + 1 FROM employees e INNER JOIN manager_chain mc ON e.id = mc.manager_id) SELECT id, name, depth FROM manager_chain ORDER BY depth DESC",
-  "hint": "Bottom-up recursion joins e.id = mc.manager_id \u2014 inverse of the top-down pattern. This walks up the chain: Kate \u2192 Alice \u2192 Frank. ORDER BY depth DESC shows the CEO first."
+  "hint": "Bottom-up recursion joins e.id = mc.manager_id — inverse of the top-down pattern. This walks up the chain: Kate → Alice → Frank. ORDER BY depth DESC shows the CEO first."
  },
  {
   "id": 820,
@@ -3735,7 +3736,7 @@
   "seq": 21,
   "ordered": false,
   "title": "Org Path (Hierarchical Names)",
-  "desc": "Use a recursive CTE to build the full hierarchical path for each employee. Show id, name, and the path as a string of names separated by ' \u2192 '. Start from top managers.",
+  "desc": "Use a recursive CTE to build the full hierarchical path for each employee. Show id, name, and the path as a string of names separated by ' → '. Start from top managers.",
   "concepts": [
    "WITH RECURSIVE",
    "recursive CTE",
@@ -3743,7 +3744,7 @@
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
-  "solution": "WITH RECURSIVE org_path AS (SELECT id, name, manager_id, name AS path FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.id, e.name, e.manager_id, op.path || ' \u2192 ' || e.name FROM employees e INNER JOIN org_path op ON e.manager_id = op.id) SELECT id, name, path FROM org_path ORDER BY id",
+  "solution": "WITH RECURSIVE org_path AS (SELECT id, name, manager_id, name AS path FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.id, e.name, e.manager_id, op.path || ' → ' || e.name FROM employees e INNER JOIN org_path op ON e.manager_id = op.id) SELECT id, name, path FROM org_path ORDER BY id",
   "hint": "The path is built incrementally: each recursive step appends the current employee's name to the parent's path using ||. Base case: top managers have just their own name."
  },
  {
@@ -3762,7 +3763,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
   "solution": "WITH RECURSIVE org_reports AS (SELECT id, manager_id, id AS top_id FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.id, e.manager_id, ot.top_id FROM employees e INNER JOIN org_reports ot ON e.manager_id = ot.id) SELECT e.name AS manager, COUNT(*) AS total_reports FROM org_reports o INNER JOIN employees e ON o.top_id = e.id GROUP BY o.top_id ORDER BY total_reports DESC, e.name",
-  "hint": "The CTE assigns every employee a top_id (their ultimate root manager). The main query counts employees per top_id. This counts the manager themselves \u2014 use COUNT(*) - 1 to exclude them."
+  "hint": "The CTE assigns every employee a top_id (their ultimate root manager). The main query counts employees per top_id. This counts the manager themselves — use COUNT(*) - 1 to exclude them."
  },
  {
   "id": 822,
@@ -3850,7 +3851,7 @@
   "seq": 5,
   "ordered": true,
   "title": "Salary Rank (RANK)",
-  "desc": "Show name, salary, and rank using RANK() ordered by salary descending as rnk. Eve and Leo both earn 72000 \u2014 observe the tie and rank skip.",
+  "desc": "Show name, salary, and rank using RANK() ordered by salary descending as rnk. Eve and Leo both earn 72000 — observe the tie and rank skip.",
   "concepts": [
    "RANK"
   ],
@@ -3880,7 +3881,7 @@
   "seq": 7,
   "ordered": true,
   "title": "Rank Contrast Trio",
-  "desc": "Show name, salary, and three rank columns: ROW_NUMBER() AS rn, RANK() AS rnk, DENSE_RANK() AS drnk \u2014 all OVER(ORDER BY salary DESC). See how each handles the 72000 tie.",
+  "desc": "Show name, salary, and three rank columns: ROW_NUMBER() AS rn, RANK() AS rnk, DENSE_RANK() AS drnk — all OVER(ORDER BY salary DESC). See how each handles the 72000 tie.",
   "concepts": [
    "ROW_NUMBER",
    "RANK",
@@ -3898,7 +3899,7 @@
   "seq": 8,
   "ordered": true,
   "title": "Salary Quartiles (NTILE)",
-  "desc": "Show name, salary, and NTILE(4) grouping ordered by salary descending as quartile. 14 employees \u2192 4 groups.",
+  "desc": "Show name, salary, and NTILE(4) grouping ordered by salary descending as quartile. 14 employees → 4 groups.",
   "concepts": [
    "NTILE"
   ],
@@ -4007,7 +4008,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
   "solution": "SELECT name, salary, LAG(salary) OVER(ORDER BY salary DESC, name) AS prev_salary, COALESCE(salary - LAG(salary) OVER(ORDER BY salary DESC, name), 0) AS diff FROM employees ORDER BY salary DESC, name",
-  "hint": "LAG(salary) fetches previous row's salary in the window order. OVER(ORDER BY salary DESC, name) is fully deterministic \u2014 even at ties (Eve/Leo 72000). COALESCE fixes NULL for first row."
+  "hint": "LAG(salary) fetches previous row's salary in the window order. OVER(ORDER BY salary DESC, name) is fully deterministic — even at ties (Eve/Leo 72000). COALESCE fixes NULL for first row."
  },
  {
   "id": 914,
@@ -4080,7 +4081,7 @@
   "seq": 19,
   "ordered": true,
   "title": "Multiple Windows in One Query",
-  "desc": "Show name, salary, ROW_NUMBER() as rn, RANK() as rnk, and LAG(salary) as prev \u2014 three different window functions in one SELECT.",
+  "desc": "Show name, salary, ROW_NUMBER() as rn, RANK() as rnk, and LAG(salary) as prev — three different window functions in one SELECT.",
   "concepts": [
    "multiple windows",
    "ROW_NUMBER",
@@ -4098,7 +4099,7 @@
   "seq": 20,
   "ordered": true,
   "title": "CTE + Window: Dept Size Rank",
-  "desc": "Use a CTE to count employees per department, then use RANK() OVER the results to rank departments by size. Show department, count, and size_rank.",
+  "desc": "Use a CTE to count employees per department, then use RANK() OVER the results to rank departments by size. Show department, count, and size_rank. Alias the column as <code>cnt</code>.",
   "concepts": [
    "CTE",
    "RANK",
@@ -4273,7 +4274,7 @@
   "seq": 6,
   "ordered": true,
   "title": "Depts Above Company Average",
-  "desc": "Use a CTE for company average salary, then show each department's budget, avg salary, and whether it's above/below company avg. Order by dept avg descending.",
+  "desc": "Use a CTE for company average salary, then show each department's budget, avg salary, and whether it's above/below company avg. Order by dept avg descending. Alias the columns as <code>dept_avg_salary</code> and <code>vs_company</code>.",
   "concepts": [
    "CTE",
    "CASE",
@@ -4291,7 +4292,7 @@
   "seq": 7,
   "ordered": true,
   "title": "Project Count Pivot by Dept",
-  "desc": "For each department, count total employees, those with projects, and those without using CASE with LEFT JOIN. Order by department.",
+  "desc": "For each department, count total employees, those with projects, and those without using CASE with LEFT JOIN. Order by department. Alias the column as <code>without_projects</code>.",
   "concepts": [
    "LEFT JOIN",
    "CASE",
@@ -4327,7 +4328,7 @@
   "seq": 9,
   "ordered": false,
   "title": "Name Pattern Pivot",
-  "desc": "Count employees whose names start with 'A', end with 'e', or contain 'i' \u2014 all in separate columns using CASE and LIKE.",
+  "desc": "Count employees whose names start with 'A', end with 'e', or contain 'i' — all in separate columns using CASE and LIKE. Alias the columns as <code>starts_with_a</code>, <code>ends_with_e</code>, and <code>contains_i</code>.",
   "concepts": [
    "CASE",
    "COUNT",
@@ -4337,7 +4338,7 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
   "solution": "SELECT COUNT(CASE WHEN name LIKE 'A%' THEN 1 END) AS starts_with_a, COUNT(CASE WHEN name LIKE '%e' THEN 1 END) AS ends_with_e, COUNT(CASE WHEN name LIKE '%i%' THEN 1 END) AS contains_i FROM employees",
-  "hint": "Each COUNT(CASE WHEN ... THEN 1 END) is independent \u2014 the same row can be counted in multiple columns."
+  "hint": "Each COUNT(CASE WHEN ... THEN 1 END) is independent — the same row can be counted in multiple columns."
  },
  {
   "id": 1009,
@@ -4363,7 +4364,7 @@
   "seq": 11,
   "ordered": true,
   "title": "Dept Stats Matrix",
-  "desc": "For each department, show total employees, avg salary (rounded), total salary of high earners (>=80000), and avg salary of high earners (rounded). Order by department.",
+  "desc": "For each department, show total employees, avg salary (rounded), total salary of high earners (>=80000), and avg salary of high earners (rounded). Order by department. Alias the columns as <code>high_earner_total</code> and <code>high_earner_avg</code>.",
   "concepts": [
    "CASE",
    "SUM",
@@ -4382,7 +4383,7 @@
   "seq": 12,
   "ordered": true,
   "title": "Dept Salary Rank with Tier",
-  "desc": "Use a CTE to compute each department's average salary and rank, then label tiers (Top 2 = 'Top Tier', else 'Standard'). Order by rank.",
+  "desc": "Use a CTE to compute each department's average salary and rank, then label tiers (Top 2 = 'Top Tier', else 'Standard'). Order by rank. Alias the columns as <code>avg_salary</code> and <code>salary_rank</code>.",
   "concepts": [
    "CTE",
    "RANK",
@@ -4400,7 +4401,7 @@
   "seq": 13,
   "ordered": true,
   "title": "High Earner Percentage by Dept",
-  "desc": "For each department, show total employees, count of high earners (>=80000), and the percentage of high earners rounded to 1 decimal. Order by percentage descending.",
+  "desc": "For each department, show total employees, count of high earners (>=80000), and the percentage of high earners rounded to 1 decimal. Order by percentage descending. Alias the column as <code>pct_high</code>.",
   "concepts": [
    "CASE",
    "COUNT",
@@ -4437,7 +4438,7 @@
   "seq": 15,
   "ordered": true,
   "title": "Department Project Report",
-  "desc": "For each department (via departments LEFT JOIN), show employee count, high earner count, and project count. Order by department name.",
+  "desc": "For each department (via departments LEFT JOIN), show employee count, high earner count, and project count. Order by department name. Alias the columns as <code>employees</code>, <code>high_earners</code>, and <code>projects</code>.",
   "concepts": [
    "LEFT JOIN",
    "CASE",
@@ -4447,7 +4448,7 @@
   "schema": "CREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
   "data": "INSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);\nINSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','Active'),\n  (2,'Beta',3,'2024-07-15','Active'),\n  (3,'Gamma',6,'2024-08-01','Active'),\n  (4,'Delta',NULL,'2024-09-01','Planning'),\n  (5,'Epsilon',1,'2024-05-15','Completed'),\n  (6,'Zeta',NULL,'2024-10-01','Planning'),\n  (7,'Eta',9,'2024-06-30','Active');\n",
   "solution": "SELECT d.name AS department, COUNT(DISTINCT e.id) AS employees, COUNT(DISTINCT CASE WHEN e.salary >= 80000 THEN e.id END) AS high_earners, COUNT(DISTINCT p.id) AS projects FROM departments d LEFT JOIN employees e ON d.name = e.department LEFT JOIN projects p ON e.id = p.lead_id GROUP BY d.name ORDER BY d.name",
-  "hint": "Multiple LEFT JOINs chain: departments \u2192 employees \u2192 projects. DISTINCT prevents double-counting when an employee has multiple projects."
+  "hint": "Multiple LEFT JOINs chain: departments → employees → projects. DISTINCT prevents double-counting when an employee has multiple projects."
  },
  {
   "id": 1015,
@@ -4455,7 +4456,7 @@
   "seq": 16,
   "ordered": true,
   "title": "Salary Gap Analysis (LEAD + CASE)",
-  "desc": "Use a CTE with ROW_NUMBER and LEAD, then label the gap between consecutive salaries as 'Big Gap' (>10k), 'Medium Gap' (>5k), or 'Small Gap'. Order by rank.",
+  "desc": "Use a CTE with ROW_NUMBER and LEAD, then label the gap between consecutive salaries as 'Big Gap' (>10k), 'Medium Gap' (>5k), or 'Small Gap'. Order by rank. Alias the columns as <code>rn</code>, <code>next_salary</code>, and <code>gap_type</code>.",
   "concepts": [
    "CTE",
    "LEAD",
@@ -4473,7 +4474,7 @@
   "seq": 17,
   "ordered": true,
   "title": "Ultimate Department Report",
-  "desc": "Using a CTE, compute per-department stats (count, avg salary, max salary, high earner count, percentage high). Then add RANK and a composition label. Order by salary rank.",
+  "desc": "Using a CTE, compute per-department stats (count, avg salary, max salary, high earner count, percentage high). Then add RANK and a composition label. Order by salary rank. Alias the columns as <code>emp_count</code>, <code>high_count</code>, and <code>pct_high</code>.",
   "concepts": [
    "CTE",
    "CASE",
@@ -4492,7 +4493,7 @@
   "seq": 18,
   "ordered": true,
   "title": "Org Chart with Role Type",
-  "desc": "Use a recursive CTE for the org chart, then label each employee's role: 'Executive' at level 0, 'Engineer' for Engineering at level >0, 'Staff' otherwise. Order by level then name.",
+  "desc": "Use a recursive CTE for the org chart, then label each employee's role: 'Executive' at level 0, 'Engineer' for Engineering at level >0, 'Staff' otherwise. Order by level then name. Alias the column as <code>role_type</code>.",
   "concepts": [
    "WITH RECURSIVE",
    "CASE",
@@ -4509,7 +4510,7 @@
   "seq": 19,
   "ordered": true,
   "title": "Tenure Quartiles and Bands",
-  "desc": "Using a CTE, compute each employee's tenure in years as of 2025-01-01 (rounded to 1 dp), then assign NTILE quartile and tenure band (Veteran >=5yr, Established 3-5yr, New <3yr). Order by tenure descending.",
+  "desc": "Using a CTE, compute each employee's tenure in years as of 2025-01-01 (rounded to 1 dp), then assign NTILE quartile and tenure band (Veteran >=5yr, Established 3-5yr, New <3yr). Order by tenure descending. Alias the columns as <code>years_tenure</code> and <code>tenure_quartile</code>.",
   "concepts": [
    "CTE",
    "julianday",
@@ -4547,7 +4548,7 @@
   "seq": 21,
   "ordered": true,
   "title": "The Grand Report",
-  "desc": "Combine EVERYTHING: recursive CTE for org chart, CTE for dept averages, window function for dept salary rank, and CASE for above/below dept avg. Order by level, dept avg descending, then salary descending.",
+  "desc": "Combine EVERYTHING: recursive CTE for org chart, CTE for dept averages, window function for dept salary rank, and CASE for above/below dept avg. Order by level, dept avg descending, then salary descending. Alias the column as <code>vs_dept_avg</code>.",
   "concepts": [
    "WITH RECURSIVE",
    "CTE",
