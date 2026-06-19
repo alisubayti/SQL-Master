@@ -329,8 +329,7 @@ function previewSchema(p) {
     let html = '';
     for (const t of tables) {
       const name = t.values[0][0];
-      const info = db.exec(`SELECT sql FROM sqlite_master WHERE name='${name}'`);
-      html += `<h4>${name}</h4><code style="color:#8b949e">${info[0].values[0][0]}</code><br>`;
+      html += `<h4>${name}</h4>`;
       const data = db.exec(`SELECT * FROM "${name}" LIMIT 8`);
       if (data.length) {
         html += '<table><tr>' + data[0].columns.map(c => `<th>${c}</th>`).join('') + '</tr>';
