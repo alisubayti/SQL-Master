@@ -5075,5 +5075,204 @@
   "hint": "UPDATE loans SET returned_date = '2025-01-15' WHERE id = 5 — the WHERE clause limits the change to that one loan.",
   "dml": true,
   "target_table": "loans"
+ },
+ {
+  "id": 1058,
+  "level": 13,
+  "seq": 1,
+  "ordered": true,
+  "title": "Savings Accounts",
+  "desc": "Show savings accounts: account id aliased as <code>account_id</code> and balance. Order by balance descending.",
+  "concepts": [
+   "SELECT",
+   "WHERE",
+   "ORDER BY"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT id AS account_id, balance FROM accounts WHERE account_type = 'savings' ORDER BY balance DESC",
+  "hint": "Filter with WHERE account_type = 'savings', then ORDER BY balance DESC."
+ },
+ {
+  "id": 1059,
+  "level": 13,
+  "seq": 2,
+  "ordered": true,
+  "title": "Newest Customers",
+  "desc": "Show customers who joined in 2023 or later: name, city and joined_date. Order by joined_date descending, then name.",
+  "concepts": [
+   "WHERE",
+   "ORDER BY"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT name, city, joined_date FROM customers WHERE joined_date >= '2023-01-01' ORDER BY joined_date DESC, name",
+  "hint": "ISO dates compare correctly as text: WHERE joined_date >= '2023-01-01' keeps 2023+ joiners."
+ },
+ {
+  "id": 1060,
+  "level": 13,
+  "seq": 3,
+  "ordered": true,
+  "title": "Multi-Account Customers",
+  "desc": "Show customers who hold at least 2 accounts: customer_id and their account count aliased as <code>account_count</code>. Order by account_count descending, then customer_id.",
+  "concepts": [
+   "GROUP BY",
+   "HAVING",
+   "COUNT"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT customer_id, COUNT(*) AS account_count FROM accounts GROUP BY customer_id HAVING COUNT(*) >= 2 ORDER BY account_count DESC, customer_id",
+  "hint": "GROUP BY customer_id collapses accounts per customer; HAVING COUNT(*) >= 2 keeps multi-account customers."
+ },
+ {
+  "id": 1061,
+  "level": 13,
+  "seq": 4,
+  "ordered": true,
+  "title": "Every Transaction, Labelled",
+  "desc": "Label every transaction: customer name aliased as <code>customer</code>, account_type, txn_date, kind and amount. Order by txn_date, then transaction id.",
+  "concepts": [
+   "JOIN",
+   "ORDER BY"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT c.name AS customer, a.account_type, t.txn_date, t.kind, t.amount FROM transactions t JOIN accounts a ON a.id = t.account_id JOIN customers c ON c.id = a.customer_id ORDER BY t.txn_date, t.id",
+  "hint": "transactions reaches customers through accounts: JOIN accounts ON a.id = t.account_id, then customers ON c.id = a.customer_id."
+ },
+ {
+  "id": 1062,
+  "level": 13,
+  "seq": 5,
+  "ordered": true,
+  "title": "Customers With No Accounts",
+  "desc": "Show the names of customers who hold no account at all, ordered by name.",
+  "concepts": [
+   "LEFT JOIN",
+   "IS NULL"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT c.name FROM customers c LEFT JOIN accounts a ON a.customer_id = c.id WHERE a.id IS NULL ORDER BY c.name",
+  "hint": "LEFT JOIN keeps every customer; customers with no account get a NULL account id. WHERE a.id IS NULL isolates exactly them."
+ },
+ {
+  "id": 1063,
+  "level": 13,
+  "seq": 6,
+  "ordered": true,
+  "title": "Dormant Accounts",
+  "desc": "Show accounts with no transactions yet: account id aliased as <code>account_id</code>, account_type, and the owner's name aliased as <code>customer</code>. Order by account_id.",
+  "concepts": [
+   "LEFT JOIN",
+   "IS NULL",
+   "JOIN"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT a.id AS account_id, a.account_type, c.name AS customer FROM accounts a JOIN customers c ON c.id = a.customer_id LEFT JOIN transactions t ON t.account_id = a.id WHERE t.id IS NULL ORDER BY a.id",
+  "hint": "LEFT JOIN transactions onto accounts and keep t.id IS NULL rows — account 10 has never been used. Join customers too for the owner name."
+ },
+ {
+  "id": 1064,
+  "level": 13,
+  "seq": 7,
+  "ordered": true,
+  "title": "Transactions per Account, Zero Included",
+  "desc": "Show every account with its transaction count aliased as <code>txn_count</code>, including dormant accounts. Order by txn_count descending, then account_id.",
+  "concepts": [
+   "LEFT JOIN",
+   "GROUP BY",
+   "COUNT"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT a.id AS account_id, COUNT(t.id) AS txn_count FROM accounts a LEFT JOIN transactions t ON t.account_id = a.id GROUP BY a.id ORDER BY txn_count DESC, a.id",
+  "hint": "COUNT(t.id) counts real transactions, so the dormant account gets 0. COUNT(*) would give it a phantom count of 1."
+ },
+ {
+  "id": 1065,
+  "level": 13,
+  "seq": 8,
+  "ordered": true,
+  "title": "Accounts That Both Deposit and Withdraw",
+  "desc": "Show account ids that have BOTH deposits and withdrawals. Use INTERSECT on the two account lists. Order by account_id.",
+  "concepts": [
+   "INTERSECT",
+   "WHERE"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT account_id FROM transactions WHERE kind = 'deposit' INTERSECT SELECT account_id FROM transactions WHERE kind = 'withdrawal' ORDER BY account_id",
+  "hint": "Each SELECT lists account ids for one kind; INTERSECT keeps accounts present in both lists."
+ },
+ {
+  "id": 1066,
+  "level": 13,
+  "seq": 9,
+  "ordered": true,
+  "title": "Big Withdrawals",
+  "desc": "Show withdrawals over 900: customer name aliased as <code>customer</code>, amount and txn_date. Order by amount descending.",
+  "concepts": [
+   "JOIN",
+   "WHERE"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT c.name AS customer, t.amount, t.txn_date FROM transactions t JOIN accounts a ON a.id = t.account_id JOIN customers c ON c.id = a.customer_id WHERE t.kind = 'withdrawal' AND t.amount > 900 ORDER BY t.amount DESC",
+  "hint": "Filter kind = 'withdrawal' AND amount > 900, joining through accounts to reach customer names."
+ },
+ {
+  "id": 1067,
+  "level": 13,
+  "seq": 10,
+  "ordered": true,
+  "title": "Largest Transaction per Account",
+  "desc": "For each account with any transactions, show its largest transaction: account_id, kind, amount and txn_date. Use a CTE with ROW_NUMBER() OVER (PARTITION BY account ORDER BY amount DESC) and keep rank 1. Order by account_id.",
+  "concepts": [
+   "CTE",
+   "window function",
+   "ROW_NUMBER"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "WITH ranked AS (SELECT account_id, kind, amount, txn_date, ROW_NUMBER() OVER (PARTITION BY account_id ORDER BY amount DESC) AS rn FROM transactions) SELECT account_id, kind, amount, txn_date FROM ranked WHERE rn = 1 ORDER BY account_id",
+  "hint": "Rank each account's transactions by amount descending; the outer query keeps rn = 1. Accounts with no transactions never enter the ranking."
+ },
+ {
+  "id": 1068,
+  "level": 13,
+  "seq": 11,
+  "ordered": true,
+  "title": "Deposits, Withdrawals and Net Flow by Type",
+  "desc": "Pivot transactions by account_type: deposit total aliased as <code>deposit_total</code>, withdrawal total aliased as <code>withdrawal_total</code>, and net flow (deposits minus withdrawals) aliased as <code>net_flow</code>. Use conditional aggregation. Order by account_type.",
+  "concepts": [
+   "GROUP BY",
+   "CASE",
+   "pivot"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "SELECT a.account_type, SUM(CASE WHEN t.kind = 'deposit' THEN t.amount ELSE 0 END) AS deposit_total, SUM(CASE WHEN t.kind = 'withdrawal' THEN t.amount ELSE 0 END) AS withdrawal_total, SUM(CASE WHEN t.kind = 'deposit' THEN t.amount ELSE -t.amount END) AS net_flow FROM accounts a JOIN transactions t ON t.account_id = a.id GROUP BY a.account_type ORDER BY a.account_type",
+  "hint": "Three CASE sums in one GROUP BY: deposits add amount in deposit_total, withdrawals in withdrawal_total, and net_flow signs them (+deposit / −withdrawal)."
+ },
+ {
+  "id": 1069,
+  "level": 13,
+  "seq": 12,
+  "ordered": false,
+  "title": "Record a Deposit",
+  "desc": "Account 10 (Chen Wei's dormant checking account) just received a deposit of 500 on '2025-01-05'. INSERT it as a new transaction row (next id is 19).",
+  "concepts": [
+   "INSERT"
+  ],
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE accounts (\n  id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL,\n  account_type TEXT NOT NULL, opened_date TEXT NOT NULL, balance REAL NOT NULL);\nCREATE TABLE transactions (\n  id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,\n  txn_date TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL);",
+  "data": "INSERT INTO customers VALUES\n  (1,'Huda Salem','Riyadh','2022-01-15'),\n  (2,'Omar Farouk','Jeddah','2022-06-20'),\n  (3,'Priya Nair','Dubai','2023-02-11'),\n  (4,'Lucas Meyer','Berlin','2021-11-05'),\n  (5,'Chen Wei','Singapore','2023-09-01'),\n  (6,'Fatima Noor','Kuwait City','2024-01-22'),\n  (7,'Ivan Petrov','Warsaw','2022-04-18'),\n  (8,'Laila Haddad','Cairo','2024-07-30'),\n  (9,'Peter Novak','Prague','2024-11-03');\nINSERT INTO accounts VALUES\n  (1,1,'checking','2022-01-15',4200),\n  (2,1,'savings','2022-03-01',15000),\n  (3,2,'checking','2022-06-20',800),\n  (4,3,'checking','2023-02-11',2600),\n  (5,3,'savings','2023-05-17',9800),\n  (6,4,'savings','2021-11-05',45000),\n  (7,6,'checking','2024-01-22',350),\n  (8,7,'checking','2022-04-18',1200),\n  (9,8,'savings','2024-07-30',6400),\n  (10,5,'checking','2023-09-01',0);\nINSERT INTO transactions VALUES\n  (1,1,'2024-01-10','deposit',2000),\n  (2,1,'2024-01-15','withdrawal',300),\n  (3,1,'2024-03-05','deposit',1500),\n  (4,2,'2024-01-20','deposit',5000),\n  (5,2,'2024-06-01','withdrawal',1000),\n  (6,3,'2024-02-14','deposit',900),\n  (7,3,'2024-02-20','withdrawal',950),\n  (8,4,'2024-03-11','deposit',2600),\n  (9,5,'2024-04-02','deposit',4800),\n  (10,5,'2024-05-19','withdrawal',2000),\n  (11,6,'2024-01-25','deposit',45000),\n  (12,7,'2024-03-15','deposit',350),\n  (13,8,'2024-05-05','deposit',1200),\n  (14,8,'2024-05-06','withdrawal',200),\n  (15,9,'2024-08-14','deposit',6400),\n  (16,4,'2024-09-09','withdrawal',400),\n  (17,2,'2024-10-01','deposit',2500),\n  (18,5,'2024-11-11','deposit',1000)",
+  "solution": "INSERT INTO transactions VALUES (19, 10, '2025-01-05', 'deposit', 500)",
+  "hint": "INSERT INTO transactions VALUES (19, 10, '2025-01-05', 'deposit', 500) — columns in table order: id, account_id, txn_date, kind, amount.",
+  "dml": true,
+  "target_table": "transactions"
  }
 ]
