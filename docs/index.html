@@ -142,6 +142,11 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
 .mi-frac{color:#a8b3bf;font-size:0.9em}
 .mi-bar{display:block;height:5px;background:#21262d;border-radius:3px;margin-top:7px;overflow:hidden}
 .mi-fill{display:block;height:100%;background:#3fb950}
+/* Review queue */
+.review-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1a3a5c;border:1px solid #58a6ff;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:0.9em}
+.review-bar .nb{margin:0}
+.review-bar .pbtns{display:flex;gap:8px;align-items:center}
+.pmeta button:disabled{opacity:0.45;cursor:default;text-decoration:none}
 /* SQL autocomplete */
 .edwrap{position:relative}
 .edwrap .ed{display:block}
@@ -161,7 +166,7 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
 
     <!-- Progress bar -->
     <div class="pb"><div id="progFill" style="width:0%"></div></div>
-    <div class="pmeta"><span id="progText">0 / 0 solved</span><span class="pbtns"><button id="continueBtn" title="Jump to the first unsolved problem">Continue ▶</button><button id="resetBtn" title="Clear all solved progress">Reset progress</button></span></div>
+    <div class="pmeta"><span id="progText">0 / 0 solved</span><span class="pbtns"><button id="reviewBtn" class="rb">🔁 Review</button><button id="continueBtn" title="Jump to the first unsolved problem">Continue ▶</button><button id="resetBtn" title="Clear all solved progress">Reset progress</button></span></div>
 
     <!-- Level selection -->
     <div class="ls" id="levelList"></div>
@@ -188,6 +193,10 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
 
     <!-- Problem display -->
     <div id="probArea" style="display:none">
+      <div id="reviewBar" class="review-bar" style="display:none">
+        <span id="reviewText"></span>
+        <span class="pbtns"><button type="button" class="nb" id="reviewNextBtn">Next review ▶</button><button type="button" class="nb" id="reviewExitBtn">Exit</button></span>
+      </div>
       <div id="levelIntro" class="introCard" style="display:none"></div>
       <div class="ph" id="probHeader"></div>
       <div id="schemaWrap">
@@ -360,6 +369,9 @@ let introSeen = loadStored('sql_master_intro_seen', {}); // level -> true
 let suppressHash = false;
 let acItems = [], acIndex = 0, acReplaceStart = 0;
 let catalogCache = {};
+// Review queue session (in-memory only; due state derives from attempts)
+let reviewMode = false, reviewQueue = [], reviewPos = 0, reviewJumping = false;
+let sessionHint = false, sessionSolution = false;
 
 const LEVEL_META = [
   {n:1, t:'SELECT & Basics', d:'SELECT, WHERE, ORDER BY, LIMIT, LIKE, BETWEEN', cls:'v1'},
@@ -731,6 +743,8 @@ function showProblem() {
     (p.dml === true ? `<span class="dml-badge">✏️ Graded on final ${esc(p.target_table)} table state — each Run starts from the original data</span>` : '');
 
   hideAc();
+  sessionHint = false;
+  sessionSolution = false;
   const sqlInput = document.getElementById('sqlInput');
   sqlInput.value = drafts[p.id] || '';
   sqlInput.placeholder = p.dml === true
@@ -752,6 +766,14 @@ function showProblem() {
 
   updateProgress();
   hideIntro(false); // intro shows only on level entry (handled in selectLevel)
+  // Leaving the current review problem by any other navigation ends the session.
+  if (reviewMode && !reviewJumping) {
+    const cur = filtered[currentIdx];
+    if (!cur || cur.id !== reviewQueue[reviewPos]) {
+      reviewMode = false;
+      document.getElementById('reviewBar').style.display = 'none';
+    }
+  }
   updateRoute();
 }
 
@@ -875,6 +897,10 @@ function runQuery() {
     const correct = resultsMatch(p, userResult, solResult);
 
     if (correct) {
+      touchAttempt({ solvedAt: Date.now() });
+      if (reviewMode && reviewQueue[reviewPos] === p.id && !sessionHint && !sessionSolution) {
+        touchAttempt({ reviewed: true, reviewedAt: Date.now() });
+      }
       showResult('ok', isDml ? `✓ Correct! The ${p.target_table} table now matches.` : '✓ Correct!', columns, userRows);
       solved.add(p.id);
       storeJSON('sql_master_solved', [...solved]);
@@ -978,8 +1004,77 @@ function updateProgress() {
   const pct = total ? Math.round(solved.size / total * 100) : 0;
   document.getElementById('progFill').style.width = pct + '%';
   document.getElementById('progText').textContent = `${solved.size} / ${total} solved`;
+  const rb = document.getElementById('reviewBtn');
+  if (rb) {
+    const due = getReviewQueue().length;
+    rb.disabled = due === 0;
+    rb.textContent = due ? `🔁 Review (${due})` : '🔁 Review ✓';
+    rb.title = due
+      ? 'Resurface hint-assisted solves and solves older than a week'
+      : 'Nothing due for review right now';
+  }
 }
 
+const REVIEW_STALE_MS = 7 * 24 * 60 * 60 * 1000;
+const REVIEW_SESSION_SIZE = 10;
+function getReviewQueue() {
+  const now = Date.now();
+  const due = [];
+  for (const p of PROBLEMS) {
+    if (!solved.has(p.id)) continue;
+    const a = attempts[p.id] || {};
+    const assisted = !!(a.hint || a.solution);
+    if (assisted && !a.reviewed) {
+      due.push({ id: p.id, tier: 0, ts: a.solvedAt || 0 });
+    } else {
+      const last = a.reviewedAt || a.solvedAt || 0;
+      if (last && now - last >= REVIEW_STALE_MS) due.push({ id: p.id, tier: 1, ts: last });
+    }
+  }
+  due.sort((x, y) => (x.tier - y.tier) || (x.ts - y.ts));
+  return due;
+}
+function updateReviewBar() {
+  const bar = document.getElementById('reviewBar');
+  if (!reviewMode) { bar.style.display = 'none'; return; }
+  bar.style.display = 'flex';
+  document.getElementById('reviewText').textContent =
+    `🔁 Review ${reviewPos + 1} of ${reviewQueue.length} — clear it by solving without hints.`;
+  document.getElementById('reviewNextBtn').textContent =
+    reviewPos >= reviewQueue.length - 1 ? 'Finish ✓' : 'Next review ▶';
+}
+function jumpToReviewCurrent() {
+  const p = PROBLEMS.find(x => x.id === reviewQueue[reviewPos]);
+  if (!p) return;
+  reviewJumping = true;
+  const idx = PROBLEMS.filter(x => x.level === p.level).findIndex(x => x.id === p.id);
+  selectLevel(p.level, idx);
+  reviewJumping = false;
+  updateReviewBar();
+}
+function startReview() {
+  const q = getReviewQueue().slice(0, REVIEW_SESSION_SIZE);
+  if (!q.length) return;
+  reviewQueue = q.map(d => d.id);
+  reviewPos = 0;
+  reviewMode = true;
+  jumpToReviewCurrent();
+}
+function nextReview() {
+  reviewPos++;
+  if (reviewPos >= reviewQueue.length) {
+    reviewMode = false;
+    updateReviewBar();
+    goHome();
+    return;
+  }
+  jumpToReviewCurrent();
+}
+function exitReview() {
+  reviewMode = false;
+  updateReviewBar();
+  goHome();
+}
 function continueProblem() {
   const next = PROBLEMS.find(p => !solved.has(p.id));
   if (!next) { alert(`All ${PROBLEMS.length} problems solved — nice work!`); return; }
@@ -1204,12 +1299,17 @@ document.getElementById('prevBtn').onclick = prevProblem;
 document.getElementById('nextBtn').onclick = nextProblem;
 document.getElementById('hintBtn').onclick = (e) => {
   e.currentTarget.setAttribute('aria-expanded', document.getElementById('hintBox').classList.toggle('show'));
+  sessionHint = true;
   touchAttempt({ hint: true });
 };
 document.getElementById('solutionBtn').onclick = (e) => {
   e.currentTarget.setAttribute('aria-expanded', document.getElementById('solutionBox').classList.toggle('show'));
+  sessionSolution = true;
   touchAttempt({ solution: true });
 };
+document.getElementById('reviewBtn').onclick = startReview;
+document.getElementById('reviewNextBtn').onclick = nextReview;
+document.getElementById('reviewExitBtn').onclick = exitReview;
 document.getElementById('continueBtn').onclick = continueProblem;
 document.getElementById('homeBtn').onclick = goHome;
 document.getElementById('homeBtn').onkeydown = (e) => {
