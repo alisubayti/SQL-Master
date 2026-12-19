@@ -141,33 +141,65 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 
 <script>
 // ═══════════════════════════════════════
-// ENGINE (faithful JS port, Stage 2 verified)
-// ═══════════════════════════════════════
+// ENGINE (positional grading — verify_parity.py extracts this block)
+// Values are compared positionally as arrays. Column names are ignored
+// unless a problem sets "strict_aliases": true (pure aliasing lessons).
+// Column COUNT must match even for empty results, so a duplicated or
+// missing column can never pass by collapsing into row objects.
+// ═══ ENGINE START ═══
 function tolerantVal(v) {
   if (typeof v === 'number') return Math.round(v * 1e6) / 1e6;
   return v;
 }
-function tolerantRow(row) {
-  const out = {};
-  for (const [k, v] of Object.entries(row)) out[k] = tolerantVal(v);
-  return out;
+function normalizeRows(rows, ordered) {
+  const norm = rows.map(r => JSON.stringify(r.map(tolerantVal)));
+  return ordered ? norm : norm.sort();
 }
-function normalizeUnordered(rows) {
-  return rows.map(r => JSON.stringify(Object.entries(tolerantRow(r)).sort())).sort();
+function columnsOf(result) {
+  return (result && result.length) ? result[0].columns.slice() : [];
 }
-function normalizeOrdered(rows) {
-  return rows.map(r => JSON.stringify(Object.entries(tolerantRow(r)).sort()));
+function rowsOf(result) {
+  return (result && result.length) ? result[0].values.map(r => r.slice()) : [];
 }
-function resultsMatch(problem, userRows, solutionRows) {
-  const ordered = problem.ordered === true;
-  const normUser = ordered ? normalizeOrdered(userRows) : normalizeUnordered(userRows);
-  const normSol = ordered ? normalizeOrdered(solutionRows) : normalizeUnordered(solutionRows);
-  if (normUser.length !== normSol.length) return false;
-  for (let i = 0; i < normUser.length; i++) {
-    if (normUser[i] !== normSol[i]) return false;
+function resultsMatch(problem, userResult, solResult) {
+  const uCols = columnsOf(userResult), sCols = columnsOf(solResult);
+  if (uCols.length !== sCols.length) return false;
+  if (problem.strict_aliases === true) {
+    for (let i = 0; i < uCols.length; i++) {
+      if (uCols[i].trim().toLowerCase() !== sCols[i].trim().toLowerCase()) return false;
+    }
+  }
+  const u = normalizeRows(rowsOf(userResult), problem.ordered === true);
+  const s = normalizeRows(rowsOf(solResult), problem.ordered === true);
+  if (u.length !== s.length) return false;
+  for (let i = 0; i < u.length; i++) {
+    if (u[i] !== s[i]) return false;
   }
   return true;
 }
+function stripLiteralsAndComments(sql) {
+  let out = '', i = 0;
+  while (i < sql.length) {
+    const c = sql[i], n = sql[i + 1] || '';
+    if (c === '-' && n === '-') { while (i < sql.length && sql[i] !== '\n') i++; }
+    else if (c === '/' && n === '*') { i += 2; while (i < sql.length && !(sql[i] === '*' && sql[i + 1] === '/')) i++; i += 2; }
+    else if (c === "'" || c === '"' || c === '`') {
+      const q = c; i++;
+      while (i < sql.length) {
+        if (sql[i] === q) { if (sql[i + 1] === q) { i += 2; continue; } i++; break; }
+        i++;
+      }
+      out += "''";
+    }
+    else { out += c; i++; }
+  }
+  return out;
+}
+function validateSingleStatement(sql) {
+  const stripped = stripLiteralsAndComments(sql).trim().replace(/;\s*$/, '');
+  return !stripped.includes(';');
+}
+// ═══ ENGINE END ═══
 
 // ═══════════════════════════════════════
 // STATE
@@ -321,11 +353,7 @@ function esc(s) {
 function previewSchema(p) {
   const div = document.getElementById('schemaView');
   try {
-    const db = new SQL.Database();
-    for (const stmt of (p.schema + ';' + p.data).split(';')) {
-      const s = stmt.trim();
-      if (s) db.run(s + ';');
-    }
+    const db = buildDb(p);
     const tables = db.exec("SELECT name FROM sqlite_master WHERE type='table'");
     let html = '';
     for (const t of tables) {
@@ -350,6 +378,13 @@ function previewSchema(p) {
 // ═══════════════════════════════════════
 // RUN QUERY
 // ═══════════════════════════════════════
+function buildDb(p) {
+  const db = new SQL.Database();
+  const setup = [p.schema, p.data].filter(s => s && s.trim()).join(';\n');
+  if (setup) db.exec(setup);
+  return db;
+}
+
 function runQuery() {
   if (!SQL) { showResult('err', 'sql.js not loaded yet'); return; }
   const p = filtered[currentIdx];
@@ -360,42 +395,28 @@ function runQuery() {
 
   const upper = sql.toUpperCase().trim();
   if (!upper.startsWith('SELECT') && !upper.startsWith('WITH')) {
-    showResult('err', 'Only SELECT and WITH queries are allowed');
+    showResult('err', 'Only SELECT and WITH … SELECT queries are allowed');
+    return;
+  }
+  if (!validateSingleStatement(sql)) {
+    showResult('err', 'Please run a single query at a time');
     return;
   }
 
+  let userDb = null, solDb = null;
   try {
-    const db = new SQL.Database();
+    // The solution runs on its own fresh database, independently of the
+    // user's query, so nothing typed in the editor can influence it.
+    solDb = buildDb(p);
+    const solResult = solDb.exec(p.solution.replace(/;\s*$/, ''));
 
-    for (const stmt of (p.schema + ';' + p.data).split(';')) {
-      const s = stmt.trim();
-      if (s) db.run(s + ';');
-    }
+    userDb = buildDb(p);
+    userDb.run('PRAGMA query_only = ON');
+    const userResult = userDb.exec(sql.replace(/;\s*$/, ''));
 
-    const userResult = db.exec(sql);
-    let userRows = [], columns = [];
-    if (userResult.length) {
-      columns = userResult[0].columns;
-      userRows = userResult[0].values.map(row => {
-        const obj = {};
-        columns.forEach((col, i) => { obj[col] = row[i]; });
-        return obj;
-      });
-    }
-
-    const solResult = db.exec(p.solution);
-    let solRows = [];
-    if (solResult.length) {
-      solRows = solResult[0].values.map(row => {
-        const obj = {};
-        solResult[0].columns.forEach((col, i) => { obj[col] = row[i]; });
-        return obj;
-      });
-    }
-
-    db.close();
-
-    const correct = resultsMatch(p, userRows, solRows);
+    const columns = columnsOf(userResult);
+    const userRows = rowsOf(userResult);
+    const correct = resultsMatch(p, userResult, solResult);
 
     if (correct) {
       showResult('ok', '✓ Correct!', columns, userRows);
@@ -410,7 +431,14 @@ function runQuery() {
       document.getElementById('resultBox').innerHTML += expHtml;
     }
   } catch(e) {
-    showResult('err', 'Error: ' + e.message);
+    let m = e.message || String(e);
+    if (/readonly|query_only|attempt to write/i.test(m)) {
+      m = 'Only read-only queries are allowed (SELECT / WITH … SELECT)';
+    }
+    showResult('err', 'Error: ' + m);
+  } finally {
+    if (userDb) { try { userDb.close(); } catch(e) {} }
+    if (solDb) { try { solDb.close(); } catch(e) {} }
   }
 }
 
@@ -430,10 +458,13 @@ function showResult(type, message, columns, rows) {
   if (rows && rows.length) {
     html += '<table><tr>' + columns.map(c => `<th>${c}</th>`).join('') + '</tr>';
     for (const row of rows) {
-      html += '<tr>' + columns.map(c => `<td>${row[c] === null ? 'NULL' : row[c]}</td>`).join('') + '</tr>';
+      html += '<tr>' + columns.map((c, i) => `<td>${row[i] === null ? 'NULL' : row[i]}</td>`).join('') + '</tr>';
     }
     html += `<p style="color:#8b949e;margin-top:4px">${rows.length} row${rows.length !== 1 ? 's' : ''}</p>`;
     html += '</table>';
+  } else if (columns && columns.length) {
+    html += '<table><tr>' + columns.map(c => `<th>${c}</th>`).join('') + '</tr></table>';
+    html += '<p style="color:#8b949e;margin-top:4px">0 rows</p>';
   } else {
     html += '<p style="color:#8b949e">0 rows</p>';
   }

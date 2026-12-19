@@ -59,7 +59,8 @@
   "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT, city TEXT,\n  country TEXT, age INTEGER);",
   "data": "INSERT INTO customers VALUES\n  (1,'Acme Corp','New York','USA',12),\n  (2,'Globex Inc','London','UK',8),\n  (3,'Initech','San Francisco','USA',5),\n  (4,'Hooli','Palo Alto','USA',10),\n  (5,'Umbrella Co','London','UK',15),\n  (6,'Stark Industries','New York','USA',20),\n  (7,'Wayne Enterprises','Gotham','USA',25),\n  (8,'Cyberdyne','Tokyo','Japan',18),\n  (9,'Wonka Industries','London','UK',30),\n  (10,'Oscorp','New York','USA',14),\n  (11,'London Imports','New London','UK',3);",
   "solution": "SELECT name AS Company FROM customers",
-  "hint": "Use AS to give a column a different label in the output."
+  "hint": "Use AS to give a column a different label in the output.",
+  "strict_aliases": true
  },
  {
   "id": 8,
@@ -528,7 +529,8 @@
   "schema": "CREATE TABLE products (\n  id INTEGER PRIMARY KEY, name TEXT, category TEXT,\n  price REAL, stock INTEGER);",
   "data": "INSERT INTO products VALUES\n  (1,'Wireless Mouse','Electronics',29.99,150),\n  (2,'Mechanical Keyboard','Electronics',89.99,75),\n  (3,'USB-C Hub','Electronics',45.00,200),\n  (4,'Desk Lamp','Furniture',35.50,60),\n  (5,'Ergonomic Chair','Furniture',299.99,25),\n  (6,'Notebook Set','Stationery',12.99,500),\n  (7,'Whiteboard Markers','Stationery',8.99,300),\n  (8,'Monitor Stand','Furniture',55.00,90),\n  (9,'Webcam HD','Electronics',79.99,45),\n  (10,'Stapler','Stationery',6.50,180);",
   "solution": "SELECT name AS Product FROM products",
-  "hint": "AS renames a column in the output without changing the table."
+  "hint": "AS renames a column in the output without changing the table.",
+  "strict_aliases": true
  },
  {
   "id": 200,
@@ -595,7 +597,8 @@
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
   "solution": "SELECT name, salary AS income FROM employees ORDER BY income",
-  "hint": "You can reference an alias in ORDER BY even though it's defined in SELECT."
+  "hint": "You can reference an alias in ORDER BY even though it's defined in SELECT.",
+  "strict_aliases": true
  },
  {
   "id": 204,
@@ -1688,7 +1691,7 @@
   "seq": 16,
   "ordered": false,
   "title": "Three-Level Chain",
-  "desc": "Show each employee, their manager, and their manager's manager (senior manager).",
+  "desc": "Show each employee, their manager, and their manager's manager (senior manager). Alias the columns as <code>employee</code>, <code>manager</code>, and <code>senior_manager</code>.",
   "concepts": [
    "multi-LEFT JOIN",
    "self-join"
@@ -1888,7 +1891,7 @@
   "seq": 28,
   "ordered": false,
   "title": "Budget Per Employee Department",
-  "desc": "Show each department's budget divided by its employee count (budget per employee), rounded to 2 decimal places. Alias the column as <code>employees</code>.",
+  "desc": "Show each department's budget divided by its employee count (budget per employee), rounded to 2 decimal places. Alias the column as <code>employees</code>. Also alias the budget-per-employee column as <code>budget_per_employee</code>.",
   "concepts": [
    "LEFT JOIN",
    "GROUP BY",
@@ -1923,7 +1926,7 @@
   "seq": 30,
   "ordered": true,
   "title": "Location With Most Budget",
-  "desc": "Which department location has the largest total budget? Show location and total budget.",
+  "desc": "Which department location has the largest total budget? Show location and total budget. Alias the total budget column as <code>total_budget</code>.",
   "concepts": [
    "JOIN",
    "GROUP BY",
@@ -2213,7 +2216,7 @@
   "seq": 18,
   "ordered": false,
   "title": "Department Salary Summary",
-  "desc": "Using a derived table, find departments where max-min salary exceeds $8,000. Alias the column as <code>max_sal</code>.",
+  "desc": "Using a derived table, find departments where max-min salary exceeds $8,000. Alias the column as <code>max_sal</code>. Alias the minimum-salary column as <code>min_sal</code>.",
   "concepts": [
    "derived table",
    "FROM subquery"
@@ -2408,7 +2411,7 @@
   "seq": 30,
   "ordered": false,
   "title": "Department Budget Breakdown",
-  "desc": "For each department, show name, employee count, and avg salary (rounded) using subqueries in SELECT. Include departments with no employees. Alias the column as <code>emp_count</code>.",
+  "desc": "For each department, show name, employee count, and avg salary (rounded) using subqueries in SELECT. Include departments with no employees. Alias the column as <code>emp_count</code>. Alias the average-salary column as <code>avg_salary</code>.",
   "concepts": [
    "subqueries in SELECT",
    "correlated"
@@ -3198,7 +3201,7 @@
   "seq": 20,
   "ordered": false,
   "title": "Tenure Category",
-  "desc": "Show each employee's name, hire date, and tenure category as of 2025-01-01: '< 3y' if less than 3 years, '3-5y' if 3 to 5.99 years, '5y+' if 6 or more years. Use julianday for the calculation, rounded to 1 decimal.",
+  "desc": "Show each employee's name, hire date, and tenure category as of 2025-01-01: '< 3y' if less than 3 years, '3-5y' if 3 to 5.99 years, '5y+' if 6 or more years. Use julianday for the calculation, rounded to 1 decimal. Alias the tenure column as <code>tenure_category</code>.",
   "concepts": [
    "julianday",
    "CASE",
@@ -3247,7 +3250,7 @@
   "seq": 23,
   "ordered": false,
   "title": "Multi-Field CASE",
-  "desc": "Show each employee's name, department, salary band ('< 60k', '60k-80k', '80k+'), and tenure category ('< 3y', '3-5y', '5y+') in a single query. Use CASE for both computed columns.",
+  "desc": "Show each employee's name, department, salary band ('< 60k', '60k-80k', '80k+'), and tenure category ('< 3y', '3-5y', '5y+') in a single query. Use CASE for both computed columns. Alias the computed columns as <code>band</code> and <code>tenure_category</code>.",
   "concepts": [
    "CASE",
    "multi-column"
@@ -3470,7 +3473,7 @@
   "seq": 6,
   "ordered": false,
   "title": "Three-Stage Pipeline",
-  "desc": "Chain three CTEs: (1) department stats (count + avg salary), (2) departments with avg salary < 70000, (3) those departments joined with budget info. Show name, budget, count, and rounded avg. Alias the column as <code>cnt</code>.",
+  "desc": "Chain three CTEs: (1) department stats (count + avg salary), (2) departments with avg salary < 70000, (3) those departments joined with budget info. Show name, budget, count, and rounded avg. Alias the column as <code>cnt</code>. Alias the average-salary column as <code>avg_salary</code>.",
   "concepts": [
    "WITH",
    "chained CTE",
@@ -3505,7 +3508,7 @@
   "seq": 8,
   "ordered": false,
   "title": "Big Spenders Chain",
-  "desc": "Chain two CTEs: (1) total order amount per employee, (2) employees who spent more than 1000 total. Show their name, department, and total spent.",
+  "desc": "Chain two CTEs: (1) total order amount per employee, (2) employees who spent more than 1000 total. Show their name, department, and total spent. Alias the total-spent column as <code>total_spent</code>.",
   "concepts": [
    "WITH",
    "chained CTE",
@@ -3576,7 +3579,7 @@
   "id": 811,
   "level": 8,
   "seq": 12,
-  "ordered": false,
+  "ordered": true,
   "title": "CTE in SELECT and ORDER BY",
   "desc": "Create a CTE computing each department's average salary. Reference it in the SELECT clause (to get avg_salary next to each employee) and in ORDER BY (to sort by department average). Alias the column as <code>dept_avg_salary</code>.",
   "concepts": [
@@ -3611,7 +3614,7 @@
   "id": 813,
   "level": 8,
   "seq": 14,
-  "ordered": false,
+  "ordered": true,
   "title": "Salary Spread by Department",
   "desc": "Create a CTE that computes each department's salary range (max - min) as spread, then show employees with their salary and their department's spread. Order by spread descending then salary descending.",
   "concepts": [
@@ -4292,7 +4295,7 @@
   "seq": 7,
   "ordered": true,
   "title": "Project Count Pivot by Dept",
-  "desc": "For each department, count total employees, those with projects, and those without using CASE with LEFT JOIN. Order by department. Alias the column as <code>without_projects</code>.",
+  "desc": "For each department, count total employees, those with projects, and those without using CASE with LEFT JOIN. Order by department. Alias the column as <code>without_projects</code>. Alias the columns as <code>employees</code> and <code>with_projects</code>.",
   "concepts": [
    "LEFT JOIN",
    "CASE",
@@ -4346,7 +4349,7 @@
   "seq": 10,
   "ordered": true,
   "title": "Running Total with Milestones",
-  "desc": "Show each employee's name, hire_date, salary, a running total of salary by hire_date, and a milestone label (Below 200k, 200-400k, Above 400k).",
+  "desc": "Show each employee's name, hire_date, salary, a running total of salary by hire_date, and a milestone label (Below 200k, 200-400k, Above 400k). Alias the computed columns as <code>running_total</code> and <code>milestone</code>.",
   "concepts": [
    "CTE",
    "window function",
@@ -4364,7 +4367,7 @@
   "seq": 11,
   "ordered": true,
   "title": "Dept Stats Matrix",
-  "desc": "For each department, show total employees, avg salary (rounded), total salary of high earners (>=80000), and avg salary of high earners (rounded). Order by department. Alias the columns as <code>high_earner_total</code> and <code>high_earner_avg</code>.",
+  "desc": "For each department, show total employees, avg salary (rounded), total salary of high earners (>=80000), and avg salary of high earners (rounded). Order by department. Alias the columns as <code>high_earner_total</code> and <code>high_earner_avg</code>. Alias the columns as <code>total_employees</code> and <code>avg_salary</code>.",
   "concepts": [
    "CASE",
    "SUM",
@@ -4401,7 +4404,7 @@
   "seq": 13,
   "ordered": true,
   "title": "High Earner Percentage by Dept",
-  "desc": "For each department, show total employees, count of high earners (>=80000), and the percentage of high earners rounded to 1 decimal. Order by percentage descending. Alias the column as <code>pct_high</code>.",
+  "desc": "For each department, show total employees, count of high earners (>=80000), and the percentage of high earners rounded to 1 decimal. Order by percentage descending. Alias the column as <code>pct_high</code>. Alias the columns as <code>total</code> and <code>high_earners</code>.",
   "concepts": [
    "CASE",
    "COUNT",
@@ -4474,7 +4477,7 @@
   "seq": 17,
   "ordered": true,
   "title": "Ultimate Department Report",
-  "desc": "Using a CTE, compute per-department stats (count, avg salary, max salary, high earner count, percentage high). Then add RANK and a composition label. Order by salary rank. Alias the columns as <code>emp_count</code>, <code>high_count</code>, and <code>pct_high</code>.",
+  "desc": "Using a CTE, compute per-department stats (count, avg salary, max salary, high earner count, percentage high). Then add RANK and a composition label. Order by salary rank. Alias the columns as <code>emp_count</code>, <code>high_count</code>, and <code>pct_high</code>. Alias the columns as <code>avg_salary</code>, <code>max_salary</code>, <code>salary_rank</code>, and <code>composition</code>.",
   "concepts": [
    "CTE",
    "CASE",
@@ -4510,7 +4513,7 @@
   "seq": 19,
   "ordered": true,
   "title": "Tenure Quartiles and Bands",
-  "desc": "Using a CTE, compute each employee's tenure in years as of 2025-01-01 (rounded to 1 dp), then assign NTILE quartile and tenure band (Veteran >=5yr, Established 3-5yr, New <3yr). Order by tenure descending. Alias the columns as <code>years_tenure</code> and <code>tenure_quartile</code>.",
+  "desc": "Using a CTE, compute each employee's tenure in years as of 2025-01-01 (rounded to 1 dp), then assign NTILE quartile and tenure band (Veteran >=5yr, Established 3-5yr, New <3yr). Order by tenure descending. Alias the columns as <code>years_tenure</code> and <code>tenure_quartile</code>. Alias the tenure-band column as <code>tenure_band</code>.",
   "concepts": [
    "CTE",
    "julianday",
@@ -4529,7 +4532,7 @@
   "seq": 20,
   "ordered": true,
   "title": "Employee Spending Analysis",
-  "desc": "For each employee, count big orders (>=1000), small orders (<1000), and total amount spent. Include employees with no orders. Order by total spent descending then name.",
+  "desc": "For each employee, count big orders (>=1000), small orders (<1000), and total amount spent. Include employees with no orders. Order by total spent descending then name. Alias the computed columns as <code>big_orders</code>, <code>small_orders</code>, and <code>total_spent</code>.",
   "concepts": [
    "LEFT JOIN",
    "CASE",
@@ -4548,7 +4551,7 @@
   "seq": 21,
   "ordered": true,
   "title": "The Grand Report",
-  "desc": "Combine EVERYTHING: recursive CTE for org chart, CTE for dept averages, window function for dept salary rank, and CASE for above/below dept avg. Order by level, dept avg descending, then salary descending. Alias the column as <code>vs_dept_avg</code>.",
+  "desc": "Combine EVERYTHING: recursive CTE for org chart, CTE for dept averages, window function for dept salary rank, and CASE for above/below dept avg. Order by level, dept avg descending, then salary descending. Alias the column as <code>vs_dept_avg</code>. Alias the columns as <code>dept_salary_rank</code> and <code>dept_avg</code>.",
   "concepts": [
    "WITH RECURSIVE",
    "CTE",

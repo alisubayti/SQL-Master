@@ -47,8 +47,9 @@ The interesting part. A correct query isn't just "returns the right rows" — th
 - **Order sensitivity** — problems that test `ORDER BY` verify row *sequence*; problems that don't are order-independent, so any correct ordering passes.
 - **Floating-point tolerance** — computed values (averages, running totals) compare within tolerance, so `61.24` and `61.2400001` aren't falsely marked wrong.
 - **NULL-safe comparison** — result sets containing NULLs compare correctly instead of crashing.
+- **Values over labels** — results are compared positionally, so your column aliases don't need to match the solution's (except three pure-aliasing lessons, which check labels). Column *count* always matters, so duplicated or missing columns can't slip through. Queries run read-only on their own throwaway database — a single `SELECT`/`WITH…SELECT` at a time, nothing can mutate the expected answer.
 
-The browser grading engine is verified against a reference implementation: all 277 problems are run through both engines, with correct *and* deliberately-wrong queries, and every verdict must match. ([`verify_parity.py`](verify_parity.py))
+The grading engine is verified by [`verify_parity.py`](verify_parity.py): it loads `problems.json`, runs all 277 solutions and generated wrong queries through Python's sqlite3 *and* through the shipped JS engine under Node + sql.js, plus synthetic edge cases (alias policy, duplicate columns, empty results, ordering, mutation guards). The same check runs in GitHub Actions on every push (`npm run verify` locally; the JS half needs Node).
 
 ## Tech
 

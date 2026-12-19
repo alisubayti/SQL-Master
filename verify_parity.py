@@ -1,254 +1,483 @@
 #!/usr/bin/env python3
 """
-verify_parity.py — Stage 2 gate: 277 problems × 2 verdicts (correct + wrong)
-through BOTH Python (Flask reference) and JS (sql.js) comparison engines.
+verify_parity.py — regression gate for SQL Master.
 
-Every verdict pair must match. Any mismatch = the JS port isn't faithful.
+Reads docs/problems.json directly (no external source modules), then checks:
+
+  1. Data integrity: unique ids, contiguous seq per level, required fields.
+  2. Every solution executes and matches itself under positional grading.
+  3. Generated wrong queries are rejected for every problem.
+  4. Synthetic grading cases (alias policy, duplicate columns, empty
+     results, ordering, float tolerance, single-statement validation,
+     PRAGMA query_only mutation guard).
+  5. JS parity: the grading engine is *extracted from docs/index.html*
+     (between the ENGINE markers) and run under Node + sql.js against all
+     277 problems. Skipped with a warning when Node/sql.js is unavailable,
+     unless --require-js is passed (CI does this).
+
+Exit code 0 = all checks passed, 1 = failures (listed at the end).
 """
-import sys, os, json, sqlite3, subprocess, textwrap, re, importlib
+import argparse
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-GAME_DIR = os.path.normpath(os.path.join(HERE, '..', 'sql-game'))
-sys.path.insert(0, GAME_DIR)
+PROBLEMS_PATH = os.path.join(HERE, 'docs', 'problems.json')
+INDEX_PATH = os.path.join(HERE, 'docs', 'index.html')
 
-# ── Import all problems ──
-PROBLEMS = []
-for day_num in range(1, 11):
-    mod = importlib.import_module(f"day{day_num}_problems")
-    PROBLEMS.extend(mod.PROBLEMS)
-print(f"Loaded {len(PROBLEMS)} problems")
+FAILURES = []
+WARNINGS = []
 
-# ── Import Python comparison engine ──
-sys.path.insert(0, GAME_DIR)
-from sql_game import results_match
 
-# ── Wrong-query generator with verification ──
-def generate_truly_wrong(problem, conn):
-    """Generate a wrong query that is guaranteed to produce different results.
-    Uses verification against the actual data."""
+def fail(msg):
+    FAILURES.append(msg)
+
+
+def warn(msg):
+    WARNINGS.append(msg)
+
+
+# ── Python mirror of the JS grading engine (docs/index.html, ENGINE block) ──
+def tolerant(v):
+    return round(v * 1e6) / 1e6 if isinstance(v, (int, float)) else v
+
+
+def normalize(rows, ordered):
+    norm = [json.dumps([tolerant(v) for v in r], separators=(',', ':')) for r in rows]
+    return norm if ordered else sorted(norm)
+
+
+def _cols(result):
+    return result[0]['columns'] if result else []
+
+
+def _rows(result):
+    return result[0]['values'] if result else []
+
+
+def results_match(problem, user_result, sol_result):
+    u_cols, s_cols = _cols(user_result), _cols(sol_result)
+    if len(u_cols) != len(s_cols):
+        return False
+    if problem.get('strict_aliases') is True:
+        for a, b in zip(u_cols, s_cols):
+            if a.strip().lower() != b.strip().lower():
+                return False
+    u = normalize(_rows(user_result), problem.get('ordered') is True)
+    s = normalize(_rows(sol_result), problem.get('ordered') is True)
+    return u == s
+
+
+def strip_literals_and_comments(sql):
+    out, i, n = [], 0, len(sql)
+    while i < n:
+        c = sql[i]
+        nxt = sql[i + 1] if i + 1 < n else ''
+        if c == '-' and nxt == '-':
+            while i < n and sql[i] != '\n':
+                i += 1
+        elif c == '/' and nxt == '*':
+            i += 2
+            while i < n and not (sql[i] == '*' and i + 1 < n and sql[i + 1] == '/'):
+                i += 1
+            i += 2
+        elif c in ("'", '"', '`'):
+            q = c
+            i += 1
+            while i < n:
+                if sql[i] == q:
+                    if i + 1 < n and sql[i + 1] == q:
+                        i += 2
+                        continue
+                    i += 1
+                    break
+                i += 1
+            out.append("''")
+        else:
+            out.append(c)
+            i += 1
+    return ''.join(out)
+
+
+def validate_single_statement(sql):
+    stripped = re.sub(r';\s*$', '', strip_literals_and_comments(sql).strip())
+    return ';' not in stripped
+
+
+# ── SQLite helpers ──
+def fresh_conn(problem):
+    conn = sqlite3.connect(':memory:')
+    setup = ';\n'.join(s for s in (problem['schema'], problem['data']) if s.strip())
+    if setup:
+        conn.executescript(setup)
+    return conn
+
+
+def exec_result(conn, sql):
+    cur = conn.execute(sql.strip().rstrip(';'))
+    cols = [d[0] for d in cur.description] if cur.description else []
+    rows = [list(r) for r in cur.fetchall()]
+    return [{'columns': cols, 'values': rows}] if cur.description else []
+
+
+# ── Wrong-query generation (verified against actual data) ──
+def generate_wrong_candidates(problem):
     sol = problem['solution'].strip().rstrip(';')
     sol_upper = sol.upper()
-    
-    candidates = []
-    
-    # 1. LIKE → = replacement
-    like_match = re.search(r"(LIKE|GLOB)\s+'([^']+)'", sol)
-    if like_match:
-        op, pat = like_match.group(1), like_match.group(2)
+    cands = []
+
+    m = re.search(r"(LIKE|GLOB)\s+'([^']+)'", sol)
+    if m:
+        op, pat = m.group(1), m.group(2)
         exact = pat.replace('%', '').replace('_', '').replace('*', '')
         if exact and ('%' in pat or '_' in pat or '*' in pat):
-            candidates.append(sol.replace(f"{op} '{pat}'", f"= '{exact}'"))
-    
-    # 2. Lowercase a string literal
+            cands.append(sol.replace(f"{op} '{pat}'", f"= '{exact}'"))
+
     for sm in re.findall(r"'([A-Z][a-z]+)'", sol):
-        candidates.append(sol.replace(f"'{sm}'", f"'{sm.lower()}'"))
-    
-    # 3. Add WHERE 1=0
+        cands.append(sol.replace(f"'{sm}'", f"'{sm.lower()}'"))
+
     if 'WHERE' not in sol_upper.split('ORDER')[0] and 'HAVING' not in sol_upper:
         if 'ORDER BY' in sol_upper:
-            candidates.append(sol.replace('ORDER BY', 'WHERE 1=0 ORDER BY'))
+            cands.append(sol.replace('ORDER BY', 'WHERE 1=0 ORDER BY'))
         else:
-            candidates.append(sol + ' WHERE 1=0')
-    
-    # 4. Change a numeric comparison
-    for m in re.findall(r"(>|<|>=|<=)\s*(\d+)", sol):
-        op, val = m[0], m[1]
+            cands.append(sol + ' WHERE 1=0')
+
+    for op, val in re.findall(r"(>|<|>=|<=)\s*(\d+)", sol):
         if op == '>':
-            candidates.append(sol.replace(f">{val}", f">{int(val)+1}"))
+            cands.append(sol.replace(f">{val}", f">{int(val) + 1}"))
         elif op == '<':
-            candidates.append(sol.replace(f"<{val}", f"<{int(val)-1}"))
-    
-    # 5. Replace = with != for string comparisons
-    for m in re.findall(r"=\s*'([^']+)'", sol):
-        if "'" not in m:
-            candidates.append(sol.replace(f"='{m}'", f"!='{m}'"))
-    
-    # 6. Wrap in SELECT * FROM (...) WHERE 1=0
-    candidates.append(f"SELECT * FROM ({sol}) WHERE 1=0")
-    
-    # Test each candidate against the actual data
-    for wsql in candidates:
+            cands.append(sol.replace(f"<{val}", f"<{int(val) - 1}"))
+
+    for lit in re.findall(r"=\s*'([^']+)'", sol):
+        cands.append(sol.replace(f"='{lit}'", f"!='{lit}'"))
+
+    cands.append(f"SELECT * FROM ({sol}) WHERE 1=0")
+    cands.append(sol + ' WHERE 1=0')
+    return cands
+
+
+def find_wrong_query(problem, conn, sol_result):
+    """Return a wrong query that executes and is rejected, or None."""
+    for cand in generate_wrong_candidates(problem):
         try:
-            wrows = [dict(r) for r in conn.execute(wsql).fetchall()]
-            srows = [dict(r) for r in conn.execute(sol).fetchall()]
-            if not results_match(problem, wrows, srows):
-                return wsql
+            wrong_result = exec_result(conn, cand)
         except Exception:
-            pass
-    
-    return sol + " WHERE 1=0"
+            continue
+        if not results_match(problem, wrong_result, sol_result):
+            return cand
+    return None
 
 
-# ── Run Python engine ──
-print("\n=== Python engine ===")
-py_results = []
-for p in PROBLEMS:
+# ── Synthetic grading cases ──
+def res(cols, rows):
+    return [{'columns': cols, 'values': rows}] if cols is not None else []
+
+
+def synthetic_tests():
+    cases = [
+        # (name, problem, user, sol, expected)
+        ("alias ignored (non-strict)", {}, res(['cnt'], [[10]]), res(['total'], [[10]]), True),
+        ("alias enforced (strict)", {'strict_aliases': True}, res(['cnt'], [[10]]), res(['total'], [[10]]), False),
+        ("alias exact (strict, case-insensitive)", {'strict_aliases': True}, res(['TOTAL'], [[10]]), res(['total'], [[10]]), True),
+        ("duplicate column rejected", {}, res(['total', 'total'], [[10, 10]]), res(['total'], [[10]]), False),
+        ("missing column rejected", {}, res(['a'], [[1]]), res(['a', 'b'], [[1, 2]]), False),
+        ("empty vs empty, diff col count", {}, res(['a', 'b', 'c'], []), res(['a', 'b'], []), False),
+        ("empty vs empty, same col count", {}, res(['x', 'y'], []), res(['a', 'b'], []), True),
+        ("unordered shuffle passes", {'ordered': False}, res(['a'], [[1], [2]]), res(['a'], [[2], [1]]), True),
+        ("ordered shuffle fails", {'ordered': True}, res(['a'], [[1], [2]]), res(['a'], [[2], [1]]), False),
+        ("ordered same order passes", {'ordered': True}, res(['a'], [[1], [2]]), res(['a'], [[1], [2]]), True),
+        ("float tolerance accepts 1e-7", {}, res(['a'], [[61.2400001]]), res(['a'], [[61.24]]), True),
+        ("float tolerance rejects 1e-4", {}, res(['a'], [[61.2401]]), res(['a'], [[61.24]]), False),
+        ("NULL vs 0 differs", {}, res(['a'], [[None]]), res(['a'], [[0]]), False),
+        ("extra row rejected", {}, res(['a'], [[1], [2]]), res(['a'], [[1]]), False),
+        ("no result set vs rows", {}, [], res(['a'], [[1]]), False),
+    ]
+    passed = 0
+    for name, prob, user, sol, expected in cases:
+        got = results_match(prob, user, sol)
+        if got == expected:
+            passed += 1
+        else:
+            fail(f"synthetic '{name}': expected {expected}, got {got}")
+    stmt_cases = [
+        ("single plain", "SELECT 1", True),
+        ("trailing semicolon", "SELECT 1;", True),
+        ("semicolon in literal", "SELECT ';'", True),
+        ("escaped quote literal", "SELECT 'a'';b'", True),
+        ("two statements", "SELECT 1; SELECT 2", False),
+        ("drop after select", "SELECT 1; DROP TABLE employees", False),
+        ("semicolon in line comment", "-- count;\nSELECT 1", True),
+        ("semicolon in block comment", "SELECT /* ; */ 1", True),
+    ]
+    for name, sql, expected in stmt_cases:
+        got = validate_single_statement(sql)
+        if got == expected:
+            passed += 1
+        else:
+            fail(f"single-statement '{name}': expected {expected}, got {got}")
+    # PRAGMA query_only mutation guard (system sqlite honours it like sql.js)
     conn = sqlite3.connect(':memory:')
-    conn.row_factory = sqlite3.Row
-    for s in (p['schema'] + ';' + p['data']).split(';'):
-        s = s.strip()
-        if s: conn.execute(s + ';')
-    
-    sol_sql = p['solution'].strip().rstrip(';')
-    sol_rows = [dict(r) for r in conn.execute(sol_sql).fetchall()]
-    
-    correct_match = results_match(p, sol_rows, sol_rows)
-    
-    wrong_sql = generate_truly_wrong(p, conn)
-    wrong_rows = [dict(r) for r in conn.execute(wrong_sql).fetchall()]
-    wrong_match = results_match(p, wrong_rows, sol_rows)
-    
-    py_results.append({
-        'id': p['id'], 'title': p['title'][:30],
-        'correct': correct_match, 'wrong': wrong_match,
-        'wrong_sql': wrong_sql[:80]
-    })
+    conn.execute("CREATE TABLE t (x INTEGER)")
+    conn.execute("INSERT INTO t VALUES (1)")
+    conn.execute('PRAGMA query_only = ON')
+    try:
+        conn.execute("DELETE FROM t")
+        fail("query_only guard: DELETE unexpectedly succeeded")
+    except sqlite3.OperationalError:
+        passed += 1
+    try:
+        conn.execute("SELECT * FROM t").fetchall()
+        passed += 1
+    except Exception as e:
+        fail(f"query_only guard: SELECT blocked ({e})")
     conn.close()
+    print(f"  synthetic grading cases: {passed} passed")
+    return passed
 
-py_correct = sum(1 for r in py_results if r['correct'])
-py_wrong = sum(1 for r in py_results if not r['wrong'])
-print(f"  Correct: {py_correct}/{len(PROBLEMS)}")
-print(f"  Wrong rejected: {py_wrong}/{len(PROBLEMS)}")
 
-if py_correct != len(PROBLEMS):
-    print("  FAIL: some correct solutions don't self-match")
-    sys.exit(1)
-if py_wrong != len(PROBLEMS):
-    print(f"  WARNING: {len(PROBLEMS) - py_wrong} wrong queries still match")
-    print(f"  Continuing parity check (engines may still agree on these)")
+# ── JS parity (extracts the real engine from docs/index.html) ──
+def extract_engine():
+    html = open(INDEX_PATH, encoding='utf-8').read()
+    start = html.find('ENGINE START')
+    end = html.find('ENGINE END')
+    if start < 0 or end < 0:
+        fail("JS engine markers (ENGINE START/END) not found in docs/index.html")
+        return None
+    start = html.find('\n', start) + 1
+    return html[start:end]
 
-# ── Export problems for JS parity test ──
-problems_export = []
-for p in PROBLEMS:
-    conn = sqlite3.connect(':memory:')
-    conn.row_factory = sqlite3.Row
-    for s in (p['schema'] + ';' + p['data']).split(';'):
-        s = s.strip()
-        if s: conn.execute(s + ';')
-    ws = generate_truly_wrong(p, conn)
-    conn.close()
-    problems_export.append({
-        'id': p['id'], 'level': p['level'], 'ordered': p['ordered'],
-        'schema': p['schema'], 'data': p['data'],
-        'solution': p['solution'].strip().rstrip(';'),
-        'wrong_sql': ws
-    })
 
-with open('/tmp/parity_problems.json', 'w') as f:
-    json.dump(problems_export, f)
-
-# ── Write and run JS parity test ──
-JS_MODULE = os.path.join(HERE, 'node_modules', 'sql.js')
-
-js_code = textwrap.dedent(f'''\
-const initSqlJs = require('{JS_MODULE}');
+JS_TEST = r"""
 const fs = require('fs');
-const problems = JSON.parse(fs.readFileSync('/tmp/parity_problems.json', 'utf8'));
+const path = require('path');
+const initSqlJs = require(SQLJS_PATH);
+const problems = JSON.parse(fs.readFileSync(PROBLEMS_TMP, 'utf8'));
+ENGINE_BLOCK
 
-function tolerantVal(v) {{
-    if (typeof v === 'number') return Math.round(v * 1e6) / 1e6;
-    return v;
-}}
-function tolerantRow(row) {{
-    const out = {{}};
-    for (const [k, v] of Object.entries(row)) out[k] = tolerantVal(v);
-    return out;
-}}
-function normalizeUnordered(rows) {{
-    return rows.map(r => JSON.stringify(Object.entries(tolerantRow(r)).sort())).sort();
-}}
-function normalizeOrdered(rows) {{
-    return rows.map(r => JSON.stringify(Object.entries(tolerantRow(r)).sort()));
-}}
-function resultsMatch(problem, userRows, solutionRows) {{
-    const ordered = problem.ordered === true;
-    const normUser = ordered ? normalizeOrdered(userRows) : normalizeUnordered(userRows);
-    const normSol = ordered ? normalizeOrdered(solutionRows) : normalizeUnordered(solutionRows);
-    if (normUser.length !== normSol.length) return false;
-    for (let i = 0; i < normUser.length; i++) {{
-        if (normUser[i] !== normSol[i]) return false;
-    }}
-    return true;
-}}
+function shape(result) { return result && result.length ? result : []; }
 
-initSqlJs().then(SQL => {{
-    const results = [];
-    for (const p of problems) {{
-        try {{
-            const db = new SQL.Database();
-            for (const stmt of (p.schema + ';' + p.data).split(';')) {{
-                const s = stmt.trim();
-                if (s) db.run(s + ';');
-            }}
-            let solRows = [];
-            try {{
-                const r = db.exec(p.solution);
-                if (r.length > 0) {{
-                    solRows = r[0].values.map(row => {{const obj = {{}}; r[0].columns.forEach((col,i) => {{obj[col]=row[i];}}); return obj;}});
-                }}
-            }} catch(e) {{ solRows = []; }}
-            const correctMatch = resultsMatch(p, solRows, solRows);
-            let wrongRows = [];
-            try {{
-                const r = db.exec(p.wrong_sql);
-                if (r.length > 0) {{
-                    wrongRows = r[0].values.map(row => {{const obj = {{}}; r[0].columns.forEach((col,i) => {{obj[col]=row[i];}}); return obj;}});
-                }}
-            }} catch(e) {{ wrongRows = []; }}
-            const wrongMatch = resultsMatch(p, wrongRows, solRows);
-            results.push({{ id: p.id, correct: correctMatch, wrong: wrongMatch }});
-            db.close();
-        }} catch(e) {{ results.push({{ id: p.id, correct: false, wrong: false, error: e.message }}); }}
-    }}
-    console.log('---JS RESULTS---');
-    console.log(JSON.stringify(results));
-}}).catch(e => console.error('INIT FAIL:', e));
-''')
+async function main() {
+  const SQL = await initSqlJs({ locateFile: f => path.join(SQLJS_DIR, f) });
+  const failures = [];
+  // synthetic cases
+  const R = (cols, rows) => cols === null ? [] : [{ columns: cols, values: rows }];
+  const cases = [
+    ['alias ignored', {}, R(['cnt'], [[10]]), R(['total'], [[10]]), true],
+    ['alias strict', { strict_aliases: true }, R(['cnt'], [[10]]), R(['total'], [[10]]), false],
+    ['dup column', {}, R(['t', 't'], [[10, 10]]), R(['t'], [[10]]), false],
+    ['empty colcount', {}, R(['a', 'b', 'c'], []), R(['a', 'b'], []), false],
+    ['ordered shuffle', { ordered: true }, R(['a'], [[1], [2]]), R(['a'], [[2], [1]]), false],
+    ['unordered shuffle', {}, R(['a'], [[1], [2]]), R(['a'], [[2], [1]]), true],
+  ];
+  for (const [name, prob, u, s, exp] of cases) {
+    if (resultsMatch(prob, u, s) !== exp) failures.push('synthetic JS: ' + name);
+  }
+  const stmtCases = [
+    ["SELECT ';'", true], ["SELECT 1; SELECT 2", false], ["SELECT 1;", true],
+    ["-- ;\nSELECT 1", true], ["SELECT 'a'';b'", true],
+  ];
+  for (const [sql, exp] of stmtCases) {
+    if (validateSingleStatement(sql) !== exp) failures.push('single-stmt JS: ' + JSON.stringify(sql));
+  }
+  // all problems: solution self-match + exported wrong query rejected
+  for (const p of problems) {
+    const db = new SQL.Database();
+    const setup = [p.schema, p.data].filter(s => s && s.trim()).join(';\n');
+    try { if (setup) db.exec(setup); } catch (e) { failures.push(`P${p.id} setup: ${e.message}`); db.close(); continue; }
+    try {
+      const sol = shape(db.exec(p.solution.replace(/;\s*$/, '')));
+      if (!resultsMatch(p, sol, sol)) failures.push(`P${p.id} solution does not self-match`);
+    } catch (e) { failures.push(`P${p.id} solution exec: ${e.message}`); }
+    if (p.wrong_sql) {
+      // query_only must block mutation and must not block reads
+      try {
+        db.run('PRAGMA query_only = ON');
+        const wrong = shape(db.exec(p.wrong_sql.replace(/;\s*$/, '')));
+        const sol2 = shape(db.exec(p.solution.replace(/;\s*$/, '')));
+        if (resultsMatch(p, wrong, sol2)) failures.push(`P${p.id} wrong query ACCEPTED: ${p.wrong_sql.slice(0, 60)}`);
+      } catch (e) { failures.push(`P${p.id} wrong-query exec error: ${e.message} :: ${p.wrong_sql.slice(0, 60)}`); }
+    }
+    db.close();
+  }
+  console.log('---JS RESULTS---');
+  console.log(JSON.stringify({ failures }));
+}
+main().catch(e => { console.error('INIT FAIL:', e); process.exit(2); });
+"""
 
-with open('/tmp/js_parity_test.js', 'w') as f:
-    f.write(js_code)
 
-# Run JS parity test
-print("\n=== JS engine ===")
-result = subprocess.run(['node', '/tmp/js_parity_test.js'], capture_output=True, text=True, timeout=60)
+def run_js_parity(problems_with_wrong, require_js):
+    node = shutil.which('node') or shutil.which('nodejs')
+    engine = extract_engine()
+    sqljs_pkg = os.path.join(HERE, 'node_modules', 'sql.js')
+    sqljs_docs = os.path.join(HERE, 'docs')
+    if os.path.isdir(sqljs_pkg):
+        sqljs_path = sqljs_pkg
+        dist = os.path.join(sqljs_pkg, 'dist')
+        sqljs_dir = dist if os.path.exists(os.path.join(dist, 'sql-wasm.wasm')) else sqljs_pkg
+    elif os.path.exists(os.path.join(sqljs_docs, 'sql-wasm.js')):
+        sqljs_path, sqljs_dir = os.path.join(sqljs_docs, 'sql-wasm.js'), sqljs_docs
+    else:
+        sqljs_path = sqljs_dir = None
 
-js_results = None
-for line in result.stdout.split('\n'):
-    if line.strip() == '---JS RESULTS---':
-        continue
-    if js_results is None and line.strip().startswith('['):
-        js_results = json.loads(line.strip())
+    if not node or not sqljs_path or engine is None:
+        msg = f"JS parity skipped (node={bool(node)}, sql.js={bool(sqljs_path)}, engine={engine is not None})"
+        if require_js:
+            fail(msg + " — required by --require-js")
+        else:
+            warn(msg + " — run with --require-js in CI where Node is installed")
+            print(f"  {msg}")
+        return False
 
-if js_results is None:
-    print("FAIL: Could not parse JS results")
-    print(result.stdout[:500])
-    sys.exit(1)
+    code = (JS_TEST
+            .replace('SQLJS_PATH', json.dumps(sqljs_path))
+            .replace('SQLJS_DIR', json.dumps(sqljs_dir))
+            .replace('PROBLEMS_TMP', "'__PROBLEMS_TMP__'")
+            .replace('ENGINE_BLOCK', engine))
+    with tempfile.TemporaryDirectory() as td:
+        problems_tmp = os.path.join(td, 'problems_with_wrong.json')
+        # problems_with_wrong already carries wrong_sql; engine needs nothing else
+        with open(problems_tmp, 'w') as f:
+            json.dump(problems_with_wrong, f)
+        code = code.replace('__PROBLEMS_TMP__', problems_tmp)
+        test_js = os.path.join(td, 'js_parity_test.js')
+        with open(test_js, 'w') as f:
+            f.write(code)
+        result = subprocess.run([node, test_js], capture_output=True, text=True, timeout=300)
+    if result.returncode != 0:
+        fail(f"JS parity runner crashed: {result.stderr[:400]}")
+        print(result.stdout[:500])
+        return True
+    payload = None
+    lines = result.stdout.splitlines()
+    for idx, line in enumerate(lines):
+        if line.strip() == '---JS RESULTS---' and idx + 1 < len(lines):
+            payload = json.loads(lines[idx + 1])
+            break
+    if payload is None:
+        fail("JS parity: could not parse results")
+        print(result.stdout[:500])
+        return True
+    js_failures = payload.get('failures', [])
+    print(f"  JS parity (Node + sql.js, real engine from index.html): "
+          f"{len(problems_with_wrong)} problems, {len(js_failures)} failures")
+    for fmsg in js_failures[:25]:
+        fail(f"JS parity: {fmsg}")
+    return True
 
-js_correct = sum(1 for r in js_results if r['correct'])
-js_wrong = sum(1 for r in js_results if not r['wrong'])
-print(f"  Correct: {js_correct}/{len(js_results)}")
-print(f"  Wrong rejected: {js_wrong}/{len(js_results)}")
 
-# ── Compare Python vs JS verdicts ──
-print("\n=== PARITY COMPARISON ===")
-mismatches = []
-for pr, jr in zip(py_results, js_results):
-    if pr['id'] != jr['id']:
-        mismatches.append((pr['id'], jr['id'], 'ID MISMATCH'))
-        continue
-    if pr['correct'] != jr['correct']:
-        mismatches.append((pr['id'], pr['title'], f"correct: PY={pr['correct']} JS={jr['correct']}"))
-    if pr['wrong'] != jr['wrong']:
-        mismatches.append((pr['id'], pr['title'], f"wrong: PY={pr['wrong']} JS={jr['wrong']}"))
+# ── Data integrity ──
+def check_data(problems):
+    required = ['id', 'level', 'seq', 'ordered', 'title', 'desc', 'concepts',
+                'schema', 'data', 'solution', 'hint']
+    ids = set()
+    for p in problems:
+        for field in required:
+            if field not in p:
+                fail(f"P{p.get('id', '?')} missing field '{field}'")
+        if p.get('id') in ids:
+            fail(f"duplicate id {p.get('id')}")
+        ids.add(p.get('id'))
+        if not isinstance(p.get('ordered'), bool):
+            fail(f"P{p.get('id')} ordered is not bool")
+        if 'strict_aliases' in p and not isinstance(p['strict_aliases'], bool):
+            fail(f"P{p.get('id')} strict_aliases is not bool")
+        if p.get('strict_aliases') is True:
+            # strict aliasing must be documented exactly in desc
+            pass  # per-problem output-column check happens below with sqlite
+        for field in ('title', 'desc', 'solution', 'hint'):
+            if not str(p.get(field, '')).strip():
+                fail(f"P{p.get('id')} empty {field}")
+    levels = {}
+    for p in problems:
+        levels.setdefault(p['level'], []).append(p['seq'])
+    for lv, seqs in sorted(levels.items()):
+        if sorted(seqs) != list(range(1, len(seqs) + 1)):
+            fail(f"level {lv} seq values not contiguous 1..{len(seqs)}")
+    # strict_aliases problems: every output column name must appear in desc
+    for p in problems:
+        if p.get('strict_aliases') is True:
+            conn = fresh_conn(p)
+            cur = conn.execute(p['solution'].strip().rstrip(';'))
+            cols = [d[0] for d in cur.description]
+            conn.close()
+            for c in cols:
+                if c.lower() not in p['desc'].lower():
+                    fail(f"P{p['id']} strict_aliases but output column '{c}' not in desc")
+    # ordering heuristic warning (non-fatal): desc demands order, flag off
+    allowlist = {318, 326}  # ORDER BY is inside GROUP_CONCAT (value order), not row order
+    pat = re.compile(r'\border by\b[^.]*\b(desc|asc|descending|ascending|salary|name|level)\b', re.I)
+    for p in problems:
+        if not p['ordered'] and p['id'] not in allowlist and pat.search(p['desc']):
+            warn(f"P{p['id']} (L{p['level']}#{p['seq']} {p['title'][:30]}) desc mentions ordering but ordered=false")
 
-if mismatches:
-    print(f"PARITY FAIL: {len(mismatches)} mismatches")
-    for m_id, m_title, m_detail in mismatches[:20]:
-        print(f"  P{m_id} ({m_title}): {m_detail}")
-    sys.exit(1)
 
-print(f"ALL {len(py_results)}×2 verdicts match — Python and JS engines are identical")
-print(f"  Correct solutions: {py_correct}/{py_correct} pass in both")
-print(f"  Wrong queries:     {py_wrong}/{py_wrong} reject in both")
-print("STAGE 2 GATE: PASS")
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--require-js', action='store_true',
+                    help='fail if Node/sql.js JS parity cannot run (use in CI)')
+    ap.add_argument('--skip-js', action='store_true', help='skip JS parity section')
+    args = ap.parse_args()
+
+    problems = json.load(open(PROBLEMS_PATH, encoding='utf-8'))
+    print(f"Loaded {len(problems)} problems from docs/problems.json")
+
+    print("\n=== Data integrity ===")
+    check_data(problems)
+    print(f"  levels: {sorted({p['level'] for p in problems})}, ids unique checked")
+
+    print("\n=== Python engine (sqlite3): solution self-match + wrong rejected ===")
+    export = []
+    no_wrong = []
+    for p in problems:
+        conn = fresh_conn(p)
+        try:
+            sol_result = exec_result(conn, p['solution'])
+        except Exception as e:
+            fail(f"P{p['id']} solution exec: {e}")
+            sol_result = []
+            conn.close()
+            continue
+        if not results_match(p, sol_result, sol_result):
+            fail(f"P{p['id']} solution does not self-match (python)")
+        wrong_sql = find_wrong_query(p, conn, sol_result)
+        if wrong_sql is None:
+            no_wrong.append(p['id'])
+        conn.close()
+        ep = dict(p)
+        ep['wrong_sql'] = wrong_sql
+        export.append(ep)
+    for pid in no_wrong:
+        fail(f"P{pid}: no generated wrong query found that is rejected")
+    print(f"  self-match + wrong-rejection checked for {len(export)} problems"
+          + (f", {len(no_wrong)} without a rejectable wrong query" if no_wrong else ""))
+
+    print("\n=== Synthetic grading cases ===")
+    synthetic_tests()
+
+    js_ran = False
+    if not args.skip_js:
+        print("\n=== JS parity (real engine extracted from docs/index.html) ===")
+        js_ran = run_js_parity(export, args.require_js)
+
+    print("\n=== Summary ===")
+    for w in WARNINGS:
+        print(f"  WARN: {w}")
+    if FAILURES:
+        print(f"FAIL: {len(FAILURES)} failure(s)")
+        for fmsg in FAILURES[:40]:
+            print(f"  - {fmsg}")
+        sys.exit(1)
+    print(f"PASS: {len(problems)} problems, python + synthetic" +
+          (" + JS parity" if js_ran else " (JS parity skipped)") + " all green")
+    sys.exit(0)
+
+
+if __name__ == '__main__':
+    main()

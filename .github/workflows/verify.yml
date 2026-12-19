@@ -1,0 +1,21 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install sql.js for JS parity test
+        run: npm install --no-save --no-package-lock sql.js@1.14.1
+      - name: Run parity verifier (Python + JS engines, all 277 problems)
+        run: python3 verify_parity.py --require-js
