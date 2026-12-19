@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL Master Game</title>
-<meta name="description" content="SQL Master — practice SQL with 286 interactive problems across 10 levels, graded instantly in your browser against a real SQLite engine. No signup, no install.">
+<meta name="description" content="SQL Master — practice SQL with 298 interactive problems across 10 levels, graded instantly in your browser against a real SQLite engine. No signup, no install.">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SQL Master — 286 interactive SQL problems">
+<meta property="og:title" content="SQL Master — 298 interactive SQL problems">
 <meta property="og:description" content="From SELECT * to recursive CTEs and window functions: write real SQL, get graded instantly in your browser.">
 <meta property="og:url" content="https://alisubayti.github.io/SQL-Master/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SQL Master — 286 interactive SQL problems">
-<meta name="twitter:description" content="Write real SQL, get graded instantly in your browser. 10 levels, 286 problems, no signup.">
+<meta name="twitter:title" content="SQL Master — 298 interactive SQL problems">
+<meta name="twitter:description" content="Write real SQL, get graded instantly in your browser. 10 levels, 298 problems, no signup.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 <script src="sql-wasm.js"></script>
 <style>
@@ -38,7 +38,7 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 .lb .badge{position:absolute;top:11px;right:13px;font-size:0.72em;font-weight:600;color:#9aa5b1}
 .lb .badge.done{color:#3fb950}
 .lb.v1{--c:#3fb950}.lb.v2{--c:#58a6ff}.lb.v3{--c:#d29922}.lb.v4{--c:#bc8cff}.lb.v5{--c:#f85149}
-.lb.v6{--c:#56d364}.lb.v7{--c:#f97583}.lb.v8{--c:#79c0ff}.lb.v9{--c:#ffa657}.lb.v10{--c:#ffd33d}
+.lb.v6{--c:#56d364}.lb.v7{--c:#f97583}.lb.v8{--c:#79c0ff}.lb.v9{--c:#ffa657}.lb.v10{--c:#ffd33d}.lb.v11{--c:#f778ba}
 
 /* Problem-number grid (persistent, replaces concept chips and jump) */
 .pg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
@@ -115,7 +115,8 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
 /* Level intro card */
 .introCard{background:#161b22;border:1px solid #30363d;border-left:3px solid var(--c,#58a6ff);border-radius:8px;padding:14px;margin-bottom:10px}
 .introCard.v1{--c:#3fb950}.introCard.v2{--c:#58a6ff}.introCard.v3{--c:#d29922}.introCard.v4{--c:#bc8cff}.introCard.v5{--c:#f85149}
-.introCard.v6{--c:#56d364}.introCard.v7{--c:#f97583}.introCard.v8{--c:#79c0ff}.introCard.v9{--c:#ffa657}.introCard.v10{--c:#ffd33d}
+.introCard.v6{--c:#56d364}.introCard.v7{--c:#f97583}.introCard.v8{--c:#79c0ff}.introCard.v9{--c:#ffa657}.introCard.v10{--c:#ffd33d}.introCard.v11{--c:#f778ba}
+.dml-badge{display:inline-block;margin-top:8px;background:#2a1512;border:1px solid #f778ba;color:#ffa3d7;border-radius:999px;padding:3px 10px;font-size:0.78em}
 .introCard h2{font-size:1.05em;color:#e6edf3;margin-bottom:8px}
 .introCard h3{font-size:0.85em;color:var(--c);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
 .introCard pre{background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px;font:12px/1.55 Consolas,'Courier New',monospace;overflow-x:auto;white-space:pre}
@@ -153,7 +154,7 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
 </head>
 <body>
 <main class="c">
-  <div class="hdr"><h1 id="homeBtn" tabindex="0" role="button" aria-label="SQL Master — show all levels" title="All levels">⚡ SQL Master</h1><p><span id="tot">0</span> problems · 10 levels</p></div>
+  <div class="hdr"><h1 id="homeBtn" tabindex="0" role="button" aria-label="SQL Master — show all levels" title="All levels">⚡ SQL Master</h1><p><span id="tot">0</span> problems · <span id="lvcount">10</span> levels</p></div>
 
   <div id="loading">Loading sql.js engine…</div>
   <div id="app" style="display:none">
@@ -371,6 +372,7 @@ const LEVEL_META = [
   {n:8, t:'CTEs', d:'WITH, chained, recursive, org chart', cls:'v8'},
   {n:9, t:'Window Functions', d:'ROW_NUMBER, RANK, NTILE, LEAD/LAG, running totals', cls:'v9'},
   {n:10, t:'Capstone', d:'Conditional aggregation, pivots, mixed concepts', cls:'v10'},
+  {n:11, t:'Modify Data (DML)', d:'INSERT, UPDATE, DELETE — graded on final table state', cls:'v11'},
 ];
 
 // Per-level teaching cards: syntax pattern + a worked example + (where the
@@ -446,6 +448,13 @@ const LEVEL_INTRO = {
     "sql": "SELECT department,\n  SUM(CASE WHEN salary >= 80000 THEN 1 ELSE 0 END) AS high_earners,\n  SUM(CASE WHEN salary <  80000 THEN 1 ELSE 0 END) AS standard_earners\nFROM employees\nGROUP BY department\nORDER BY department;",
     "note": "CASE inside an aggregate turns categories into columns during one GROUP BY — SQLite has no PIVOT keyword, and this works everywhere.",
     "pg": "Postgres alternative spelling: count(*) FILTER (WHERE salary >= 80000)."
+  },
+  "11": {
+    "syntax": "-- add rows\nINSERT INTO employees\nVALUES (11, 'Karen Lee', 'Engineering', 72000, '2023-05-01', 'Austin', 6);\n\n-- change rows\nUPDATE employees SET salary = 105000 WHERE id = 6;\n\n-- remove rows\nDELETE FROM orders WHERE amount < 400;",
+    "schema": "employees(id, name, department, salary, hire_date, city, manager_id)",
+    "sql": "UPDATE employees\nSET salary = ROUND(salary * 1.05)\nWHERE department = 'Engineering';",
+    "note": "Every Run starts from a fresh copy of the original data, and grading compares the FINAL contents of the target table — experiment freely, then leave the table exactly as the task describes. Multi-statement answers are fine here: separate them with semicolons.",
+    "pg": "Postgres/MySQL offer RETURNING to inspect changed rows (SQLite supports it too); MySQL also has UPDATE ... JOIN, which SQLite lacks — use correlated subqueries instead."
   }
 };
 
@@ -475,6 +484,7 @@ async function init() {
   const keptSolved = [...solved].filter(id => knownIds.has(id));
   if (keptSolved.length !== solved.size) { solved = new Set(keptSolved); storeJSON('sql_master_solved', [...solved]); }
   document.getElementById('tot').textContent = PROBLEMS.length;
+  document.getElementById('lvcount').textContent = LEVEL_META.length;
   updateProgress();
   renderLevels();
   document.getElementById('loading').style.display = 'none';
@@ -717,11 +727,15 @@ function showProblem() {
     return `<button type="button" class="chip" data-concept="${esc(c)}" title="${esc(c)}: ${done}/${mine.length} solved — tap to browse">${esc(c)}</button>`;
   }).join('');
   header.innerHTML = `<h2>${esc(p.title)}</h2><div class="desc">${p.desc}</div>` +
-    (chips ? `<div class="concepts">${chips}</div>` : '');
+    (chips ? `<div class="concepts">${chips}</div>` : '') +
+    (p.dml === true ? `<span class="dml-badge">✏️ Graded on final ${esc(p.target_table)} table state — each Run starts from the original data</span>` : '');
 
   hideAc();
   const sqlInput = document.getElementById('sqlInput');
   sqlInput.value = drafts[p.id] || '';
+  sqlInput.placeholder = p.dml === true
+    ? 'Write INSERT / UPDATE / DELETE statements — each Run restarts from the original data…'
+    : 'Write your SQL query here…';
   sqlInput.focus();
   try { sqlInput.setSelectionRange(sqlInput.value.length, sqlInput.value.length); } catch(e) {}
   document.getElementById('resultBox').innerHTML = '';
@@ -775,6 +789,20 @@ function previewSchema(p) {
 // ═══════════════════════════════════════
 // RUN QUERY
 // ═══════════════════════════════════════
+function captureTable(db, table) {
+  // db.exec returns [] for an empty result set (no column info); prepare()
+  // still reports column names, so an emptied table classifies as a
+  // row-count mismatch rather than a column mismatch.
+  const stmt = db.prepare(`SELECT * FROM "${table}"`);
+  const cols = stmt.getColumnNames();
+  const rows = [];
+  while (stmt.step()) {
+    const obj = stmt.getAsObject();
+    rows.push(cols.map(c => obj[c]));
+  }
+  stmt.free();
+  return [{ columns: cols, values: rows }];
+}
 function buildDb(p) {
   const db = new SQL.Database();
   const setup = [p.schema, p.data].filter(s => s && s.trim()).join(';\n');
@@ -787,18 +815,32 @@ function runQuery() {
   if (!SQL) { showResult('err', 'sql.js not loaded yet'); return; }
   const p = filtered[currentIdx];
   if (!p) return;
+  const isDml = p.dml === true;
 
   const sql = document.getElementById('sqlInput').value.trim();
   if (!sql) { showResult('err', 'Enter a query'); return; }
 
   const upper = sql.toUpperCase().trim();
-  if (!upper.startsWith('SELECT') && !upper.startsWith('WITH')) {
-    showResult('err', 'Only SELECT and WITH … SELECT queries are allowed');
-    return;
-  }
-  if (!validateSingleStatement(sql)) {
-    showResult('err', 'Please run a single query at a time');
-    return;
+  if (isDml) {
+    if (!/^(SELECT|WITH|INSERT|UPDATE|DELETE|REPLACE)\b/.test(upper)) {
+      showResult('err', 'This problem is about changing data — start with INSERT, UPDATE, DELETE or WITH');
+      return;
+    }
+    if (/\b(ATTACH|DETACH|PRAGMA|VACUUM)\b/i.test(stripLiteralsAndComments(sql))) {
+      showResult('err', 'ATTACH / PRAGMA / VACUUM are not allowed here');
+      return;
+    }
+    // Multiple statements are fine for DML problems: the solution and the
+    // user's statements each run on their own throwaway database.
+  } else {
+    if (!upper.startsWith('SELECT') && !upper.startsWith('WITH')) {
+      showResult('err', 'Only SELECT and WITH … SELECT queries are allowed');
+      return;
+    }
+    if (!validateSingleStatement(sql)) {
+      showResult('err', 'Please run a single query at a time');
+      return;
+    }
   }
 
   let userDb = null, solDb = null;
@@ -806,11 +848,26 @@ function runQuery() {
     // The solution runs on its own fresh database, independently of the
     // user's query, so nothing typed in the editor can influence it.
     solDb = buildDb(p);
-    const solResult = solDb.exec(p.solution.replace(/;\s*$/, ''));
+    let solResult = solDb.exec(p.solution.replace(/;\s*$/, ''));
+    if (isDml) solResult = captureTable(solDb, p.target_table);
 
     userDb = buildDb(p);
-    userDb.run('PRAGMA query_only = ON');
-    const userResult = userDb.exec(sql.replace(/;\s*$/, ''));
+    let userResult;
+    if (isDml) {
+      userDb.exec(sql.replace(/;\s*$/, ''));
+      try {
+        userResult = captureTable(userDb, p.target_table);
+      } catch(e2) {
+        touchAttempt({ tries: ((attempts[p.id] || {}).tries || 0) + 1 });
+        showResult('fail', `✗ The ${p.target_table} table no longer exists after your changes — it must still exist with the corrected data.`);
+        document.getElementById('resultBox').innerHTML +=
+          '<h4 style="margin-top:10px;color:#a8b3bf">Expected final table:</h4>' + resultTable(solResult[0]);
+        return;
+      }
+    } else {
+      userDb.run('PRAGMA query_only = ON');
+      userResult = userDb.exec(sql.replace(/;\s*$/, ''));
+    }
 
     touchAttempt({ tries: ((attempts[p.id] || {}).tries || 0) + 1 });
     const columns = columnsOf(userResult);
@@ -818,7 +875,7 @@ function runQuery() {
     const correct = resultsMatch(p, userResult, solResult);
 
     if (correct) {
-      showResult('ok', '✓ Correct!', columns, userRows);
+      showResult('ok', isDml ? `✓ Correct! The ${p.target_table} table now matches.` : '✓ Correct!', columns, userRows);
       solved.add(p.id);
       storeJSON('sql_master_solved', [...solved]);
       updateProgress();
@@ -951,7 +1008,7 @@ function resetProgress() {
 // table's columns; elsewhere columns of referenced tables, then tables,
 // keywords, functions. ↑/↓ navigate, Enter/Tab accept, Esc dismisses.
 // ═══════════════════════════════════════
-const AC_KEYWORDS = ['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','INNER JOIN','OUTER JOIN','ON','AND','OR','NOT','IN','IS NULL','IS NOT NULL','LIKE','BETWEEN','EXISTS','CASE','WHEN','THEN','ELSE','END','AS','DISTINCT','UNION','UNION ALL','INTERSECT','EXCEPT','WITH','WITH RECURSIVE','ASC','DESC','NULLS FIRST','NULLS LAST','OVER','PARTITION BY','ROWS BETWEEN','UNBOUNDED PRECEDING','UNBOUNDED FOLLOWING','CURRENT ROW','CAST'];
+const AC_KEYWORDS = ['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','INNER JOIN','OUTER JOIN','ON','AND','OR','NOT','IN','IS NULL','IS NOT NULL','LIKE','BETWEEN','EXISTS','CASE','WHEN','THEN','ELSE','END','AS','DISTINCT','UNION','UNION ALL','INTERSECT','EXCEPT','WITH','WITH RECURSIVE','ASC','DESC','NULLS FIRST','NULLS LAST','OVER','PARTITION BY','ROWS BETWEEN','UNBOUNDED PRECEDING','UNBOUNDED FOLLOWING','CURRENT ROW','CAST','INSERT INTO','UPDATE','DELETE FROM','SET','VALUES','INTO','ON CONFLICT','DO UPDATE'];
 const AC_FUNCTIONS = ['COUNT','SUM','AVG','MIN','MAX','ROUND','ABS','COALESCE','NULLIF','LENGTH','LOWER','UPPER','SUBSTR','INSTR','REPLACE','TRIM','LTRIM','RTRIM','CAST','ROW_NUMBER','RANK','DENSE_RANK','LAG','LEAD','NTILE','GROUP_CONCAT','TOTAL','julianday','strftime'];
 function getCatalog(p) {
   if (catalogCache[p.id]) return catalogCache[p.id];
@@ -1001,7 +1058,7 @@ function acItemsFor(p, textBefore, fullText) {
     return items.length ? { items, start: textBefore.length - origPartial.length } : null;
   }
   // FROM <partial> / JOIN <partial> -> tables
-  m = stripped.match(/\b(?:FROM|JOIN)\s+([A-Za-z_][A-Za-z0-9_]*)?$/i);
+  m = stripped.match(/\b(?:FROM|JOIN|INTO)\s+([A-Za-z_][A-Za-z0-9_]*)?$/i);
   if (m) {
     const items = Object.keys(cat.tables)
       .filter(t => t.toLowerCase().startsWith(origPartial.toLowerCase()))

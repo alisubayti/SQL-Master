@@ -12,7 +12,7 @@ Reads docs/problems.json directly (no external source modules), then checks:
      PRAGMA query_only mutation guard).
   5. JS parity: the grading engine is *extracted from docs/index.html*
      (between the ENGINE markers) and run under Node + sql.js against all
-     286 problems. Skipped with a warning when Node/sql.js is unavailable,
+     298 problems. Skipped with a warning when Node/sql.js is unavailable,
      unless --require-js is passed (CI does this).
 
 Exit code 0 = all checks passed, 1 = failures (listed at the end).
@@ -212,16 +212,49 @@ def generate_wrong_candidates(problem):
     for lit in re.findall(r"=\s*'([^']+)'", sol):
         cands.append(sol.replace(f"='{lit}'", f"!='{lit}'"))
 
+    # generic mutations: increment each numeric literal; append X to each
+    # string literal (essential for DML problems whose solutions are not
+    # SELECTs — every candidate is still verified by execution + differ)
+    for m in re.finditer(r'\b\d+\b', sol):
+        cands.append(sol[:m.start()] + str(int(m.group()) + 1) + sol[m.end():])
+        if int(m.group()) != 0:
+            cands.append(sol[:m.start()] + str(int(m.group()) * 10) + sol[m.end():])
+    # flip the first strict comparison (< -> >), e.g. correlated UPDATEs
+    # whose solutions contain no literals at all to mutate
+    mflip = re.search(r'(?<![<>])<(?![=>])', sol)
+    if mflip:
+        cands.append(sol[:mflip.start()] + '>' + sol[mflip.end():])
+    # DML fallback: wiping the target table is always a wrong final state
+    if problem.get('dml') is True:
+        cands.append(f"DELETE FROM {problem['target_table']}")
+    for lit in re.findall(r"'([^']*)'", sol):
+        if lit:
+            cands.append(sol.replace(f"'{lit}'", f"'{lit}X'", 1))
+
     cands.append(f"SELECT * FROM ({sol}) WHERE 1=0")
     cands.append(sol + ' WHERE 1=0')
     return cands
 
 
-def find_wrong_query(problem, conn, sol_result):
+def run_on_fresh(problem, sql):
+    """Execute sql on a fresh DB built from the problem's initial data.
+    For DML problems, execute (possibly multi-statement) then capture the
+    target table's final contents; for SELECT problems, capture the result."""
+    conn = fresh_conn(problem)
+    try:
+        if problem.get('dml') is True:
+            conn.executescript(sql)
+            return exec_result(conn, f'SELECT * FROM "{problem["target_table"]}"')
+        return exec_result(conn, sql)
+    finally:
+        conn.close()
+
+
+def find_wrong_query(problem, sol_result):
     """Return a wrong query that executes and is rejected, or None."""
     for cand in generate_wrong_candidates(problem):
         try:
-            wrong_result = exec_result(conn, cand)
+            wrong_result = run_on_fresh(problem, cand)
         except Exception:
             continue
         if not results_match(problem, wrong_result, sol_result):
@@ -391,25 +424,34 @@ async function main() {
   if (JSON.stringify(ud.userRows) !== JSON.stringify([2])) failures.push('computeDiff JS unordered: ' + JSON.stringify(ud));
   const pd = computeDiff({ ordered: true }, R(['a'], [[1], [2]]), R(['a'], [[2], [1]]));
   if (pd.userCells.length || pd.solCells.length) failures.push('computeDiff JS permutation: ' + JSON.stringify(pd));
-  // all problems: solution self-match + exported wrong query rejected
+  // all problems: solution self-match + exported wrong query rejected.
+  // Fresh DB per phase so DML solutions/wrong queries mutate only their own.
   for (const p of problems) {
-    const db = new SQL.Database();
     const setup = [p.schema, p.data].filter(s => s && s.trim()).join(';\n');
-    try { if (setup) db.exec(setup); } catch (e) { failures.push(`P${p.id} setup: ${e.message}`); db.close(); continue; }
+    const build = () => { const d = new SQL.Database(); if (setup) d.exec(setup); return d; };
+    const captureDml = (d) => shape(d.exec(`SELECT * FROM "${p.target_table}"`));
+    let sol = null;
     try {
-      const sol = shape(db.exec(p.solution.replace(/;\s*$/, '')));
+      const db = build();
+      if (p.dml === true) { db.exec(p.solution); sol = captureDml(db); }
+      else sol = shape(db.exec(p.solution.replace(/;\s*$/, '')));
+      db.close();
       if (!resultsMatch(p, sol, sol)) failures.push(`P${p.id} solution does not self-match`);
     } catch (e) { failures.push(`P${p.id} solution exec: ${e.message}`); }
     if (p.wrong_sql) {
-      // query_only must block mutation and must not block reads
       try {
-        db.run('PRAGMA query_only = ON');
-        const wrong = shape(db.exec(p.wrong_sql.replace(/;\s*$/, '')));
-        const sol2 = shape(db.exec(p.solution.replace(/;\s*$/, '')));
-        if (resultsMatch(p, wrong, sol2)) failures.push(`P${p.id} wrong query ACCEPTED: ${p.wrong_sql.slice(0, 60)}`);
+        const wdb = build();
+        let wrong;
+        if (p.dml === true) { wdb.exec(p.wrong_sql); wrong = captureDml(wdb); }
+        else {
+          // query_only must block mutation and must not block reads
+          wdb.run('PRAGMA query_only = ON');
+          wrong = shape(wdb.exec(p.wrong_sql.replace(/;\s*$/, '')));
+        }
+        wdb.close();
+        if (sol && resultsMatch(p, wrong, sol)) failures.push(`P${p.id} wrong query ACCEPTED: ${p.wrong_sql.slice(0, 60)}`);
       } catch (e) { failures.push(`P${p.id} wrong-query exec error: ${e.message} :: ${p.wrong_sql.slice(0, 60)}`); }
     }
-    db.close();
   }
   console.log('---JS RESULTS---');
   console.log(JSON.stringify({ failures }));
@@ -494,6 +536,16 @@ def check_data(problems):
             fail(f"P{p.get('id')} ordered is not bool")
         if 'strict_aliases' in p and not isinstance(p['strict_aliases'], bool):
             fail(f"P{p.get('id')} strict_aliases is not bool")
+        if p.get('dml') is True:
+            tt = p.get('target_table')
+            if not isinstance(tt, str) or not tt.strip():
+                fail(f"P{p.get('id')} dml problem missing target_table")
+            else:
+                created = re.findall(r'CREATE\s+TABLE\s+(?:IF NOT EXISTS\s+)?"?(\w+)"?', p.get('schema', ''), re.I)
+                if tt not in created:
+                    fail(f"P{p.get('id')} target_table '{tt}' not created by schema {created}")
+        elif 'target_table' in p:
+            fail(f"P{p.get('id')} has target_table without dml=true")
         if p.get('strict_aliases') is True:
             # strict aliasing must be documented exactly in desc
             pass  # per-problem output-column check happens below with sqlite
@@ -547,20 +599,16 @@ def main():
     export = []
     no_wrong = []
     for p in problems:
-        conn = fresh_conn(p)
         try:
-            sol_result = exec_result(conn, p['solution'])
+            sol_result = run_on_fresh(p, p['solution'])
         except Exception as e:
             fail(f"P{p['id']} solution exec: {e}")
-            sol_result = []
-            conn.close()
             continue
         if not results_match(p, sol_result, sol_result):
             fail(f"P{p['id']} solution does not self-match (python)")
-        wrong_sql = find_wrong_query(p, conn, sol_result)
+        wrong_sql = find_wrong_query(p, sol_result)
         if wrong_sql is None:
             no_wrong.append(p['id'])
-        conn.close()
         ep = dict(p)
         ep['wrong_sql'] = wrong_sql
         export.append(ep)

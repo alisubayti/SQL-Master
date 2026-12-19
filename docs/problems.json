@@ -4659,5 +4659,221 @@
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO orders VALUES\n  (1,1,'Widget',500,'2024-01-10'),\n  (2,1,'Gadget',1200,'2024-02-15'),\n  (3,3,'Widget',300,'2024-01-20'),\n  (4,3,'Gadget',800,'2024-03-01'),\n  (5,6,'Tool',450,'2024-03-15'),\n  (6,6,'Widget',600,'2024-02-28'),\n  (7,5,'Gadget',1500,'2024-01-05'),\n  (8,9,'Tool',350,'2024-03-20');\n",
   "solution": "WITH ranked AS (SELECT e.name AS name, o.product, o.amount, o.order_date, ROW_NUMBER() OVER (PARTITION BY o.employee_id ORDER BY o.amount DESC) AS rn FROM orders o JOIN employees e ON e.id = o.employee_id) SELECT name, product, amount, order_date FROM ranked WHERE rn = 1 ORDER BY amount DESC",
   "hint": "Rank each employee's orders by amount descending inside the partition; the outer query keeps rn = 1. Employees without orders never enter the CTE."
+ },
+ {
+  "id": 1034,
+  "level": 11,
+  "seq": 1,
+  "ordered": false,
+  "dml": true,
+  "target_table": "employees",
+  "title": "Add a New Employee",
+  "desc": "Add a new employee to the employees table: id 11, 'Karen Lee', Engineering department, salary 72000, hired '2023-05-01', city 'Austin', manager_id 6. One INSERT statement.",
+  "concepts": [
+   "INSERT"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
+  "solution": "INSERT INTO employees VALUES (11, 'Karen Lee', 'Engineering', 72000, '2023-05-01', 'Austin', 6)",
+  "hint": "INSERT INTO employees VALUES (...) with values in table column order: id, name, department, salary, hire_date, city, manager_id. Text values need single quotes."
+ },
+ {
+  "id": 1035,
+  "level": 11,
+  "seq": 2,
+  "ordered": false,
+  "dml": true,
+  "target_table": "orders",
+  "title": "Copy the Big Orders",
+  "desc": "Copy every order over 1000 into orders again as new rows: same employee, product, amount and date, but with id increased by 100. Use INSERT INTO ... SELECT.",
+  "concepts": [
+   "INSERT",
+   "SELECT"
+  ],
+  "schema": "CREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\n",
+  "data": "INSERT INTO orders VALUES\n  (1,1,'Widget',500,'2024-01-10'),\n  (2,1,'Gadget',1200,'2024-02-15'),\n  (3,3,'Widget',300,'2024-01-20'),\n  (4,3,'Gadget',800,'2024-03-01'),\n  (5,6,'Tool',450,'2024-03-15'),\n  (6,6,'Widget',600,'2024-02-28'),\n  (7,5,'Gadget',1500,'2024-01-05'),\n  (8,9,'Tool',350,'2024-03-20');\n",
+  "solution": "INSERT INTO orders SELECT id + 100, employee_id, product, amount, order_date FROM orders WHERE amount > 1000",
+  "hint": "INSERT INTO orders SELECT id + 100, ... FROM orders WHERE amount > 1000. The new ids (102, 107) avoid primary-key clashes with the originals."
+ },
+ {
+  "id": 1036,
+  "level": 11,
+  "seq": 3,
+  "ordered": false,
+  "dml": true,
+  "target_table": "employees",
+  "title": "Frank's Raise",
+  "desc": "Frank (id 6) earned a raise to 105000. Update only his salary.",
+  "concepts": [
+   "UPDATE"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
+  "solution": "UPDATE employees SET salary = 105000 WHERE id = 6",
+  "hint": "UPDATE employees SET salary = 105000 WHERE id = 6. The WHERE clause is what stops every employee getting Frank's raise."
+ },
+ {
+  "id": 1037,
+  "level": 11,
+  "seq": 4,
+  "ordered": false,
+  "dml": true,
+  "target_table": "employees",
+  "title": "Engineering Pay Rise",
+  "desc": "Raise every Engineering salary by 5%, rounded to the nearest whole number. Other departments unchanged.",
+  "concepts": [
+   "UPDATE",
+   "ROUND"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
+  "solution": "UPDATE employees SET salary = ROUND(salary * 1.05) WHERE department = 'Engineering'",
+  "hint": "salary * 1.05 grows it by 5%; wrap in ROUND(...) so salaries stay whole. Filter departments in WHERE."
+ },
+ {
+  "id": 1038,
+  "level": 11,
+  "seq": 5,
+  "ordered": false,
+  "dml": true,
+  "target_table": "orders",
+  "title": "Discount the Big Orders",
+  "desc": "Orders of 1000 or more get a 10% discount (amount × 0.9). Smaller orders unchanged. Use CASE in the SET clause.",
+  "concepts": [
+   "UPDATE",
+   "CASE"
+  ],
+  "schema": "CREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\n",
+  "data": "INSERT INTO orders VALUES\n  (1,1,'Widget',500,'2024-01-10'),\n  (2,1,'Gadget',1200,'2024-02-15'),\n  (3,3,'Widget',300,'2024-01-20'),\n  (4,3,'Gadget',800,'2024-03-01'),\n  (5,6,'Tool',450,'2024-03-15'),\n  (6,6,'Widget',600,'2024-02-28'),\n  (7,5,'Gadget',1500,'2024-01-05'),\n  (8,9,'Tool',350,'2024-03-20');\n",
+  "solution": "UPDATE orders SET amount = CASE WHEN amount >= 1000 THEN amount * 0.9 ELSE amount END",
+  "hint": "CASE WHEN amount >= 1000 THEN amount * 0.9 ELSE amount END computes the new amount per row; ELSE keeps small orders exactly as they are."
+ },
+ {
+  "id": 1039,
+  "level": 11,
+  "seq": 6,
+  "ordered": false,
+  "dml": true,
+  "target_table": "employees",
+  "title": "Mark Employees With No Orders as Remote",
+  "desc": "Set city to 'Remote' for every employee who has never placed an order. Use a subquery on orders.",
+  "concepts": [
+   "UPDATE",
+   "subquery",
+   "NOT IN"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO orders VALUES\n  (1,1,'Widget',500,'2024-01-10'),\n  (2,1,'Gadget',1200,'2024-02-15'),\n  (3,3,'Widget',300,'2024-01-20'),\n  (4,3,'Gadget',800,'2024-03-01'),\n  (5,6,'Tool',450,'2024-03-15'),\n  (6,6,'Widget',600,'2024-02-28'),\n  (7,5,'Gadget',1500,'2024-01-05'),\n  (8,9,'Tool',350,'2024-03-20');\n",
+  "solution": "UPDATE employees SET city = 'Remote' WHERE id NOT IN (SELECT employee_id FROM orders)",
+  "hint": "Employees with no orders are exactly those whose id is NOT IN (SELECT employee_id FROM orders)."
+ },
+ {
+  "id": 1040,
+  "level": 11,
+  "seq": 7,
+  "ordered": false,
+  "dml": true,
+  "target_table": "employees",
+  "title": "Lift Everyone to Their Department Average",
+  "desc": "Raise the salary of anyone earning below their own department's average to exactly that average, rounded to a whole number. Use a correlated subquery in SET (and the same idea in WHERE).",
+  "concepts": [
+   "UPDATE",
+   "correlated subquery",
+   "AVG"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
+  "solution": "UPDATE employees SET salary = (SELECT ROUND(AVG(salary)) FROM employees e2 WHERE e2.department = employees.department) WHERE salary < (SELECT AVG(salary) FROM employees e3 WHERE e3.department = employees.department)",
+  "hint": "The subquery must reference the row being updated (employees.department) to compute that department's average. Aliases e2/e3 stop the inner employees table clashing with the outer one."
+ },
+ {
+  "id": 1041,
+  "level": 11,
+  "seq": 8,
+  "ordered": false,
+  "dml": true,
+  "target_table": "orders",
+  "title": "Delete the Small Orders",
+  "desc": "Delete every order under 400. Orders of exactly 400 or more stay.",
+  "concepts": [
+   "DELETE"
+  ],
+  "schema": "CREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\n",
+  "data": "INSERT INTO orders VALUES\n  (1,1,'Widget',500,'2024-01-10'),\n  (2,1,'Gadget',1200,'2024-02-15'),\n  (3,3,'Widget',300,'2024-01-20'),\n  (4,3,'Gadget',800,'2024-03-01'),\n  (5,6,'Tool',450,'2024-03-15'),\n  (6,6,'Widget',600,'2024-02-28'),\n  (7,5,'Gadget',1500,'2024-01-05'),\n  (8,9,'Tool',350,'2024-03-20');\n",
+  "solution": "DELETE FROM orders WHERE amount < 400",
+  "hint": "DELETE FROM orders WHERE amount < 400. Check the schema preview first: that removes the 300 and 350 orders only."
+ },
+ {
+  "id": 1042,
+  "level": 11,
+  "seq": 9,
+  "ordered": false,
+  "dml": true,
+  "target_table": "employees",
+  "title": "Delete One Recent Leaver",
+  "desc": "Delete every employee who earns under 60000 and was hired after 2021-01-01.",
+  "concepts": [
+   "DELETE",
+   "AND"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
+  "solution": "DELETE FROM employees WHERE salary < 60000 AND hire_date > '2021-01-01'",
+  "hint": "Two conditions joined by AND: salary < 60000 AND hire_date > '2021-01-01'. ISO dates compare correctly as text."
+ },
+ {
+  "id": 1043,
+  "level": 11,
+  "seq": 10,
+  "ordered": false,
+  "dml": true,
+  "target_table": "assigned_tasks",
+  "title": "Close Out Orphaned Completed Tasks",
+  "desc": "Delete completed tasks that nobody was assigned to.",
+  "concepts": [
+   "DELETE",
+   "IS NULL"
+  ],
+  "schema": "CREATE TABLE assigned_tasks (\n  id INTEGER PRIMARY KEY, description TEXT NOT NULL,\n  assignee_id INTEGER, hours_budget REAL,\n  completed INTEGER NOT NULL DEFAULT 0);",
+  "data": "INSERT INTO assigned_tasks VALUES\n  (1,'Update login page',3,8.0,0),\n  (2,'Fix API bug',1,4.0,1),\n  (3,'Write tests',NULL,NULL,0),\n  (4,'Refactor auth',6,12.0,0),\n  (5,'Design review',2,NULL,1),\n  (6,'Deploy v2',NULL,16.0,0),\n  (7,'Performance audit',9,6.0,0),\n  (8,'Code review',NULL,NULL,1),\n  (9,'Server migration',6,20.0,0),\n  (10,'Documentation',5,NULL,1);",
+  "solution": "DELETE FROM assigned_tasks WHERE completed = 1 AND assignee_id IS NULL",
+  "hint": "completed = 1 marks done tasks in this data. Combine it with assignee_id IS NULL — remember, = NULL never matches."
+ },
+ {
+  "id": 1044,
+  "level": 11,
+  "seq": 11,
+  "ordered": false,
+  "dml": true,
+  "target_table": "employees",
+  "title": "Upsert Charlie's Salary",
+  "desc": "Charlie (id 3) needs a salary of 99000 whether or not his row exists yet. Write ONE insert statement using ON CONFLICT(id) DO UPDATE that sets salary from the proposed row, leaving his other columns as given: 'Charlie', 'Engineering', hire_date '2018-07-01', city 'New York', manager_id 6.",
+  "concepts": [
+   "INSERT",
+   "upsert"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
+  "solution": "INSERT INTO employees VALUES (3, 'Charlie', 'Engineering', 99000, '2018-07-01', 'New York', 6) ON CONFLICT(id) DO UPDATE SET salary = excluded.salary",
+  "hint": "ON CONFLICT(id) DO UPDATE fires when id 3 already exists; excluded.salary is the value you tried to insert. Without the clause the insert would fail on the duplicate id."
+ },
+ {
+  "id": 1045,
+  "level": 11,
+  "seq": 12,
+  "ordered": false,
+  "dml": true,
+  "target_table": "assigned_tasks",
+  "title": "Tidy the Unassigned Tasks",
+  "desc": "Two cleanups, in this order, in one run: (1) delete completed tasks with no assignee; (2) for the remaining unassigned tasks with no budget, set hours_budget to 10 using COALESCE. Separate the statements with semicolons.",
+  "concepts": [
+   "DELETE",
+   "UPDATE",
+   "COALESCE"
+  ],
+  "schema": "CREATE TABLE assigned_tasks (\n  id INTEGER PRIMARY KEY, description TEXT NOT NULL,\n  assignee_id INTEGER, hours_budget REAL,\n  completed INTEGER NOT NULL DEFAULT 0);",
+  "data": "INSERT INTO assigned_tasks VALUES\n  (1,'Update login page',3,8.0,0),\n  (2,'Fix API bug',1,4.0,1),\n  (3,'Write tests',NULL,NULL,0),\n  (4,'Refactor auth',6,12.0,0),\n  (5,'Design review',2,NULL,1),\n  (6,'Deploy v2',NULL,16.0,0),\n  (7,'Performance audit',9,6.0,0),\n  (8,'Code review',NULL,NULL,1),\n  (9,'Server migration',6,20.0,0),\n  (10,'Documentation',5,NULL,1);",
+  "solution": "DELETE FROM assigned_tasks WHERE completed = 1 AND assignee_id IS NULL; UPDATE assigned_tasks SET hours_budget = COALESCE(hours_budget, 10) WHERE assignee_id IS NULL",
+  "hint": "Run both statements separated by ';'. Step 2's COALESCE(hours_budget, 10) only fills NULL budgets; existing budgets stay."
  }
 ]

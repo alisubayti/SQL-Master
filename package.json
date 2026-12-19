@@ -1,7 +1,7 @@
 {
   "name": "sql-master",
   "version": "1.0.0",
-  "description": "Browser-based SQL course — 286 hands-on problems across 10 levels, graded instantly against a real SQLite engine compiled to WebAssembly.",
+  "description": "Browser-based SQL course — 298 hands-on problems across 10 levels, graded instantly against a real SQLite engine compiled to WebAssembly.",
   "homepage": "https://alisubayti.github.io/SQL-Master/",
   "repository": {
     "type": "git",
