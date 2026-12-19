@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL Master Game</title>
+<meta name="description" content="SQL Master — practice SQL with 277 interactive problems across 10 levels, graded instantly in your browser against a real SQLite engine. No signup, no install.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL Master — 277 interactive SQL problems">
+<meta property="og:description" content="From SELECT * to recursive CTEs and window functions: write real SQL, get graded instantly in your browser.">
+<meta property="og:url" content="https://alisubayti.github.io/SQL-Master/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SQL Master — 277 interactive SQL problems">
+<meta name="twitter:description" content="Write real SQL, get graded instantly in your browser. 10 levels, 277 problems, no signup.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 <script src="sql-wasm.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -12,7 +22,7 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 .hdr{text-align:center;padding:20px 0 16px}
 .hdr h1{font-size:1.6em;background:linear-gradient(135deg,#3fb950,#58a6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
 .hdr h1:hover{opacity:.8}
-.hdr p{color:#8b949e;font-size:0.9em;margin-top:4px}
+.hdr p{color:#a8b3bf;font-size:0.9em;margin-top:4px}
 
 /* Level cards */
 .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px}
@@ -23,16 +33,16 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 .lb:hover .ring::after{background:#1b222b}
 .lb .ring b{position:relative;z-index:1;font-size:1.05em;font-weight:700;color:var(--c)}
 .lb .i{min-width:0;flex:1}
-.lb .i h3{font-size:0.96em;margin-bottom:3px;color:#e6edf3;line-height:1.25}
-.lb .i .cx{color:#8b949e;font-size:0.75em;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lb .badge{position:absolute;top:11px;right:13px;font-size:0.72em;font-weight:600;color:#6e7681}
+.lb .i h2{font-size:0.96em;margin-bottom:3px;color:#e6edf3;line-height:1.25}
+.lb .i .cx{color:#a8b3bf;font-size:0.75em;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lb .badge{position:absolute;top:11px;right:13px;font-size:0.72em;font-weight:600;color:#9aa5b1}
 .lb .badge.done{color:#3fb950}
 .lb.v1{--c:#3fb950}.lb.v2{--c:#58a6ff}.lb.v3{--c:#d29922}.lb.v4{--c:#bc8cff}.lb.v5{--c:#f85149}
 .lb.v6{--c:#56d364}.lb.v7{--c:#f97583}.lb.v8{--c:#79c0ff}.lb.v9{--c:#ffa657}.lb.v10{--c:#ffd33d}
 
 /* Problem-number grid (persistent, replaces concept chips and jump) */
 .pg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
-.pg button{width:32px;height:28px;background:#161b22;border:1px solid #30363d;border-radius:4px;color:#8b949e;cursor:pointer;font-size:0.72em;transition:.1s;padding:0}
+.pg button{width:40px;height:40px;background:#161b22;border:1px solid #30363d;border-radius:4px;color:#a8b3bf;cursor:pointer;font-size:0.72em;transition:.1s;padding:0}
 .pg button:hover{border-color:#58a6ff;color:#c9d1d9}
 .pg button.act{border-color:#58a6ff;color:#58a6ff;background:#1a3a5c}
 .pg button.solved{border-color:#3fb950;color:#3fb950;background:#1a472a}
@@ -46,10 +56,10 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 
 /* Schema tables */
 .st{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:10px;margin-bottom:10px;font-size:0.78em;overflow-x:auto}
-.st h4{color:#8b949e;margin-bottom:6px;font-size:0.85em}
+.st h3{color:#a8b3bf;margin-bottom:6px;font-size:0.85em}
 .st table{border-collapse:collapse;width:100%}
 .st td,.st th{border:1px solid #21262d;padding:3px 6px;text-align:left;white-space:nowrap}
-.st th{background:#161b22;color:#8b949e;font-weight:500}
+.st th{background:#161b22;color:#a8b3bf;font-weight:500}
 
 /* Editor area */
 .ed{width:100%;min-height:100px;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px;color:#c9d1d9;font:13px/1.6 'Consolas','Courier New',monospace;resize:vertical;tab-size:2;outline:none;white-space:pre;overflow-wrap:normal;overflow-x:auto}
@@ -64,7 +74,7 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 .r{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px;margin-top:10px;min-height:40px;font-size:0.85em;overflow-x:auto}
 .r table{border-collapse:collapse;width:100%;font-size:0.78em}
 .r td,.r th{border:1px solid #21262d;padding:3px 6px;text-align:left;white-space:nowrap}
-.r th{background:#0d1117;color:#8b949e;font-weight:500}
+.r th{background:#0d1117;color:#a8b3bf;font-weight:500}
 .r td.diff{background:#3b1a1a;color:#ffa39e;font-weight:600}
 .r tr.diffrow td{background:#2a1512}
 .msg{padding:10px;border-radius:6px;margin-bottom:8px;font-weight:600}
@@ -82,24 +92,49 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 /* Progress bar */
 .pb{margin:8px 0 4px;height:6px;background:#21262d;border-radius:3px;overflow:hidden}
 .pb>div{height:100%;background:linear-gradient(90deg,#3fb950,#58a6ff);border-radius:3px;transition:width .3s}
-.pmeta{display:flex;justify-content:space-between;align-items:center;font-size:0.78em;color:#8b949e;margin-bottom:12px}
-.pmeta button{background:none;border:none;color:#8b949e;cursor:pointer;font-size:1em;padding:0;text-decoration:underline;text-underline-offset:2px}
+.pmeta{display:flex;justify-content:space-between;align-items:center;font-size:0.78em;color:#a8b3bf;margin-bottom:12px}
+.pmeta button{background:none;border:none;color:#a8b3bf;cursor:pointer;font-size:1em;padding:0;text-decoration:underline;text-underline-offset:2px}
 .pmeta button:hover{color:#f85149}
 
 /* Loading */
-#loading{display:flex;align-items:center;justify-content:center;min-height:200px;color:#8b949e}
+#loading{display:flex;align-items:center;justify-content:center;min-height:200px;color:#a8b3bf}
 
 /* Collapsible schema */
-.sw-hdr{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:8px 12px;cursor:pointer;color:#8b949e;font-size:0.85em;margin-bottom:10px;user-select:none;display:flex;align-items:center;gap:6px}
+.sw-hdr{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:8px 12px;cursor:pointer;color:#a8b3bf;font-size:0.85em;margin-bottom:10px;user-select:none;display:flex;align-items:center;gap:6px}
 .sw-hdr:hover{color:#c9d1d9;border-color:#58a6ff}
 .sw-arrow{transition:transform .2s;display:inline-block}
 #schemaWrap.closed .sw-arrow{transform:rotate(-90deg)}
 #schemaWrap.closed .st{display:none}
+button.sw-hdr{font:inherit;width:100%;text-align:left}
+:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (max-width:600px){.ed{min-height:150px}.hdr h1{font-size:1.35em}}
+.hdr h1{cursor:pointer}
+.hdr h1:focus-visible{outline-offset:4px}
+/* Level intro card */
+.introCard{background:#161b22;border:1px solid #30363d;border-left:3px solid var(--c,#58a6ff);border-radius:8px;padding:14px;margin-bottom:10px}
+.introCard.v1{--c:#3fb950}.introCard.v2{--c:#58a6ff}.introCard.v3{--c:#d29922}.introCard.v4{--c:#bc8cff}.introCard.v5{--c:#f85149}
+.introCard.v6{--c:#56d364}.introCard.v7{--c:#f97583}.introCard.v8{--c:#79c0ff}.introCard.v9{--c:#ffa657}.introCard.v10{--c:#ffd33d}
+.introCard h2{font-size:1.05em;color:#e6edf3;margin-bottom:8px}
+.introCard h3{font-size:0.85em;color:var(--c);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.introCard pre{background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px;font:12px/1.55 Consolas,'Courier New',monospace;overflow-x:auto;white-space:pre}
+.introCard p{font-size:0.9em;margin-top:8px}
+.introCard .pgnote{color:#79c0ff}
+.introCard .schema-line{color:#a8b3bf;font-size:0.85em}
+.intro-close-row{display:flex;justify-content:flex-end;margin-top:10px}
+/* Concept chips + panel */
+.ph h2{font-size:1.08em;color:#e6edf3;margin-bottom:6px}
+.concepts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:#21262d;border:1px solid #30363d;border-radius:999px;color:#9fb3c8;padding:4px 11px;font-size:0.78em;cursor:pointer;min-height:28px}
+.chip:hover{border-color:#58a6ff;color:#fff}
+.concept-list{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.concept-list .nb{text-align:left;width:100%}
 </style>
 </head>
 <body>
-<div class="c">
-  <div class="hdr"><h1 id="homeBtn">⚡ SQL Master</h1><p><span id="tot">0</span> problems · 10 levels</p></div>
+<main class="c">
+  <div class="hdr"><h1 id="homeBtn" tabindex="0" role="button" aria-label="SQL Master — show all levels" title="All levels">⚡ SQL Master</h1><p><span id="tot">0</span> problems · 10 levels</p></div>
 
   <div id="loading">Loading sql.js engine…</div>
   <div id="app" style="display:none">
@@ -111,24 +146,37 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
     <!-- Level selection -->
     <div class="ls" id="levelList"></div>
 
+    <!-- Concept panel (opened from a problem's concept chips) -->
+    <div id="conceptPanel" style="display:none">
+      <div class="ph">
+        <h2 id="conceptTitle"></h2>
+        <p id="conceptMeta" style="color:#a8b3bf;font-size:0.88em"></p>
+        <div id="conceptList" class="concept-list"></div>
+        <button class="nb" id="conceptBack">← All levels</button>
+      </div>
+    </div>
+
     <!-- Persistent problem-number grid (replaces concept chips + jump) -->
     <div class="pg" id="probGrid"></div>
 
     <!-- Problem display -->
     <div id="probArea" style="display:none">
+      <div id="levelIntro" class="introCard" style="display:none"></div>
       <div class="ph" id="probHeader"></div>
       <div id="schemaWrap">
-        <div class="sw-hdr" id="schemaToggle"><span class="sw-arrow">▾</span> Schema & data</div>
+        <button type="button" class="sw-hdr" id="schemaToggle" aria-expanded="true" aria-controls="schemaView"><span class="sw-arrow">▾</span> Schema & data</button>
         <div class="st" id="schemaView"></div>
       </div>
 
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="eb" id="runBtn">▶ Run (Ctrl+Enter)</button>
-        <button class="nb" id="hintBtn">💡 Hint</button>
-        <button class="nb" id="solutionBtn">🔑 Solution</button>
+        <button class="nb" id="hintBtn" aria-expanded="false" aria-controls="hintBox">💡 Hint</button>
+        <button class="nb" id="solutionBtn" aria-expanded="false" aria-controls="solutionBox">🔑 Solution</button>
+        <button class="nb" id="introBtn">📖 Intro</button>
       </div>
 
-      <textarea class="ed" id="sqlInput" spellcheck="false" placeholder="Write your SQL query here…"></textarea>
+      <label class="sr-only" for="sqlInput">Your SQL query</label>
+      <textarea class="ed" id="sqlInput" spellcheck="false" aria-label="Your SQL query" placeholder="Write your SQL query here…"></textarea>
 
       <div style="display:flex;gap:6px;margin-top:4px">
         <button class="nb" id="prevBtn">◀ Previous</button>
@@ -137,11 +185,11 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 
       <div class="ht" id="hintBox"></div>
       <div class="sb" id="solutionBox"></div>
-      <div class="r" id="resultBox"></div>
+      <div class="r" id="resultBox" aria-live="polite"></div>
     </div>
 
   </div>
-</div>
+</main>
 
 <script>
 // ═══════════════════════════════════════
@@ -278,6 +326,7 @@ function storeJSON(key, val) {
 let solved = new Set(loadStored('sql_master_solved', []));
 let drafts = loadStored('sql_master_drafts', {});
 let attempts = loadStored('sql_master_attempts', {}); // id -> {tries, hint, solution}
+let introSeen = loadStored('sql_master_intro_seen', {}); // level -> true
 let suppressHash = false;
 
 const LEVEL_META = [
@@ -293,12 +342,102 @@ const LEVEL_META = [
   {n:10, t:'Capstone', d:'Conditional aggregation, pivots, mixed concepts', cls:'v10'},
 ];
 
+// Per-level teaching cards: syntax pattern + a worked example + (where the
+// dialect differs) the Postgres equivalent. Kept as strict JSON so tooling
+// can parse and execute the examples (see verify in repo history / tests).
+const LEVEL_INTRO = {
+  "1": {
+    "syntax": "SELECT <columns>\nFROM <table>\nWHERE <filter>\nORDER BY <column> [ASC | DESC]\nLIMIT <n>;",
+    "schema": "employees(id, name, department, salary) — e.g. (1, 'Alice', 'Engineering', 85000)",
+    "sql": "SELECT name, salary\nFROM employees\nWHERE salary > 80000\nORDER BY salary DESC\nLIMIT 3;",
+    "note": "WHERE filters rows, ORDER BY sorts the survivors, LIMIT caps the result. Column order in the SELECT list is the order your answer comes back in.",
+    "pg": "Postgres is nearly identical at this level; note LIKE there is case-sensitive (use ILIKE for case-insensitive)."
+  },
+  "2": {
+    "syntax": "-- sort with explicit NULL placement\nSELECT ... ORDER BY manager_id NULLS FIRST;\n\n-- set operations (column lists must match)\nSELECT ... UNION SELECT ...;      -- distinct combined\nSELECT ... UNION ALL SELECT ...;  -- keep duplicates\nSELECT ... INTERSECT SELECT ...;\nSELECT ... EXCEPT SELECT ...;\n\n-- replace NULLs in output\nCOALESCE(manager_id, 0)",
+    "schema": "employees(name, manager_id) — e.g. ('Alice', 6), ('Frank', NULL)",
+    "sql": "SELECT name, COALESCE(manager_id, 0) AS manager_id\nFROM employees\nORDER BY COALESCE(manager_id, 0), name;",
+    "note": "COALESCE turns Frank's NULL manager into 0 so he sorts first. UNION removes duplicates; UNION ALL keeps them.",
+    "pg": "Postgres defaults to NULLS LAST for ASC (SQLite puts NULLs first) — always state placement when it matters."
+  },
+  "3": {
+    "syntax": "SELECT <group col>, COUNT(*), AVG(<num>)\nFROM <table>\nGROUP BY <group col>\nHAVING COUNT(*) > <n>\nORDER BY AVG(<num>) DESC;",
+    "schema": "employees(department, salary)",
+    "sql": "SELECT department, ROUND(AVG(salary), 2) AS avg_salary\nFROM employees\nGROUP BY department\nHAVING AVG(salary) > 70000\nORDER BY avg_salary DESC;",
+    "note": "GROUP BY collapses rows into one per department. HAVING filters those groups; WHERE filters rows before grouping.",
+    "pg": "Aggregation syntax is the same in Postgres."
+  },
+  "4": {
+    "syntax": "SELECT ...\nFROM <a>\nLEFT JOIN <b> ON <a.key = b.key>\n-- INNER JOIN keeps only matches\n-- LEFT JOIN keeps every left row, NULLs where no match",
+    "schema": "employees(id, name, manager_id) — managers are rows in the same table",
+    "sql": "SELECT e.name AS employee, m.name AS manager\nFROM employees e\nLEFT JOIN employees m ON e.manager_id = m.id\nORDER BY e.name;",
+    "note": "Self-join: one table plays two roles (e and m) so each employee pairs with their manager. LEFT JOIN keeps top managers, whose manager side comes back NULL.",
+    "pg": "Join syntax is the same in Postgres (RIGHT/FULL JOIN included; SQLite supports them from 3.39)."
+  },
+  "5": {
+    "syntax": "-- scalar subquery\nWHERE salary > (SELECT AVG(salary) FROM employees)\n\n-- IN list taken from another table\nWHERE department IN (SELECT department FROM departments WHERE budget > 100000)\n\n-- correlated EXISTS (references the outer row)\nWHERE EXISTS (SELECT 1 FROM orders o WHERE o.employee_id = e.id)",
+    "schema": "employees(name, salary)",
+    "sql": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees)\nORDER BY salary DESC;",
+    "note": "A subquery in WHERE acts as a filter computed from data. Correlated subqueries (EXISTS) re-run per outer row — powerful, but use them deliberately.",
+    "pg": "Same patterns in Postgres — including the NOT IN + NULL trap covered in this level."
+  },
+  "6": {
+    "syntax": "SELECT UPPER(name),\n       name || ' (' || city || ')' AS label,\n       LENGTH(name)\nFROM employees\nWHERE name LIKE 'A%';",
+    "schema": "employees(name, city) — e.g. ('Alice', 'New York')",
+    "sql": "SELECT UPPER(name) AS shout,\n       name || ' (' || city || ')' AS label\nFROM employees\nWHERE name LIKE 'A%'\nORDER BY name;",
+    "note": "|| concatenates — and NULL propagates: 'a' || NULL is NULL (that's the NULL-trap problem later). LIKE patterns: % = any run, _ = one character.",
+    "pg": "Postgres uses || too, plus ILIKE for case-insensitive matching; its concat() ignores NULLs instead of propagating them."
+  },
+  "7": {
+    "syntax": "SELECT strftime('%Y', hire_date) AS hire_year,\n       CASE WHEN salary >= 90000 THEN 'top'\n            WHEN salary >= 70000 THEN 'mid'\n            ELSE 'std' END AS band\nFROM employees;",
+    "schema": "employees(name, hire_date, salary)",
+    "sql": "SELECT name,\n       strftime('%Y', hire_date) AS hire_year,\n       CASE WHEN salary >= 90000 THEN 'top'\n            WHEN salary >= 70000 THEN 'mid'\n            ELSE 'std' END AS band\nFROM employees\nORDER BY hire_date;",
+    "note": "strftime formats a date as text (%Y year, %m month, %d day). CASE checks conditions top-down. Day differences: julianday(d1) - julianday(d2).",
+    "pg": "Postgres: EXTRACT(YEAR FROM hire_date) / DATE_TRUNC('year', hire_date), and date subtraction returns a real interval/days value."
+  },
+  "8": {
+    "syntax": "WITH <name> AS (\n  SELECT ...\n)\nSELECT ...\nFROM <name>;",
+    "schema": "employees(name, department, salary)",
+    "sql": "WITH dept_avg AS (\n  SELECT department, AVG(salary) AS avg_sal\n  FROM employees\n  GROUP BY department\n)\nSELECT e.name, e.department, e.salary\nFROM employees e\nJOIN dept_avg d ON d.department = e.department\nWHERE e.salary > d.avg_sal\nORDER BY e.salary DESC;",
+    "note": "Each CTE is a named, reusable mini-result — a readable alternative to nesting subqueries. WITH RECURSIVE (later problems) builds hierarchies and number series.",
+    "pg": "WITH syntax is identical in Postgres."
+  },
+  "9": {
+    "syntax": "SELECT name,\n       ROW_NUMBER() OVER (\n         PARTITION BY department\n         ORDER BY salary DESC\n       ) AS rn\nFROM employees;",
+    "schema": "employees(name, department, salary)",
+    "sql": "SELECT name, department, salary,\n       ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS rn\nFROM employees\nORDER BY department, rn;",
+    "note": "PARTITION BY restarts the numbering per group; OVER (...) defines the window each function sees. RANK and DENSE_RANK handle ties differently — contrast problem ahead.",
+    "pg": "Window functions match Postgres. Snowflake/BigQuery also allow QUALIFY to filter on a window result in the same query."
+  },
+  "10": {
+    "syntax": "-- conditional aggregation (a pivot without PIVOT)\nSELECT department,\n  SUM(CASE WHEN salary >= 80000 THEN 1 ELSE 0 END) AS high_earners,\n  SUM(CASE WHEN salary <  80000 THEN 1 ELSE 0 END) AS standard_earners\nFROM employees\nGROUP BY department;",
+    "schema": "employees(department, salary)",
+    "sql": "SELECT department,\n  SUM(CASE WHEN salary >= 80000 THEN 1 ELSE 0 END) AS high_earners,\n  SUM(CASE WHEN salary <  80000 THEN 1 ELSE 0 END) AS standard_earners\nFROM employees\nGROUP BY department\nORDER BY department;",
+    "note": "CASE inside an aggregate turns categories into columns during one GROUP BY — SQLite has no PIVOT keyword, and this works everywhere.",
+    "pg": "Postgres alternative spelling: count(*) FILTER (WHERE salary >= 80000)."
+  }
+};
+
 // ═══════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════
-async function init() {
+// Start fetching problems immediately, in parallel with the WASM engine.
+const problemsPromise = (async () => {
   const resp = await fetch('problems.json');
-  PROBLEMS = await resp.json();
+  if (!resp.ok) throw new Error('HTTP ' + resp.status);
+  return resp.json();
+})();
+problemsPromise.catch(() => {}); // surfaced properly in init()
+
+async function init() {
+  try {
+    PROBLEMS = await problemsPromise;
+  } catch(e) {
+    document.getElementById('loading').innerHTML =
+      'Failed to load problems.json (' + esc(e.message) + '). ' +
+      '<button class="nb" onclick="location.reload()">Retry</button>';
+    return;
+  }
   document.getElementById('tot').textContent = PROBLEMS.length;
   updateProgress();
   renderLevels();
@@ -345,19 +484,73 @@ initSqlJs().then(SQL_ => {
   SQL = SQL_;
   init();
 }).catch(e => {
-  document.getElementById('loading').textContent = 'Failed to load sql.js: ' + e.message;
-  init();
+  document.getElementById('loading').innerHTML =
+    'Failed to load the SQL engine (' + esc(e.message) + '). ' +
+    '<button class="nb" onclick="location.reload()">Retry</button>';
 });
 
 // ═══════════════════════════════════════
 // HOME — return to level selection
 // ═══════════════════════════════════════
+function showIntro(level) {
+  const intro = LEVEL_INTRO[String(level)];
+  const meta = LEVEL_META.find(l => l.n === level);
+  if (!intro || !meta) return;
+  const el = document.getElementById('levelIntro');
+  el.className = 'introCard ' + meta.cls;
+  el.innerHTML =
+    `<h2>📖 Level ${level} — ${esc(meta.t)}</h2>` +
+    `<p style="color:#a8b3bf">${esc(meta.d)}</p>` +
+    `<h3>The pattern</h3><pre>${esc(intro.syntax)}</pre>` +
+    `<h3>Worked example</h3>` +
+    `<p class="schema-line">${esc(intro.schema)}</p>` +
+    `<pre>${esc(intro.sql)}</pre>` +
+    `<p>${esc(intro.note)}</p>` +
+    (intro.pg ? `<p class="pgnote">🌐 Postgres: ${esc(intro.pg)}</p>` : '') +
+    `<div class="intro-close-row"><button type="button" class="eb" id="introClose">Got it — start problems</button></div>`;
+  el.style.display = 'block';
+}
+function hideIntro(markSeen) {
+  document.getElementById('levelIntro').style.display = 'none';
+  if (markSeen && currentLevel !== null && !introSeen[currentLevel]) {
+    introSeen[currentLevel] = true;
+    storeJSON('sql_master_intro_seen', introSeen);
+  }
+}
+function openConcept(name) {
+  const list = PROBLEMS.filter(p => (p.concepts || []).includes(name));
+  if (!list.length) return;
+  document.getElementById('conceptTitle').textContent = name;
+  const done = list.filter(p => solved.has(p.id)).length;
+  document.getElementById('conceptMeta').textContent =
+    `${done}/${list.length} solved — problems using “${name}”, across all levels.`;
+  const wrap = document.getElementById('conceptList');
+  wrap.innerHTML = '';
+  for (const p of list) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'nb';
+    b.textContent = `${solved.has(p.id) ? '✓ ' : ''}Level ${p.level} · #${p.seq} — ${p.title}`;
+    b.onclick = () => {
+      const idx = PROBLEMS.filter(x => x.level === p.level).findIndex(x => x.id === p.id);
+      selectLevel(p.level, idx);
+    };
+    wrap.appendChild(b);
+  }
+  document.getElementById('levelList').style.display = 'none';
+  document.getElementById('probGrid').style.display = 'none';
+  document.getElementById('probArea').style.display = 'none';
+  document.getElementById('conceptPanel').style.display = 'block';
+}
+
 function goHome() {
   currentLevel = null;
   currentIdx = 0;
   filtered = [];
   document.getElementById('probArea').style.display = 'none';
   document.getElementById('probGrid').style.display = 'none';
+  document.getElementById('conceptPanel').style.display = 'none';
+  hideIntro(false);
   document.getElementById('levelList').style.display = 'grid';
   renderLevels();
   updateRoute();
@@ -377,7 +570,7 @@ function renderLevels() {
     const btn = document.createElement('button');
     btn.className = 'lb ' + l.cls;
     btn.innerHTML = `<div class="ring" style="--p:${pct}"><b>${l.n}</b></div>`
-      + `<div class="i"><h3>${l.t}</h3><p class="cx" title="${l.d}">${l.d}</p></div>`
+      + `<div class="i"><h2>${l.t}</h2><p class="cx" title="${l.d}">${l.d}</p></div>`
       + `<div class="badge${done ? ' done' : ''}">${done ? '✓ done' : sol + '/' + count}</div>`;
     btn.onclick = () => selectLevel(l.n);
     ls.appendChild(btn);
@@ -388,6 +581,7 @@ function renderLevels() {
 // LEVEL SELECTION
 // ═══════════════════════════════════════
 function selectLevel(level, idx = 0) {
+  document.getElementById('conceptPanel').style.display = 'none';
   currentLevel = level;
   filtered = PROBLEMS.filter(p => p.level === level);
   currentIdx = Math.min(Math.max(0, idx || 0), Math.max(0, filtered.length - 1));
@@ -397,6 +591,8 @@ function selectLevel(level, idx = 0) {
 
   renderProbGrid();
   showProblem();
+  if (currentIdx === 0 && !introSeen[level]) showIntro(level);
+  else hideIntro(false);
   updateProgress();
 }
 
@@ -445,9 +641,15 @@ function showProblem() {
   const p = filtered[currentIdx];
   const probNum = currentIdx + 1;
 
-  // Header — description only, no metadata line
+  // Header — title, description, and clickable concept chips
   const header = document.getElementById('probHeader');
-  header.innerHTML = `<div class="desc">${p.desc}</div>`;
+  const chips = (p.concepts || []).map(c => {
+    const mine = PROBLEMS.filter(x => (x.concepts || []).includes(c));
+    const done = mine.filter(x => solved.has(x.id)).length;
+    return `<button type="button" class="chip" data-concept="${esc(c)}" title="${esc(c)}: ${done}/${mine.length} solved — tap to browse">${esc(c)}</button>`;
+  }).join('');
+  header.innerHTML = `<h2>${esc(p.title)}</h2><div class="desc">${p.desc}</div>` +
+    (chips ? `<div class="concepts">${chips}</div>` : '');
 
   const sqlInput = document.getElementById('sqlInput');
   sqlInput.value = drafts[p.id] || '';
@@ -466,6 +668,7 @@ function showProblem() {
   renderProbGrid();
 
   updateProgress();
+  hideIntro(false); // intro shows only on level entry (handled in selectLevel)
   updateRoute();
 }
 
@@ -483,7 +686,7 @@ function previewSchema(p) {
     let html = '';
     for (const t of tables) {
       const name = t.values[0][0];
-      html += `<h4>${name}</h4>`;
+      html += `<h3>${name}</h3>`;
       const data = db.exec(`SELECT * FROM "${name}" LIMIT 8`);
       if (data.length) {
         html += '<table><tr>' + data[0].columns.map(c => `<th>${c}</th>`).join('') + '</tr>';
@@ -567,7 +770,7 @@ function runQuery() {
 }
 
 function resultTable(r) {
-  if (!r || !r.values.length) return '<p style="color:#8b949e">No rows</p>';
+  if (!r || !r.values.length) return '<p style="color:#a8b3bf">No rows</p>';
   let html = '<table><tr>' + r.columns.map(c => `<th>${c}</th>`).join('') + '</tr>';
   for (const row of r.values) {
     html += '<tr>' + row.map(v => `<td>${v === null ? 'NULL' : v}</td>`).join('') + '</tr>';
@@ -577,7 +780,7 @@ function resultTable(r) {
 }
 
 function resultTableDiff(result, cells, rowsDiff) {
-  if (!result || !result.columns || !result.columns.length) return '<p style="color:#8b949e">No rows</p>';
+  if (!result || !result.columns || !result.columns.length) return '<p style="color:#a8b3bf">No rows</p>';
   const cellSet = new Set(cells || []), rowSet = new Set(rowsDiff || []);
   let html = '<table><tr>' + result.columns.map(c => `<th>${esc(c)}</th>`).join('') + '</tr>';
   result.values.forEach((row, ri) => {
@@ -600,8 +803,8 @@ function renderFailure(p, userResult, solResult) {
   const diff = computeDiff(p, userResult, solResult);
   let html = `<div class="msg fail">${esc(msg)}</div>`;
   html += resultTableDiff(userResult && userResult.length ? userResult[0] : null, diff.userCells, diff.userRows);
-  html += `<p style="color:#8b949e;margin-top:4px">${uRows.length} row${uRows.length !== 1 ? 's' : ''} returned</p>`;
-  html += '<h4 style="margin-top:10px;color:#8b949e">Expected output:</h4>';
+  html += `<p style="color:#a8b3bf;margin-top:4px">${uRows.length} row${uRows.length !== 1 ? 's' : ''} returned</p>`;
+  html += '<h4 style="margin-top:10px;color:#a8b3bf">Expected output:</h4>';
   html += resultTableDiff(solResult && solResult.length ? solResult[0] : null, diff.solCells, diff.solRows);
   document.getElementById('resultBox').innerHTML = html;
 }
@@ -614,13 +817,13 @@ function showResult(type, message, columns, rows) {
     for (const row of rows) {
       html += '<tr>' + columns.map((c, i) => `<td>${row[i] === null ? 'NULL' : row[i]}</td>`).join('') + '</tr>';
     }
-    html += `<p style="color:#8b949e;margin-top:4px">${rows.length} row${rows.length !== 1 ? 's' : ''}</p>`;
+    html += `<p style="color:#a8b3bf;margin-top:4px">${rows.length} row${rows.length !== 1 ? 's' : ''}</p>`;
     html += '</table>';
   } else if (columns && columns.length) {
     html += '<table><tr>' + columns.map(c => `<th>${c}</th>`).join('') + '</tr></table>';
-    html += '<p style="color:#8b949e;margin-top:4px">0 rows</p>';
+    html += '<p style="color:#a8b3bf;margin-top:4px">0 rows</p>';
   } else {
-    html += '<p style="color:#8b949e">0 rows</p>';
+    html += '<p style="color:#a8b3bf">0 rows</p>';
   }
   box.innerHTML = html;
 }
@@ -722,12 +925,33 @@ document.addEventListener('DOMContentLoaded', () => {
 document.getElementById('runBtn').onclick = runQuery;
 document.getElementById('prevBtn').onclick = prevProblem;
 document.getElementById('nextBtn').onclick = nextProblem;
-document.getElementById('hintBtn').onclick = () => { document.getElementById('hintBox').classList.toggle('show'); touchAttempt({ hint: true }); };
-document.getElementById('solutionBtn').onclick = () => { document.getElementById('solutionBox').classList.toggle('show'); touchAttempt({ solution: true }); };
+document.getElementById('hintBtn').onclick = (e) => {
+  e.currentTarget.setAttribute('aria-expanded', document.getElementById('hintBox').classList.toggle('show'));
+  touchAttempt({ hint: true });
+};
+document.getElementById('solutionBtn').onclick = (e) => {
+  e.currentTarget.setAttribute('aria-expanded', document.getElementById('solutionBox').classList.toggle('show'));
+  touchAttempt({ solution: true });
+};
 document.getElementById('continueBtn').onclick = continueProblem;
 document.getElementById('homeBtn').onclick = goHome;
+document.getElementById('homeBtn').onkeydown = (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goHome(); }
+};
 document.getElementById('resetBtn').onclick = resetProgress;
-document.getElementById('schemaToggle').onclick = () => document.getElementById('schemaWrap').classList.toggle('closed');
+document.getElementById('schemaToggle').onclick = (e) => {
+  const closed = document.getElementById('schemaWrap').classList.toggle('closed');
+  e.currentTarget.setAttribute('aria-expanded', String(!closed));
+};
+document.getElementById('introBtn').onclick = () => { if (currentLevel !== null) showIntro(currentLevel); };
+document.getElementById('levelIntro').addEventListener('click', (e) => {
+  if (e.target.id === 'introClose') hideIntro(true);
+});
+document.getElementById('probHeader').addEventListener('click', (e) => {
+  const chip = e.target.closest('[data-concept]');
+  if (chip) openConcept(chip.dataset.concept);
+});
+document.getElementById('conceptBack').onclick = goHome;
 </script>
 </body>
 </html>
