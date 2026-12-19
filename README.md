@@ -37,7 +37,7 @@ Each level ramps from a gentle introduction of the concept to problems that comb
 - **Instant grading** — your query's output is compared against the expected result
 - **Hints & solutions** — toggle them when you want them, ignore them when you don't
 - **Jump to any problem** — grid view shows every problem in a level at a glance, colour-coded by solved state
-- **Progress saved locally** — your solved problems persist between sessions, with a one-click reset
+- **Progress saved locally** — your solved problems, in-progress drafts, and last position persist between sessions (shareable links like `#/level/7/problem/12` work too), with a one-click reset. A **Continue** button jumps to your first unsolved problem; problems solved without hints show solid green, hint-assisted ones outlined.
 - **Quality-of-life touches** — auto-paired quotes, Tab-to-indent, `Ctrl`/`Cmd`+`Enter` to run, collapsible schema viewer
 
 ## How the grading works
@@ -48,6 +48,7 @@ The interesting part. A correct query isn't just "returns the right rows" — th
 - **Floating-point tolerance** — computed values (averages, running totals) compare within tolerance, so `61.24` and `61.2400001` aren't falsely marked wrong.
 - **NULL-safe comparison** — result sets containing NULLs compare correctly instead of crashing.
 - **Values over labels** — results are compared positionally, so your column aliases don't need to match the solution's (except three pure-aliasing lessons, which check labels). Column *count* always matters, so duplicated or missing columns can't slip through. Queries run read-only on their own throwaway database — a single `SELECT`/`WITH…SELECT` at a time, nothing can mutate the expected answer.
+- **Specific feedback** — a wrong answer doesn't just say "no": it classifies the mistake (wrong column count, wrong labels, right rows in the wrong order, wrong row count, or wrong values) and highlights the differing cells/rows against the expected output.
 
 The grading engine is verified by [`verify_parity.py`](verify_parity.py): it loads `problems.json`, runs all 277 solutions and generated wrong queries through Python's sqlite3 *and* through the shipped JS engine under Node + sql.js, plus synthetic edge cases (alias policy, duplicate columns, empty results, ordering, mutation guards). The same check runs in GitHub Actions on every push (`npm run verify` locally; the JS half needs Node).
 

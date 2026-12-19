@@ -74,6 +74,61 @@ def results_match(problem, user_result, sol_result):
     return u == s
 
 
+def row_key(row):
+    return json.dumps([tolerant(v) for v in row], separators=(',', ':'))
+
+
+def values_match(problem, user_result, sol_result):
+    return normalize(_rows(user_result), problem.get('ordered') is True) == \
+        normalize(_rows(sol_result), problem.get('ordered') is True)
+
+
+def classify_mismatch(problem, user_result, sol_result):
+    if len(_cols(user_result)) != len(_cols(sol_result)):
+        return 'columns'
+    if results_match(problem, user_result, sol_result):
+        return 'match'
+    if problem.get('strict_aliases') is True and values_match(problem, user_result, sol_result):
+        return 'labels'
+    if problem.get('ordered') is True and values_match({'ordered': False}, user_result, sol_result):
+        return 'order'
+    if len(_rows(user_result)) != len(_rows(sol_result)):
+        return 'rows'
+    return 'values'
+
+
+def compute_diff(problem, user_result, sol_result):
+    u_rows, s_rows = _rows(user_result), _rows(sol_result)
+    diff = {'userCells': [], 'userRows': [], 'solCells': [], 'solRows': []}
+    if problem.get('ordered') is True:
+        # pure permutation: right rows, wrong order -> nothing to highlight
+        if sorted(row_key(r) for r in u_rows) == sorted(row_key(r) for r in s_rows):
+            return diff
+        for i in range(max(len(u_rows), len(s_rows))):
+            ur = u_rows[i] if i < len(u_rows) else None
+            sr = s_rows[i] if i < len(s_rows) else None
+            width = max(len(ur) if ur else 0, len(sr) if sr else 0)
+            for j in range(width):
+                if not ur or not sr or tolerant(ur[j]) != tolerant(sr[j]):
+                    if ur:
+                        diff['userCells'].append(f'{i},{j}')
+                    if sr:
+                        diff['solCells'].append(f'{i},{j}')
+    else:
+        pool = {}
+        for i, r in enumerate(u_rows):
+            pool.setdefault(row_key(r), []).append(i)
+        matched = set()
+        for i, r in enumerate(s_rows):
+            q = pool.get(row_key(r))
+            if q:
+                matched.add(q.pop(0))
+            else:
+                diff['solRows'].append(i)
+        diff['userRows'] = [i for i in range(len(u_rows)) if i not in matched]
+    return diff
+
+
 def strip_literals_and_comments(sql):
     out, i, n = [], 0, len(sql)
     while i < n:
@@ -221,6 +276,41 @@ def synthetic_tests():
             passed += 1
         else:
             fail(f"single-statement '{name}': expected {expected}, got {got}")
+    # failure classification for diff feedback
+    class_cases = [
+        ("classify columns", {}, res(['a', 'b'], [[1, 2]]), res(['a'], [[1]]), 'columns'),
+        ("classify match", {}, res(['x'], [[1]]), res(['a'], [[1]]), 'match'),
+        ("classify labels", {'strict_aliases': True}, res(['x'], [[1]]), res(['a'], [[1]]), 'labels'),
+        ("classify order", {'ordered': True}, res(['a'], [[1], [2]]), res(['a'], [[2], [1]]), 'order'),
+        ("classify rows", {}, res(['a'], [[1], [2]]), res(['a'], [[1]]), 'rows'),
+        ("classify values", {}, res(['a'], [[9]]), res(['a'], [[1]]), 'values'),
+    ]
+    for name, prob, user, sol, expected in class_cases:
+        got = classify_mismatch(prob, user, sol)
+        if got == expected:
+            passed += 1
+        else:
+            fail(f"classify '{name}': expected {expected}, got {got}")
+    d = compute_diff({'ordered': True}, res(['a', 'b'], [[1, 2], [3, 4]]), res(['a', 'b'], [[1, 9], [3, 4]]))
+    if d['userCells'] == ['0,1'] and d['solCells'] == ['0,1'] and not d['userRows']:
+        passed += 1
+    else:
+        fail(f"compute_diff ordered cells: {d}")
+    d = compute_diff({}, res(['a'], [[1], [2], [3]]), res(['a'], [[1], [2]]))
+    if d['userRows'] == [2] and d['solRows'] == [] and not d['userCells']:
+        passed += 1
+    else:
+        fail(f"compute_diff unordered rows: {d}")
+    d = compute_diff({}, res(['a'], [[1], [1]]), res(['a'], [[1]]))
+    if d['userRows'] == [1]:
+        passed += 1
+    else:
+        fail(f"compute_diff duplicate-row handling: {d}")
+    d = compute_diff({'ordered': True}, res(['a'], [[1], [2]]), res(['a'], [[2], [1]]))
+    if not any(d.values()):
+        passed += 1
+    else:
+        fail(f"compute_diff pure permutation should highlight nothing: {d}")
     # PRAGMA query_only mutation guard (system sqlite honours it like sql.js)
     conn = sqlite3.connect(':memory:')
     conn.execute("CREATE TABLE t (x INTEGER)")
@@ -285,6 +375,22 @@ async function main() {
   for (const [sql, exp] of stmtCases) {
     if (validateSingleStatement(sql) !== exp) failures.push('single-stmt JS: ' + JSON.stringify(sql));
   }
+  const classCases = [
+    ['classify columns', {}, R(['a', 'b'], [[1, 2]]), R(['a'], [[1]]), 'columns'],
+    ['classify labels', { strict_aliases: true }, R(['x'], [[1]]), R(['a'], [[1]]), 'labels'],
+    ['classify order', { ordered: true }, R(['a'], [[1], [2]]), R(['a'], [[2], [1]]), 'order'],
+    ['classify rows', {}, R(['a'], [[1], [2]]), R(['a'], [[1]]), 'rows'],
+    ['classify values', {}, R(['a'], [[9]]), R(['a'], [[1]]), 'values'],
+  ];
+  for (const [name, prob, u, s, exp] of classCases) {
+    if (classifyMismatch(prob, u, s) !== exp) failures.push('classify JS: ' + name);
+  }
+  const od = computeDiff({ ordered: true }, R(['a', 'b'], [[1, 2], [3, 4]]), R(['a', 'b'], [[1, 9], [3, 4]]));
+  if (JSON.stringify(od.userCells) !== JSON.stringify(['0,1'])) failures.push('computeDiff JS ordered: ' + JSON.stringify(od));
+  const ud = computeDiff({}, R(['a'], [[1], [2], [3]]), R(['a'], [[1], [2]]));
+  if (JSON.stringify(ud.userRows) !== JSON.stringify([2])) failures.push('computeDiff JS unordered: ' + JSON.stringify(ud));
+  const pd = computeDiff({ ordered: true }, R(['a'], [[1], [2]]), R(['a'], [[2], [1]]));
+  if (pd.userCells.length || pd.solCells.length) failures.push('computeDiff JS permutation: ' + JSON.stringify(pd));
   // all problems: solution self-match + exported wrong query rejected
   for (const p of problems) {
     const db = new SQL.Database();

@@ -37,6 +37,8 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 .pg button.act{border-color:#58a6ff;color:#58a6ff;background:#1a3a5c}
 .pg button.solved{border-color:#3fb950;color:#3fb950;background:#1a472a}
 .pg button.act.solved{border-color:#58a6ff}
+.pg button.solved.clean{background:#238636;border-color:#3fb950;color:#fff}
+.pmeta .pbtns{display:flex;gap:14px;align-items:center}
 
 /* Problem header */
 .ph{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:14px;margin-bottom:10px}
@@ -63,6 +65,8 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 .r table{border-collapse:collapse;width:100%;font-size:0.78em}
 .r td,.r th{border:1px solid #21262d;padding:3px 6px;text-align:left;white-space:nowrap}
 .r th{background:#0d1117;color:#8b949e;font-weight:500}
+.r td.diff{background:#3b1a1a;color:#ffa39e;font-weight:600}
+.r tr.diffrow td{background:#2a1512}
 .msg{padding:10px;border-radius:6px;margin-bottom:8px;font-weight:600}
 .msg.ok{background:#1a472a;border:1px solid #3fb950;color:#3fb950}
 .msg.fail{background:#3b1a1a;border:1px solid #f85149;color:#f85149}
@@ -102,7 +106,7 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 
     <!-- Progress bar -->
     <div class="pb"><div id="progFill" style="width:0%"></div></div>
-    <div class="pmeta"><span id="progText">0 / 0 solved</span><button id="resetBtn" title="Clear all solved progress">Reset progress</button></div>
+    <div class="pmeta"><span id="progText">0 / 0 solved</span><span class="pbtns"><button id="continueBtn" title="Jump to the first unsolved problem">Continue ▶</button><button id="resetBtn" title="Clear all solved progress">Reset progress</button></span></div>
 
     <!-- Level selection -->
     <div class="ls" id="levelList"></div>
@@ -195,6 +199,61 @@ function stripLiteralsAndComments(sql) {
   }
   return out;
 }
+function rowKey(row) {
+  return JSON.stringify(row.map(tolerantVal));
+}
+function valuesMatch(problem, userResult, solResult) {
+  const u = normalizeRows(rowsOf(userResult), problem.ordered === true);
+  const s = normalizeRows(rowsOf(solResult), problem.ordered === true);
+  if (u.length !== s.length) return false;
+  for (let i = 0; i < u.length; i++) if (u[i] !== s[i]) return false;
+  return true;
+}
+function classifyMismatch(problem, userResult, solResult) {
+  const uCols = columnsOf(userResult), sCols = columnsOf(solResult);
+  if (uCols.length !== sCols.length) return 'columns';
+  if (resultsMatch(problem, userResult, solResult)) return 'match';
+  if (problem.strict_aliases === true && valuesMatch(problem, userResult, solResult)) return 'labels';
+  if (problem.ordered === true && valuesMatch({ ordered: false }, userResult, solResult)) return 'order';
+  if (rowsOf(userResult).length !== rowsOf(solResult).length) return 'rows';
+  return 'values';
+}
+function computeDiff(problem, userResult, solResult) {
+  const uRows = rowsOf(userResult), sRows = rowsOf(solResult);
+  const diff = { userCells: [], userRows: [], solCells: [], solRows: [] };
+  if (problem.ordered === true) {
+    // Pure permutation (right rows, wrong order): no cell is wrong — the
+    // ordering message carries the feedback, highlighting would mislead.
+    const a = uRows.map(rowKey).sort(), b = sRows.map(rowKey).sort();
+    if (a.length === b.length && a.every((v, i) => v === b[i])) return diff;
+    const maxR = Math.max(uRows.length, sRows.length);
+    for (let i = 0; i < maxR; i++) {
+      const ur = uRows[i], sr = sRows[i];
+      const maxC = Math.max(ur ? ur.length : 0, sr ? sr.length : 0);
+      for (let j = 0; j < maxC; j++) {
+        if (!ur || !sr || tolerantVal(ur[j]) !== tolerantVal(sr[j])) {
+          if (ur) diff.userCells.push(i + ',' + j);
+          if (sr) diff.solCells.push(i + ',' + j);
+        }
+      }
+    }
+  } else {
+    const pool = new Map();
+    uRows.forEach((r, i) => {
+      const k = rowKey(r);
+      if (!pool.has(k)) pool.set(k, []);
+      pool.get(k).push(i);
+    });
+    const matchedUser = new Set();
+    sRows.forEach((r, i) => {
+      const q = pool.get(rowKey(r));
+      if (q && q.length) matchedUser.add(q.shift());
+      else diff.solRows.push(i);
+    });
+    uRows.forEach((r, i) => { if (!matchedUser.has(i)) diff.userRows.push(i); });
+  }
+  return diff;
+}
 function validateSingleStatement(sql) {
   const stripped = stripLiteralsAndComments(sql).trim().replace(/;\s*$/, '');
   return !stripped.includes(';');
@@ -209,7 +268,17 @@ let SQL = null;
 let currentLevel = null;
 let currentIdx = 0;
 let filtered = [];
-let solved = new Set(JSON.parse(localStorage.getItem('sql_master_solved') || '[]'));
+function loadStored(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
+  catch(e) { return fallback; }
+}
+function storeJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
+}
+let solved = new Set(loadStored('sql_master_solved', []));
+let drafts = loadStored('sql_master_drafts', {});
+let attempts = loadStored('sql_master_attempts', {}); // id -> {tries, hint, solution}
+let suppressHash = false;
 
 const LEVEL_META = [
   {n:1, t:'SELECT & Basics', d:'SELECT, WHERE, ORDER BY, LIMIT, LIKE, BETWEEN', cls:'v1'},
@@ -235,7 +304,42 @@ async function init() {
   renderLevels();
   document.getElementById('loading').style.display = 'none';
   document.getElementById('app').style.display = 'block';
+  // Restore last position: URL hash wins, then saved position, else home.
+  if (!applyRoute(true)) {
+    const pos = loadStored('sql_master_position', null);
+    if (pos && LEVEL_META.some(l => l.n === pos.level)) selectLevel(pos.level, pos.idx || 0);
+  }
 }
+
+function setHash(h) {
+  if (location.hash === h) return;
+  suppressHash = true;
+  location.hash = h;
+}
+function updateRoute() {
+  if (currentLevel === null) { setHash('#/'); return; }
+  storeJSON('sql_master_position', { level: currentLevel, idx: currentIdx });
+  setHash(`#/level/${currentLevel}/problem/${currentIdx + 1}`);
+}
+function parseHash() {
+  const m = location.hash.match(/^#\/level\/(\d+)\/problem\/(\d+)$/);
+  return m ? { level: +m[1], idx: Math.max(0, +m[2] - 1) } : null;
+}
+function applyRoute(fromInit) {
+  const r = parseHash();
+  if (r && LEVEL_META.some(l => l.n === r.level)) {
+    const count = PROBLEMS.filter(p => p.level === r.level).length;
+    if (r.idx >= count) r.idx = count - 1;
+    if (currentLevel !== r.level || currentIdx !== r.idx) selectLevel(r.level, r.idx);
+    return true;
+  }
+  if (!fromInit) goHome();
+  return false;
+}
+window.addEventListener('hashchange', () => {
+  if (suppressHash) { suppressHash = false; return; }
+  applyRoute(false);
+});
 
 initSqlJs().then(SQL_ => {
   SQL = SQL_;
@@ -256,6 +360,7 @@ function goHome() {
   document.getElementById('probGrid').style.display = 'none';
   document.getElementById('levelList').style.display = 'grid';
   renderLevels();
+  updateRoute();
 }
 
 // ═══════════════════════════════════════
@@ -282,10 +387,10 @@ function renderLevels() {
 // ═══════════════════════════════════════
 // LEVEL SELECTION
 // ═══════════════════════════════════════
-function selectLevel(level) {
+function selectLevel(level, idx = 0) {
   currentLevel = level;
   filtered = PROBLEMS.filter(p => p.level === level);
-  currentIdx = 0;
+  currentIdx = Math.min(Math.max(0, idx || 0), Math.max(0, filtered.length - 1));
   document.getElementById('levelList').style.display = 'none';
   document.getElementById('probGrid').style.display = 'flex';
   document.getElementById('probArea').style.display = 'block';
@@ -293,6 +398,19 @@ function selectLevel(level) {
   renderProbGrid();
   showProblem();
   updateProgress();
+}
+
+function isCleanSolved(p) {
+  if (!solved.has(p.id)) return false;
+  const a = attempts[p.id];
+  return !a || (!a.hint && !a.solution); // legacy solves (no record) count as clean
+}
+function touchAttempt(patch) {
+  const p = filtered[currentIdx];
+  if (!p) return;
+  const a = attempts[p.id] || (attempts[p.id] = { tries: 0, hint: false, solution: false });
+  Object.assign(a, patch || {});
+  storeJSON('sql_master_attempts', attempts);
 }
 
 // ═══════════════════════════════════════
@@ -305,7 +423,12 @@ function renderProbGrid() {
     const btn = document.createElement('button');
     btn.textContent = i + 1;
     btn.className = i === currentIdx ? 'act' : '';
-    if (solved.has(filtered[i].id)) btn.classList.add('solved');
+    if (solved.has(filtered[i].id)) {
+      btn.classList.add('solved');
+      if (isCleanSolved(filtered[i])) btn.classList.add('clean');
+    }
+    btn.title = `Problem ${i + 1}` + (solved.has(filtered[i].id)
+      ? (isCleanSolved(filtered[i]) ? ' — solved' : ' — solved with help') : '');
     btn.onclick = () => { currentIdx = i; showProblem(); };
     grid.appendChild(btn);
   }
@@ -327,8 +450,9 @@ function showProblem() {
   header.innerHTML = `<div class="desc">${p.desc}</div>`;
 
   const sqlInput = document.getElementById('sqlInput');
-  sqlInput.value = '';
+  sqlInput.value = drafts[p.id] || '';
   sqlInput.focus();
+  try { sqlInput.setSelectionRange(sqlInput.value.length, sqlInput.value.length); } catch(e) {}
   document.getElementById('resultBox').innerHTML = '';
   document.getElementById('hintBox').className = 'ht';
   document.getElementById('hintBox').textContent = p.hint || '';
@@ -342,6 +466,7 @@ function showProblem() {
   renderProbGrid();
 
   updateProgress();
+  updateRoute();
 }
 
 function esc(s) {
@@ -414,6 +539,7 @@ function runQuery() {
     userDb.run('PRAGMA query_only = ON');
     const userResult = userDb.exec(sql.replace(/;\s*$/, ''));
 
+    touchAttempt({ tries: ((attempts[p.id] || {}).tries || 0) + 1 });
     const columns = columnsOf(userResult);
     const userRows = rowsOf(userResult);
     const correct = resultsMatch(p, userResult, solResult);
@@ -421,14 +547,12 @@ function runQuery() {
     if (correct) {
       showResult('ok', '✓ Correct!', columns, userRows);
       solved.add(p.id);
-      localStorage.setItem('sql_master_solved', JSON.stringify([...solved]));
+      storeJSON('sql_master_solved', [...solved]);
       updateProgress();
       renderLevels();
       renderProbGrid();
     } else {
-      showResult('fail', '✗ Not quite. Check your query against the expected output.', columns, userRows);
-      const expHtml = '<h4 style="margin-top:10px;color:#8b949e">Expected output:</h4>' + resultTable(solResult[0]);
-      document.getElementById('resultBox').innerHTML += expHtml;
+      renderFailure(p, userResult, solResult);
     }
   } catch(e) {
     let m = e.message || String(e);
@@ -450,6 +574,36 @@ function resultTable(r) {
   }
   html += '</table>';
   return html;
+}
+
+function resultTableDiff(result, cells, rowsDiff) {
+  if (!result || !result.columns || !result.columns.length) return '<p style="color:#8b949e">No rows</p>';
+  const cellSet = new Set(cells || []), rowSet = new Set(rowsDiff || []);
+  let html = '<table><tr>' + result.columns.map(c => `<th>${esc(c)}</th>`).join('') + '</tr>';
+  result.values.forEach((row, ri) => {
+    html += `<tr${rowSet.has(ri) ? ' class="diffrow"' : ''}>` + row.map((v, ci) =>
+      `<td${cellSet.has(ri + ',' + ci) ? ' class="diff"' : ''}>${v === null ? 'NULL' : esc(String(v))}</td>`).join('') + '</tr>';
+  });
+  return html + '</table>';
+}
+
+function renderFailure(p, userResult, solResult) {
+  const kind = classifyMismatch(p, userResult, solResult);
+  const uCols = columnsOf(userResult), sCols = columnsOf(solResult);
+  const uRows = rowsOf(userResult), sRows = rowsOf(solResult);
+  let msg;
+  if (kind === 'columns') msg = `✗ Wrong number of columns — expected ${sCols.length}, you returned ${uCols.length}.`;
+  else if (kind === 'labels') msg = `✗ Values are correct, but the column labels must be exactly: ${sCols.join(', ')} (you used: ${uCols.join(', ')}).`;
+  else if (kind === 'order') msg = '✗ All rows are correct, but in the wrong order — this problem requires a specific ORDER BY.';
+  else if (kind === 'rows') msg = `✗ Wrong number of rows — expected ${sRows.length}, you returned ${uRows.length}. Differing rows are highlighted.`;
+  else msg = '✗ Some values differ from the expected output — differing cells/rows are highlighted.';
+  const diff = computeDiff(p, userResult, solResult);
+  let html = `<div class="msg fail">${esc(msg)}</div>`;
+  html += resultTableDiff(userResult && userResult.length ? userResult[0] : null, diff.userCells, diff.userRows);
+  html += `<p style="color:#8b949e;margin-top:4px">${uRows.length} row${uRows.length !== 1 ? 's' : ''} returned</p>`;
+  html += '<h4 style="margin-top:10px;color:#8b949e">Expected output:</h4>';
+  html += resultTableDiff(solResult && solResult.length ? solResult[0] : null, diff.solCells, diff.solRows);
+  document.getElementById('resultBox').innerHTML = html;
 }
 
 function showResult(type, message, columns, rows) {
@@ -496,11 +650,23 @@ function updateProgress() {
   document.getElementById('progText').textContent = `${solved.size} / ${total} solved`;
 }
 
+function continueProblem() {
+  const next = PROBLEMS.find(p => !solved.has(p.id));
+  if (!next) { alert(`All ${PROBLEMS.length} problems solved — nice work!`); return; }
+  const idx = PROBLEMS.filter(p => p.level === next.level).findIndex(p => p.id === next.id);
+  selectLevel(next.level, idx);
+}
+
 function resetProgress() {
   if (!solved.size) return;
   if (!confirm(`Clear all ${solved.size} solved problems? This cannot be undone.`)) return;
   solved = new Set();
+  drafts = {};
+  attempts = {};
   localStorage.removeItem('sql_master_solved');
+  localStorage.removeItem('sql_master_drafts');
+  localStorage.removeItem('sql_master_attempts');
+  document.getElementById('sqlInput').value = '';
   updateProgress();
   renderLevels();
   if (currentLevel !== null) renderProbGrid();
@@ -540,6 +706,14 @@ document.addEventListener('DOMContentLoaded', () => {
       runQuery();
     }
   });
+
+  input.addEventListener('input', function() {
+    const p = filtered[currentIdx];
+    if (!p) return;
+    if (this.value) drafts[p.id] = this.value;
+    else delete drafts[p.id];
+    storeJSON('sql_master_drafts', drafts);
+  });
 });
 
 // ═══════════════════════════════════════
@@ -548,8 +722,9 @@ document.addEventListener('DOMContentLoaded', () => {
 document.getElementById('runBtn').onclick = runQuery;
 document.getElementById('prevBtn').onclick = prevProblem;
 document.getElementById('nextBtn').onclick = nextProblem;
-document.getElementById('hintBtn').onclick = () => document.getElementById('hintBox').classList.toggle('show');
-document.getElementById('solutionBtn').onclick = () => document.getElementById('solutionBox').classList.toggle('show');
+document.getElementById('hintBtn').onclick = () => { document.getElementById('hintBox').classList.toggle('show'); touchAttempt({ hint: true }); };
+document.getElementById('solutionBtn').onclick = () => { document.getElementById('solutionBox').classList.toggle('show'); touchAttempt({ solution: true }); };
+document.getElementById('continueBtn').onclick = continueProblem;
 document.getElementById('homeBtn').onclick = goHome;
 document.getElementById('resetBtn').onclick = resetProgress;
 document.getElementById('schemaToggle').onclick = () => document.getElementById('schemaWrap').classList.toggle('closed');
