@@ -130,6 +130,14 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
 .chip:hover{border-color:#58a6ff;color:#fff}
 .concept-list{display:flex;flex-direction:column;gap:6px;margin:12px 0}
 .concept-list .nb{text-align:left;width:100%}
+/* SQL autocomplete */
+.edwrap{position:relative}
+.edwrap .ed{display:block}
+.ac-box{position:absolute;left:0;top:calc(100% + 4px);z-index:30;background:#161b22;border:1px solid #30363d;border-radius:8px;min-width:230px;max-width:360px;max-height:190px;overflow-y:auto;box-shadow:0 10px 28px rgba(0,0,0,.55);display:none}
+.ac-item{padding:6px 10px;cursor:pointer;font:12px Consolas,'Courier New',monospace;color:#c9d1d9;display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.ac-item.sel{background:#1a3a5c;color:#fff}
+.ac-kind{color:#58a6ff;font-size:.72em;text-transform:uppercase;letter-spacing:.04em;min-width:54px;flex-shrink:0}
+.ac-item.sel .ac-kind{color:#9fc2ff}
 </style>
 </head>
 <body>
@@ -176,7 +184,10 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
       </div>
 
       <label class="sr-only" for="sqlInput">Your SQL query</label>
-      <textarea class="ed" id="sqlInput" spellcheck="false" aria-label="Your SQL query" placeholder="Write your SQL query here…"></textarea>
+      <div class="edwrap">
+        <textarea class="ed" id="sqlInput" spellcheck="false" aria-label="Your SQL query" placeholder="Write your SQL query here…" autocomplete="off"></textarea>
+        <div id="acBox" class="ac-box" role="listbox" aria-label="SQL suggestions"></div>
+      </div>
 
       <div style="display:flex;gap:6px;margin-top:4px">
         <button class="nb" id="prevBtn">◀ Previous</button>
@@ -328,6 +339,8 @@ let drafts = loadStored('sql_master_drafts', {});
 let attempts = loadStored('sql_master_attempts', {}); // id -> {tries, hint, solution}
 let introSeen = loadStored('sql_master_intro_seen', {}); // level -> true
 let suppressHash = false;
+let acItems = [], acIndex = 0, acReplaceStart = 0;
+let catalogCache = {};
 
 const LEVEL_META = [
   {n:1, t:'SELECT & Basics', d:'SELECT, WHERE, ORDER BY, LIMIT, LIKE, BETWEEN', cls:'v1'},
@@ -656,6 +669,7 @@ function showProblem() {
   header.innerHTML = `<h2>${esc(p.title)}</h2><div class="desc">${p.desc}</div>` +
     (chips ? `<div class="concepts">${chips}</div>` : '');
 
+  hideAc();
   const sqlInput = document.getElementById('sqlInput');
   sqlInput.value = drafts[p.id] || '';
   sqlInput.focus();
@@ -719,6 +733,7 @@ function buildDb(p) {
 }
 
 function runQuery() {
+  hideAc();
   if (!SQL) { showResult('err', 'sql.js not loaded yet'); return; }
   const p = filtered[currentIdx];
   if (!p) return;
@@ -881,10 +896,157 @@ function resetProgress() {
 }
 
 // ═══════════════════════════════════════
+// SQL AUTOCOMPLETE (schema-driven: keywords, tables, columns, functions)
+// Context-aware: after FROM/JOIN -> tables; after `alias.` -> that
+// table's columns; elsewhere columns of referenced tables, then tables,
+// keywords, functions. ↑/↓ navigate, Enter/Tab accept, Esc dismisses.
+// ═══════════════════════════════════════
+const AC_KEYWORDS = ['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','INNER JOIN','OUTER JOIN','ON','AND','OR','NOT','IN','IS NULL','IS NOT NULL','LIKE','BETWEEN','EXISTS','CASE','WHEN','THEN','ELSE','END','AS','DISTINCT','UNION','UNION ALL','INTERSECT','EXCEPT','WITH','WITH RECURSIVE','ASC','DESC','NULLS FIRST','NULLS LAST','OVER','PARTITION BY','ROWS BETWEEN','UNBOUNDED PRECEDING','UNBOUNDED FOLLOWING','CURRENT ROW','CAST'];
+const AC_FUNCTIONS = ['COUNT','SUM','AVG','MIN','MAX','ROUND','ABS','COALESCE','NULLIF','LENGTH','LOWER','UPPER','SUBSTR','INSTR','REPLACE','TRIM','LTRIM','RTRIM','CAST','ROW_NUMBER','RANK','DENSE_RANK','LAG','LEAD','NTILE','GROUP_CONCAT','TOTAL','julianday','strftime'];
+function getCatalog(p) {
+  if (catalogCache[p.id]) return catalogCache[p.id];
+  const tables = {};
+  try {
+    const db = buildDb(p);
+    const t = db.exec("SELECT name FROM sqlite_master WHERE type='table'");
+    if (t.length) for (const row of t[0].values) {
+      const info = db.exec(`PRAGMA table_info("${row[0]}")`);
+      tables[row[0]] = info.length ? info[0].values.map(r => r[1]) : [];
+    }
+    db.close();
+  } catch(e) {}
+  catalogCache[p.id] = { tables };
+  return catalogCache[p.id];
+}
+function acCanonTable(cat, name) {
+  const hit = Object.keys(cat.tables).find(t => t.toLowerCase() === String(name).toLowerCase());
+  return hit || null;
+}
+function parseAliases(stripped) {
+  const stop = new Set(['WHERE','GROUP','ORDER','LIMIT','JOIN','LEFT','RIGHT','INNER','FULL','CROSS','ON','UNION','INTERSECT','EXCEPT','HAVING','WINDOW']);
+  const map = {};
+  const re = /\b(?:FROM|JOIN)\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s+(?:AS\s+)?([A-Za-z_][A-Za-z0-9_]*))?/gi;
+  let m;
+  while ((m = re.exec(stripped))) {
+    map[m[1].toLowerCase()] = m[1];
+    if (m[2] && !stop.has(m[2].toUpperCase())) map[m[2].toLowerCase()] = m[1];
+  }
+  return map;
+}
+function acItemsFor(p, textBefore, fullText) {
+  const cat = getCatalog(p);
+  const stripped = stripLiteralsAndComments(textBefore);
+  // Aliases are resolved against the whole document: in `SELECT e.… FROM
+  // employees e` the FROM clause sits after the caret.
+  const aliasMap = parseAliases(stripLiteralsAndComments(fullText || textBefore));
+  const origWord = textBefore.match(/([A-Za-z_][A-Za-z0-9_]*)?$/) || [];
+  const origPartial = origWord[1] || '';
+  // alias. / table. -> columns of that table
+  let m = stripped.match(/([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)?$/);
+  if (m) {
+    let table = acCanonTable(cat, aliasMap[m[1].toLowerCase()] || m[1]);
+    const cols = table ? (cat.tables[table] || []) : [];
+    const items = cols.filter(c => c.toLowerCase().startsWith(origPartial.toLowerCase()))
+      .map(c => ({ text: c, kind: 'column' }));
+    return items.length ? { items, start: textBefore.length - origPartial.length } : null;
+  }
+  // FROM <partial> / JOIN <partial> -> tables
+  m = stripped.match(/\b(?:FROM|JOIN)\s+([A-Za-z_][A-Za-z0-9_]*)?$/i);
+  if (m) {
+    const items = Object.keys(cat.tables)
+      .filter(t => t.toLowerCase().startsWith(origPartial.toLowerCase()))
+      .map(t => ({ text: t, kind: 'table' }));
+    return items.length ? { items, start: textBefore.length - origPartial.length } : null;
+  }
+  if (!origPartial) return null;
+  // general pool: referenced-table columns, tables, keywords, functions
+  const refTables = new Set(Object.values(aliasMap).map(t => acCanonTable(cat, t)).filter(Boolean));
+  const allTables = Object.keys(cat.tables);
+  const pool = [];
+  const seen = new Set();
+  const push = (text, kind) => {
+    const k = text.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); pool.push({ text, kind }); }
+  };
+  for (const t of (refTables.size ? allTables.filter(x => refTables.has(x)) : allTables))
+    for (const c of cat.tables[t]) push(c, 'column');
+  for (const t of allTables) push(t, 'table');
+  for (const k of AC_KEYWORDS) push(k, 'keyword');
+  for (const f of AC_FUNCTIONS) push(f + '(', 'function');
+  const items = pool.filter(it => it.text.toLowerCase().startsWith(origPartial.toLowerCase()));
+  return items.length ? { items, start: textBefore.length - origPartial.length } : null;
+}
+function hideAc() {
+  const box = document.getElementById('acBox');
+  if (box) box.style.display = 'none';
+  acItems = []; acIndex = 0;
+}
+function renderAc(scroll) {
+  const box = document.getElementById('acBox');
+  box.innerHTML = '';
+  acItems.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'ac-item' + (i === acIndex ? ' sel' : '');
+    d.setAttribute('role', 'option');
+    d.innerHTML = `<span class="ac-kind">${it.kind}</span>` + esc(it.text);
+    d.addEventListener('mousedown', (ev) => { ev.preventDefault(); acceptAc(i); });
+    box.appendChild(d);
+  });
+  box.style.display = 'block';
+  if (scroll && box.children[acIndex]) box.children[acIndex].scrollIntoView({ block: 'nearest' });
+}
+function acceptAc(i) {
+  const it = acItems[i];
+  if (!it) return;
+  const el = document.getElementById('sqlInput');
+  const caret = el.selectionStart;
+  el.value = el.value.slice(0, acReplaceStart) + it.text + el.value.slice(caret);
+  const pos = acReplaceStart + it.text.length;
+  el.focus();
+  try { el.setSelectionRange(pos, pos); } catch(e) {}
+  const p = filtered[currentIdx];
+  if (p) {
+    if (el.value) drafts[p.id] = el.value; else delete drafts[p.id];
+    storeJSON('sql_master_drafts', drafts);
+  }
+  hideAc();
+}
+function updateAc() {
+  const p = filtered[currentIdx];
+  if (!p) { hideAc(); return; }
+  const el = document.getElementById('sqlInput');
+  const before = el.value.slice(0, el.selectionStart);
+  const res = acItemsFor(p, before, el.value);
+  if (!res || !res.items.length) { hideAc(); return; }
+  acItems = res.items.slice(0, 12);
+  acReplaceStart = res.start;
+  acIndex = 0;
+  renderAc(false);
+}
+
+// ═══════════════════════════════════════
 // QUOTE AUTO-PAIRING
 // ═══════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
   const input = document.getElementById('sqlInput');
+  // Autocomplete keys first: registered before Tab-indent/quote handlers so
+  // an open popup can claim Tab/Enter/Arrows via stopImmediatePropagation.
+  input.addEventListener('keydown', function(e) {
+    if (e.ctrlKey || e.metaKey) return;
+    const box = document.getElementById('acBox');
+    if (!box || box.style.display !== 'block' || !acItems.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      acIndex = (acIndex + (e.key === 'ArrowDown' ? 1 : -1) + acItems.length) % acItems.length;
+      renderAc(true);
+    } else if (e.key === 'Enter' || e.key === 'Tab') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      acceptAc(acIndex);
+    } else if (e.key === 'Escape') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      hideAc();
+    }
+  });
   input.addEventListener('keydown', function(e) {
     if (e.key === 'Tab') {
       e.preventDefault();
@@ -921,7 +1083,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (this.value) drafts[p.id] = this.value;
     else delete drafts[p.id];
     storeJSON('sql_master_drafts', drafts);
+    updateAc();
   });
+
+  input.addEventListener('blur', hideAc);
 });
 
 // ═══════════════════════════════════════
