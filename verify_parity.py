@@ -500,6 +500,11 @@ def check_data(problems):
         for field in ('title', 'desc', 'solution', 'hint'):
             if not str(p.get(field, '')).strip():
                 fail(f"P{p.get('id')} empty {field}")
+        concepts = p.get('concepts')
+        if not isinstance(concepts, list) or not concepts or not all(isinstance(c, str) and c.strip() for c in concepts):
+            fail(f"P{p.get('id')} concepts must be a non-empty list of strings")
+        elif len(set(concepts)) != len(concepts):
+            fail(f"P{p.get('id')} has duplicate concepts: {concepts}")
     levels = {}
     for p in problems:
         levels.setdefault(p['level'], []).append(p['seq'])

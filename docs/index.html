@@ -130,6 +130,17 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
 .chip:hover{border-color:#58a6ff;color:#fff}
 .concept-list{display:flex;flex-direction:column;gap:6px;margin:12px 0}
 .concept-list .nb{text-align:left;width:100%}
+/* Concept mastery (home) */
+.mastery-h{font-size:1.05em;color:#e6edf3;margin:8px 0 4px}
+.mastery-sub{color:#a8b3bf;font-size:0.88em;margin-bottom:4px}
+.mastery-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.mastery-item{background:#161b22;border:1px solid #30363d;border-radius:8px;color:#c9d1d9;padding:8px 11px;cursor:pointer;text-align:left;min-width:148px}
+.mastery-item:hover{border-color:#58a6ff}
+.mastery-item.done{border-color:#238636}
+.mi-top{display:flex;justify-content:space-between;gap:10px;font-size:0.88em}
+.mi-frac{color:#a8b3bf;font-size:0.9em}
+.mi-bar{display:block;height:5px;background:#21262d;border-radius:3px;margin-top:7px;overflow:hidden}
+.mi-fill{display:block;height:100%;background:#3fb950}
 /* SQL autocomplete */
 .edwrap{position:relative}
 .edwrap .ed{display:block}
@@ -162,6 +173,13 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
         <div id="conceptList" class="concept-list"></div>
         <button class="nb" id="conceptBack">← All levels</button>
       </div>
+    </div>
+
+    <!-- Concept mastery (home only) -->
+    <div id="masterySection" style="display:none">
+      <h2 class="mastery-h">Concept mastery</h2>
+      <p class="mastery-sub">Every skill tag in the course, least complete first — tap a card to browse its problems.</p>
+      <div id="masteryList" class="mastery-list"></div>
     </div>
 
     <!-- Persistent problem-number grid (replaces concept chips + jump) -->
@@ -535,6 +553,35 @@ function hideIntro(markSeen) {
     storeJSON('sql_master_intro_seen', introSeen);
   }
 }
+function renderMastery() {
+  const sec = document.getElementById('masterySection');
+  const wrap = document.getElementById('masteryList');
+  if (!PROBLEMS.length) { sec.style.display = 'none'; return; }
+  const stats = new Map();
+  for (const p of PROBLEMS) for (const c of (p.concepts || [])) {
+    if (!stats.has(c)) stats.set(c, { total: 0, done: 0 });
+    const s = stats.get(c);
+    s.total++;
+    if (solved.has(p.id)) s.done++;
+  }
+  const rows = [...stats.entries()].sort((a, b) => {
+    const pa = a[1].done / a[1].total, pb = b[1].done / b[1].total;
+    return (pa - pb) || (b[1].total - a[1].total) || a[0].localeCompare(b[0]);
+  });
+  wrap.innerHTML = '';
+  for (const [name, s] of rows) {
+    const pct = s.total ? Math.round(s.done / s.total * 100) : 0;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mastery-item' + (pct === 100 ? ' done' : '');
+    b.innerHTML = `<span class="mi-top"><span>${esc(name)}</span><span class="mi-frac">${s.done}/${s.total}</span></span>` +
+      `<span class="mi-bar"><span class="mi-fill" style="width:${pct}%"></span></span>`;
+    b.title = `${name}: ${s.done} of ${s.total} solved`;
+    b.onclick = () => openConcept(name);
+    wrap.appendChild(b);
+  }
+  sec.style.display = 'block';
+}
 function openConcept(name) {
   const list = PROBLEMS.filter(p => (p.concepts || []).includes(name));
   if (!list.length) return;
@@ -558,6 +605,7 @@ function openConcept(name) {
   document.getElementById('levelList').style.display = 'none';
   document.getElementById('probGrid').style.display = 'none';
   document.getElementById('probArea').style.display = 'none';
+  document.getElementById('masterySection').style.display = 'none';
   document.getElementById('conceptPanel').style.display = 'block';
 }
 
@@ -593,6 +641,7 @@ function renderLevels() {
     btn.onclick = () => selectLevel(l.n);
     ls.appendChild(btn);
   }
+  renderMastery();
 }
 
 // ═══════════════════════════════════════
@@ -600,6 +649,7 @@ function renderLevels() {
 // ═══════════════════════════════════════
 function selectLevel(level, idx = 0) {
   document.getElementById('conceptPanel').style.display = 'none';
+  document.getElementById('masterySection').style.display = 'none';
   currentLevel = level;
   filtered = PROBLEMS.filter(p => p.level === level);
   currentIdx = Math.min(Math.max(0, idx || 0), Math.max(0, filtered.length - 1));

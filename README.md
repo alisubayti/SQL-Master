@@ -38,7 +38,7 @@ Each level ramps from a gentle introduction of the concept to problems that comb
 - **Hints & solutions** — toggle them when you want them, ignore them when you don't
 - **Jump to any problem** — grid view shows every problem in a level at a glance, colour-coded by solved state
 - **Progress saved locally** — your solved problems, in-progress drafts, and last position persist between sessions (shareable links like `#/level/7/problem/12` work too), with a one-click reset. A **Continue** button jumps to your first unsolved problem; problems solved without hints show solid green, hint-assisted ones outlined.
-- **Learn the pattern first** — each level opens with a short teaching card (syntax pattern + worked example, with the Postgres equivalent where dialects differ). Every problem lists its concepts; tap one to browse all problems that use it, with your solve counts.
+- **Learn the pattern first** — each level opens with a short teaching card (syntax pattern + worked example, with the Postgres equivalent where dialects differ). Every problem lists its concepts; tap one to browse all problems that use it, with your solve counts. The home page's **Concept mastery** section tracks progress per skill tag (77 canonical tags), least complete first.
 - **Quality-of-life touches** — schema-aware autocomplete (keywords, tables, columns and functions; contextual after `FROM`/`JOIN` and `alias.`), auto-paired quotes, Tab-to-indent, `Ctrl`/`Cmd`+`Enter` to run, collapsible schema viewer
 
 ## How the grading works

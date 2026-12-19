@@ -54,7 +54,7 @@
   "desc": "List customer names, but label the column 'Company' in the results.",
   "concepts": [
    "SELECT",
-   "Aliases"
+   "alias"
   ],
   "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY, name TEXT, city TEXT,\n  country TEXT, age INTEGER);",
   "data": "INSERT INTO customers VALUES\n  (1,'Acme Corp','New York','USA',12),\n  (2,'Globex Inc','London','UK',8),\n  (3,'Initech','San Francisco','USA',5),\n  (4,'Hooli','Palo Alto','USA',10),\n  (5,'Umbrella Co','London','UK',15),\n  (6,'Stark Industries','New York','USA',20),\n  (7,'Wayne Enterprises','Gotham','USA',25),\n  (8,'Cyberdyne','Tokyo','Japan',18),\n  (9,'Wonka Industries','London','UK',30),\n  (10,'Oscorp','New York','USA',14),\n  (11,'London Imports','New London','UK',3);",
@@ -353,8 +353,7 @@
   "desc": "Find employees who are not in the Marketing department. Show name and department.",
   "concepts": [
    "SELECT",
-   "WHERE",
-   "<>"
+   "WHERE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT, department TEXT,\n  salary INTEGER, hire_date TEXT, city TEXT);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
@@ -370,8 +369,7 @@
   "desc": "Find products that are NOT in the Electronics category.",
   "concepts": [
    "SELECT",
-   "WHERE",
-   "!="
+   "WHERE"
   ],
   "schema": "CREATE TABLE products (\n  id INTEGER PRIMARY KEY, name TEXT, category TEXT,\n  price REAL, stock INTEGER);",
   "data": "INSERT INTO products VALUES\n  (1,'Wireless Mouse','Electronics',29.99,150),\n  (2,'Mechanical Keyboard','Electronics',89.99,75),\n  (3,'USB-C Hub','Electronics',45.00,200),\n  (4,'Desk Lamp','Furniture',35.50,60),\n  (5,'Ergonomic Chair','Furniture',299.99,25),\n  (6,'Notebook Set','Stationery',12.99,500),\n  (7,'Whiteboard Markers','Stationery',8.99,300),\n  (8,'Monitor Stand','Furniture',55.00,90),\n  (9,'Webcam HD','Electronics',79.99,45),\n  (10,'Stapler','Stationery',6.50,180);",
@@ -455,8 +453,7 @@
   "desc": "Find products whose price is NOT between $10 and $100.",
   "concepts": [
    "SELECT",
-   "WHERE",
-   "NOT"
+   "WHERE"
   ],
   "schema": "CREATE TABLE products (\n  id INTEGER PRIMARY KEY, name TEXT, category TEXT,\n  price REAL, stock INTEGER);",
   "data": "INSERT INTO products VALUES\n  (1,'Wireless Mouse','Electronics',29.99,150),\n  (2,'Mechanical Keyboard','Electronics',89.99,75),\n  (3,'USB-C Hub','Electronics',45.00,200),\n  (4,'Desk Lamp','Furniture',35.50,60),\n  (5,'Ergonomic Chair','Furniture',299.99,25),\n  (6,'Notebook Set','Stationery',12.99,500),\n  (7,'Whiteboard Markers','Stationery',8.99,300),\n  (8,'Monitor Stand','Furniture',55.00,90),\n  (9,'Webcam HD','Electronics',79.99,45),\n  (10,'Stapler','Stationery',6.50,180);",
@@ -490,8 +487,7 @@
   "concepts": [
    "SELECT",
    "WHERE",
-   "LIKE",
-   "NOT"
+   "LIKE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT, department TEXT,\n  salary INTEGER, hire_date TEXT, city TEXT);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
@@ -524,7 +520,7 @@
   "desc": "List all product names, but label the column 'Product' in the output.",
   "concepts": [
    "SELECT",
-   "Aliases"
+   "alias"
   ],
   "schema": "CREATE TABLE products (\n  id INTEGER PRIMARY KEY, name TEXT, category TEXT,\n  price REAL, stock INTEGER);",
   "data": "INSERT INTO products VALUES\n  (1,'Wireless Mouse','Electronics',29.99,150),\n  (2,'Mechanical Keyboard','Electronics',89.99,75),\n  (3,'USB-C Hub','Electronics',45.00,200),\n  (4,'Desk Lamp','Furniture',35.50,60),\n  (5,'Ergonomic Chair','Furniture',299.99,25),\n  (6,'Notebook Set','Stationery',12.99,500),\n  (7,'Whiteboard Markers','Stationery',8.99,300),\n  (8,'Monitor Stand','Furniture',55.00,90),\n  (9,'Webcam HD','Electronics',79.99,45),\n  (10,'Stapler','Stationery',6.50,180);",
@@ -574,8 +570,7 @@
   "desc": "List all employees sorted by department name, and within each department by salary descending.",
   "concepts": [
    "SELECT",
-   "ORDER BY",
-   "multi-column"
+   "ORDER BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
@@ -592,7 +587,7 @@
   "concepts": [
    "SELECT",
    "ORDER BY",
-   "Aliases"
+   "alias"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
@@ -609,8 +604,7 @@
   "desc": "Show each employee's name, salary, and a computed bonus column (salary * 1.1). Sort by bonus descending.",
   "concepts": [
    "SELECT",
-   "ORDER BY",
-   "computed column"
+   "ORDER BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
@@ -626,8 +620,7 @@
   "desc": "List employee names sorted by salary descending, but do NOT include salary in the output.",
   "concepts": [
    "SELECT",
-   "ORDER BY",
-   "hidden column"
+   "ORDER BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
@@ -677,8 +670,7 @@
   "desc": "List employee names and hire dates, sorted from oldest to newest hire.",
   "concepts": [
    "SELECT",
-   "ORDER BY",
-   "date sort"
+   "ORDER BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
@@ -796,8 +788,7 @@
   "desc": "Show each task description and its assignee ID, but display 'Unassigned' when the assignee_id is NULL.",
   "concepts": [
    "SELECT",
-   "COALESCE",
-   "text fallback"
+   "COALESCE"
   ],
   "schema": "CREATE TABLE assigned_tasks (\n  id INTEGER PRIMARY KEY, description TEXT NOT NULL,\n  assignee_id INTEGER, hours_budget REAL,\n  completed INTEGER NOT NULL DEFAULT 0);",
   "data": "INSERT INTO assigned_tasks VALUES\n  (1,'Update login page',3,8.0,0),\n  (2,'Fix API bug',1,4.0,1),\n  (3,'Write tests',NULL,NULL,0),\n  (4,'Refactor auth',6,12.0,0),\n  (5,'Design review',2,NULL,1),\n  (6,'Deploy v2',NULL,16.0,0),\n  (7,'Performance audit',9,6.0,0),\n  (8,'Code review',NULL,NULL,1),\n  (9,'Server migration',6,20.0,0),\n  (10,'Documentation',5,NULL,1);",
@@ -814,7 +805,7 @@
   "concepts": [
    "SELECT",
    "ORDER BY",
-   "NULL sorting"
+   "NULL"
   ],
   "schema": "CREATE TABLE assigned_tasks (\n  id INTEGER PRIMARY KEY, description TEXT NOT NULL,\n  assignee_id INTEGER, hours_budget REAL,\n  completed INTEGER NOT NULL DEFAULT 0);",
   "data": "INSERT INTO assigned_tasks VALUES\n  (1,'Update login page',3,8.0,0),\n  (2,'Fix API bug',1,4.0,1),\n  (3,'Write tests',NULL,NULL,0),\n  (4,'Refactor auth',6,12.0,0),\n  (5,'Design review',2,NULL,1),\n  (6,'Deploy v2',NULL,16.0,0),\n  (7,'Performance audit',9,6.0,0),\n  (8,'Code review',NULL,NULL,1),\n  (9,'Server migration',6,20.0,0),\n  (10,'Documentation',5,NULL,1);",
@@ -1423,8 +1414,7 @@
   "desc": "Count employees grouped by both city and department (nested groups).",
   "concepts": [
    "COUNT",
-   "GROUP BY",
-   "multi-column"
+   "GROUP BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York'),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago'),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York'),\n  (4,'Diana','HR',58000,'2021-06-10','Boston'),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago'),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco'),\n  (7,'Grace','HR',61000,'2019-09-05','Boston'),\n  (8,'Hank','Sales',55000,'2022-01-20','New York'),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago'),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco');",
@@ -1692,7 +1682,7 @@
   "title": "Three-Level Chain",
   "desc": "Show each employee, their manager, and their manager's manager (senior manager). Alias the columns as <code>employee</code>, <code>manager</code>, and <code>senior_manager</code>.",
   "concepts": [
-   "multi-LEFT JOIN",
+   "LEFT JOIN",
    "self-join"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);",
@@ -1724,7 +1714,7 @@
   "title": "Employee Dept Project",
   "desc": "Show employees, their department location, and the projects they lead — all in one query.",
   "concepts": [
-   "multi-table JOIN"
+   "JOIN"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','Active'),\n  (2,'Beta',3,'2024-07-15','Active'),\n  (3,'Gamma',6,'2024-08-01','Active'),\n  (4,'Delta',NULL,'2024-09-01','Planning'),\n  (5,'Epsilon',1,'2024-05-15','Completed'),\n  (6,'Zeta',NULL,'2024-10-01','Planning'),\n  (7,'Eta',9,'2024-06-30','Active');",
@@ -1739,7 +1729,7 @@
   "title": "Active Project Details",
   "desc": "Show active projects, their lead's name, and the lead's department location.",
   "concepts": [
-   "multi-table JOIN",
+   "JOIN",
    "WHERE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
@@ -1755,7 +1745,7 @@
   "title": "Department Project Count",
   "desc": "Show how many projects are managed by employees in each department, including departments with no projects.",
   "concepts": [
-   "multi-table LEFT JOIN",
+   "LEFT JOIN",
    "GROUP BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
@@ -1771,7 +1761,7 @@
   "title": "Top Project Department",
   "desc": "Which department manages the most projects? Show the department name and project count.",
   "concepts": [
-   "multi-table LEFT JOIN",
+   "LEFT JOIN",
    "GROUP BY",
    "ORDER BY",
    "LIMIT"
@@ -1842,7 +1832,7 @@
   "title": "Manager Who Leads Projects",
   "desc": "Find managers who are also leading projects. Show the manager's name.",
   "concepts": [
-   "multi-table INNER JOIN",
+   "INNER JOIN",
    "DISTINCT"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
@@ -1876,7 +1866,7 @@
   "title": "Projects Led by Engineering Location",
   "desc": "Show projects whose lead is in a department located in Building A.",
   "concepts": [
-   "multi-table INNER JOIN",
+   "INNER JOIN",
    "WHERE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
@@ -1894,8 +1884,7 @@
   "concepts": [
    "LEFT JOIN",
    "GROUP BY",
-   "ROUND",
-   "division"
+   "ROUND"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);",
@@ -1910,7 +1899,7 @@
   "title": "Comprehensive Org Report",
   "desc": "Show each employee, their department location, their manager's name (or 'Top Level'), and their project (or 'No project').",
   "concepts": [
-   "multi-table LEFT JOIN",
+   "LEFT JOIN",
    "COALESCE",
    "self-join"
   ],
@@ -1947,7 +1936,7 @@
   "concepts": [
    "subquery",
    "WHERE",
-   "scalar"
+   "scalar subquery"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -1964,7 +1953,7 @@
   "concepts": [
    "subquery",
    "SELECT",
-   "scalar"
+   "scalar subquery"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2202,7 +2191,7 @@
   "desc": "Find employees not leading projects. NOT IN fails here because lead_id has NULLs. Use NOT EXISTS instead.",
   "concepts": [
    "NOT EXISTS",
-   "NULL trap"
+   "NULL"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','active'),\n  (2,'Beta',3,'2024-07-15','active'),\n  (3,'Gamma',6,'2024-08-01','planning'),\n  (4,'Delta',NULL,'2024-06-30','active'),\n  (5,'Epsilon',1,'2024-09-01','planning'),\n  (6,'Zeta',NULL,'2024-10-01','planning'),\n  (7,'Eta',9,'2024-08-15','active');\n",
@@ -2217,8 +2206,7 @@
   "title": "Department Salary Summary",
   "desc": "Using a derived table, find departments where max-min salary exceeds $8,000. Alias the column as <code>max_sal</code>. Alias the minimum-salary column as <code>min_sal</code>.",
   "concepts": [
-   "derived table",
-   "FROM subquery"
+   "derived table"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2233,8 +2221,7 @@
   "title": "Small Departments via Derived Table",
   "desc": "Using a derived table, find departments with fewer than 3 employees. Alias the column as <code>count</code>.",
   "concepts": [
-   "derived table",
-   "FROM subquery"
+   "derived table"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2283,7 +2270,7 @@
   "desc": "Using a derived table, find the department with the most employees. Alias the column as <code>emp_count</code>.",
   "concepts": [
    "derived table",
-   "nested subquery"
+   "subquery"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2298,8 +2285,7 @@
   "title": "Below Department Average",
   "desc": "Find employees whose salary is below their department's average.",
   "concepts": [
-   "correlated subquery",
-   "inverse"
+   "correlated subquery"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2314,7 +2300,7 @@
   "title": "Both Orders and Projects",
   "desc": "Find employees with at least one order AND leading at least one project.",
   "concepts": [
-   "dual EXISTS",
+   "EXISTS",
    "AND"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
@@ -2363,8 +2349,8 @@
   "title": "Project Count per Employee",
   "desc": "For each employee, show their name and project lead count using a subquery in SELECT. Alias the column as <code>project_count</code>.",
   "concepts": [
-   "subquery in SELECT",
-   "correlated"
+   "subquery",
+   "correlated subquery"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','active'),\n  (2,'Beta',3,'2024-07-15','active'),\n  (3,'Gamma',6,'2024-08-01','planning'),\n  (4,'Delta',NULL,'2024-06-30','active'),\n  (5,'Epsilon',1,'2024-09-01','planning'),\n  (6,'Zeta',NULL,'2024-10-01','planning'),\n  (7,'Eta',9,'2024-08-15','active');\n",
@@ -2396,7 +2382,7 @@
   "title": "Neither Orders Nor Projects",
   "desc": "Find employees with no orders AND no projects.",
   "concepts": [
-   "dual NOT EXISTS",
+   "NOT EXISTS",
    "AND"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
@@ -2412,8 +2398,8 @@
   "title": "Department Budget Breakdown",
   "desc": "For each department, show name, employee count, and avg salary (rounded) using subqueries in SELECT. Include departments with no employees. Alias the column as <code>emp_count</code>. Alias the average-salary column as <code>avg_salary</code>.",
   "concepts": [
-   "subqueries in SELECT",
-   "correlated"
+   "subquery",
+   "correlated subquery"
   ],
   "schema": "CREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building A',300000),\n  (3,'HR','Building B',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);\nINSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2658,8 +2644,7 @@
   "title": "Employee Tag",
   "desc": "Show each employee's name prefixed with 'Name: ' as tag.",
   "concepts": [
-   "||",
-   "CONCAT"
+   "||"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2705,8 +2690,7 @@
   "desc": "Build 'name's manager_id is manager_id' as mgr_info using concatenation. Some employees have NULL manager_id — observe what happens to their row. (Trap: || with NULL produces NULL for the whole string.)",
   "concepts": [
    "||",
-   "NULL",
-   "trap"
+   "NULL"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2800,8 +2784,7 @@
   "title": "GLOB Case-Sensitivity Contrast",
   "desc": "Show supplier names that start with 'e' using GLOB. Use GLOB 'e*' — case-sensitive lowercase. Then explain why 'echo materials' matches but 'Echo Materials' wouldn't.",
   "concepts": [
-   "GLOB",
-   "case-sensitivity"
+   "GLOB"
   ],
   "schema": "CREATE TABLE suppliers (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  city TEXT NOT NULL, status TEXT NOT NULL);\n",
   "data": "INSERT INTO suppliers VALUES\n  (1,'  Acme Parts  ','Detroit','Active'),\n  (2,'Beta Supply  ','Chicago','active'),\n  (3,'  Gamma Goods','New York','Active'),\n  (4,'Delta Dist','  Boston  ','inactive'),\n  (5,'echo materials','Atlanta','Active'),\n  (6,'  Foxtrot Inc  ','Miami','Inactive'),\n  (7,'Zulu Co','Seattle','Active');\n",
@@ -2898,8 +2881,7 @@
   "title": "Hire Year",
   "desc": "Show each employee's name and the year they were hired as hire_year.",
   "concepts": [
-   "strftime",
-   "date extraction"
+   "STRFTIME"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2914,7 +2896,7 @@
   "title": "Hire Month",
   "desc": "Show each employee's name and the month they were hired (01-12) as hire_month.",
   "concepts": [
-   "strftime"
+   "STRFTIME"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2929,7 +2911,7 @@
   "title": "Hire Day",
   "desc": "Show each employee's name and the day of the month they were hired as hire_day.",
   "concepts": [
-   "strftime"
+   "STRFTIME"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2944,7 +2926,7 @@
   "title": "Year-Month Snippet",
   "desc": "Show each employee's name and hire date in 'YYYY-MM' format as year_month.",
   "concepts": [
-   "strftime"
+   "STRFTIME"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2959,7 +2941,7 @@
   "title": "Weekday Number",
   "desc": "Show each employee's name, hire date, and the numeric day-of-week (0=Sunday, 6=Saturday) as weekday.",
   "concepts": [
-   "strftime"
+   "STRFTIME"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2974,8 +2956,7 @@
   "title": "Add a Year",
   "desc": "Show each employee's name, hire date, and what the date would be one year later as plus_one_year.",
   "concepts": [
-   "date",
-   "modifier"
+   "date arithmetic"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -2990,8 +2971,7 @@
   "title": "Add 90 Days",
   "desc": "Show each employee's name, hire date, and the date 90 days later as plus_90_days.",
   "concepts": [
-   "date",
-   "modifier"
+   "date arithmetic"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -3006,8 +2986,7 @@
   "title": "Start of Month",
   "desc": "Show each employee's name, hire date, and the first day of that month as month_start.",
   "concepts": [
-   "date",
-   "modifier"
+   "date arithmetic"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -3022,7 +3001,7 @@
   "title": "Days Since Hire",
   "desc": "Show each employee's name and the number of days between 2025-01-01 and their hire_date as days_since, rounded to 0 decimals.",
   "concepts": [
-   "julianday",
+   "JULIANDAY",
    "date arithmetic",
    "ROUND"
   ],
@@ -3039,7 +3018,7 @@
   "title": "Tenure in Years",
   "desc": "Show each employee's name and their tenure in years as of 2025-01-01 as tenure_years, rounded to 1 decimal.",
   "concepts": [
-   "julianday",
+   "JULIANDAY",
    "date arithmetic",
    "ROUND"
   ],
@@ -3056,7 +3035,7 @@
   "title": "Days to Deadline",
   "desc": "From the projects table, show each project name and its deadline, and the days between 2024-01-01 and the deadline as days_to_deadline, rounded to 0 decimals.",
   "concepts": [
-   "julianday",
+   "JULIANDAY",
    "date arithmetic",
    "ROUND"
   ],
@@ -3073,7 +3052,7 @@
   "title": "Hire to Deadline Days",
   "desc": "Using employees and projects, show each project name, its lead's name, and the days between the lead's hire_date and the project's deadline as days_diff, rounded to 0 decimals. Only include projects with a lead.",
   "concepts": [
-   "julianday",
+   "JULIANDAY",
    "JOIN",
    "ROUND"
   ],
@@ -3090,8 +3069,7 @@
   "title": "Department Code (Simple CASE)",
   "desc": "Show each employee's name, department, and a short code using a simple CASE: Engineering→'ENG', Marketing→'MKT', HR→'HR', Sales→'SAL'",
   "concepts": [
-   "CASE",
-   "simple CASE"
+   "CASE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -3106,8 +3084,7 @@
   "title": "Salary Band (Searched CASE)",
   "desc": "Show each employee's name, salary, and a salary band: '< 60k' for salary < 60000, '60k-80k' for 60000-79999, '80k+' for 80000+, as band.",
   "concepts": [
-   "CASE",
-   "searched CASE"
+   "CASE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -3139,8 +3116,7 @@
   "desc": "Show each employee's name, salary, and a CASE expression: 'High' when salary >= 100000, no ELSE. Watch what happens to employees who don't meet the condition — CASE without ELSE returns NULL, not the original value. Alias the column as <code>label</code>.",
   "concepts": [
    "CASE",
-   "NULL",
-   "trap"
+   "NULL"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -3155,8 +3131,7 @@
   "title": "CASE NULL Fix (ELSE)",
   "desc": "Show each employee's name, salary, and salary category: 'High' for >= 100000, 'Standard' for everything else, as category. (Fixes the P715 trap with ELSE.)",
   "concepts": [
-   "CASE",
-   "ELSE"
+   "CASE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -3188,7 +3163,7 @@
   "title": "Hire Quarter",
   "desc": "Show each employee's name, hire date, and the quarter they were hired (Q1, Q2, Q3, Q4) as quarter using strftime and CASE.",
   "concepts": [
-   "strftime",
+   "STRFTIME",
    "CASE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -3204,7 +3179,7 @@
   "title": "Tenure Category",
   "desc": "Show each employee's name, hire date, and tenure category as of 2025-01-01: '< 3y' if less than 3 years, '3-5y' if 3 to 5.99 years, '5y+' if 6 or more years. Use julianday for the calculation, rounded to 1 decimal. Alias the tenure column as <code>tenure_category</code>.",
   "concepts": [
-   "julianday",
+   "JULIANDAY",
    "CASE",
    "ROUND"
   ],
@@ -3221,7 +3196,7 @@
   "title": "Pre-2020 Seniority",
   "desc": "Show each employee's name, hire date, and a seniority flag: 'Senior' if hired before 2020, 'Junior' if hired in 2020 or later. Use strftime to extract the year.",
   "concepts": [
-   "strftime",
+   "STRFTIME",
    "CASE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -3237,8 +3212,7 @@
   "title": "Project Urgency",
   "desc": "Show each project name, deadline, and an urgency label using CASE: 'Overdue' if deadline < '2024-07-01', 'Soon' if deadline < '2024-09-01', 'Later' otherwise.",
   "concepts": [
-   "CASE",
-   "date comparison"
+   "CASE"
   ],
   "schema": "CREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
   "data": "INSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','Active'),\n  (2,'Beta',3,'2024-07-15','Active'),\n  (3,'Gamma',6,'2024-08-01','Active'),\n  (4,'Delta',NULL,'2024-09-01','Planning'),\n  (5,'Epsilon',1,'2024-05-15','Completed'),\n  (6,'Zeta',NULL,'2024-10-01','Planning'),\n  (7,'Eta',9,'2024-06-30','Active');\n",
@@ -3253,8 +3227,7 @@
   "title": "Multi-Field CASE",
   "desc": "Show each employee's name, department, salary band ('< 60k', '60k-80k', '80k+'), and tenure category ('< 3y', '3-5y', '5y+') in a single query. Use CASE for both computed columns. Alias the computed columns as <code>band</code> and <code>tenure_category</code>.",
   "concepts": [
-   "CASE",
-   "multi-column"
+   "CASE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -3269,7 +3242,7 @@
   "title": "Average Tenure by Dept",
   "desc": "Show each department name and the average tenure of its employees in years as avg_tenure, rounded to 1 decimal. Use julianday with reference date 2025-01-01.",
   "concepts": [
-   "julianday",
+   "JULIANDAY",
    "AVG",
    "GROUP BY",
    "ROUND"
@@ -3287,7 +3260,7 @@
   "title": "Weekday Hire Count",
   "desc": "Count how many employees were hired on each weekday (0=Sunday … 6=Saturday). Show weekday number and count as hired_count.",
   "concepts": [
-   "strftime",
+   "STRFTIME",
    "GROUP BY",
    "COUNT"
   ],
@@ -3304,7 +3277,7 @@
   "title": "Hires Per Year",
   "desc": "Count how many employees were hired each year. Show the year and count as hired_count, sorted by year ascending.",
   "concepts": [
-   "strftime",
+   "STRFTIME",
    "GROUP BY",
    "ORDER BY"
   ],
@@ -3338,7 +3311,7 @@
   "title": "Formatted Anniversary Date",
   "desc": "Show each employee's name and the formatted anniversary message: 'Hired in MONTH YEAR' where MONTH is the full month number and YEAR is the 4-digit year. Use strftime and ||.",
   "concepts": [
-   "strftime",
+   "STRFTIME",
    "||"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -3355,8 +3328,7 @@
   "desc": "Show each employee's name and a tier computed by nested logic: if tenure < 3y → 'New', if 3-5y then if salary >= 80000 → 'Experienced Senior' else 'Experienced', if 5y+ then if salary >= 90000 → 'Veteran Lead' else 'Veteran'. Use CASE with AND conditions (searched CASE).",
   "concepts": [
    "CASE",
-   "AND",
-   "nested logic"
+   "AND"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
@@ -3371,7 +3343,7 @@
   "title": "Project Duration Analysis",
   "desc": "Show each project name, its lead's name, the lead's hire date, the project deadline, and the months between hire and deadline as months_to_deadline rounded to 1 decimal. Only projects with a lead. Calculate months as (julianday diff) / 30.4375.",
   "concepts": [
-   "julianday",
+   "JULIANDAY",
    "JOIN",
    "ROUND",
    "date arithmetic"
@@ -3389,7 +3361,6 @@
   "title": "Above Average (CTE Intro)",
   "desc": "Use a CTE to compute the company average salary, then find all employees earning above that average.",
   "concepts": [
-   "WITH",
    "CTE",
    "scalar subquery"
   ],
@@ -3406,7 +3377,6 @@
   "title": "Department Budget Stats",
   "desc": "Using a CTE, compute each department's employee count and average salary. Then JOIN with the departments table to show budget, count, and rounded average salary. Alias the columns as <code>emp_count</code> and <code>avg_salary</code>.",
   "concepts": [
-   "WITH",
    "CTE",
    "JOIN",
    "GROUP BY"
@@ -3424,7 +3394,6 @@
   "title": "High Earner Report (Multi-Reference)",
   "desc": "Create a CTE that selects employees earning 85000 or more. Reference it twice: once for the employee list and again in a UNION ALL for a summary row. Alias the column as <code>info</code>.",
   "concepts": [
-   "WITH",
    "CTE",
    "multi-reference",
    "UNION ALL"
@@ -3442,7 +3411,6 @@
   "title": "Multi-Employee Departments",
   "desc": "Use a CTE to count employees per department, then show only departments with more than 1 employee. Alias the column as <code>cnt</code>.",
   "concepts": [
-   "WITH",
    "CTE",
    "HAVING"
   ],
@@ -3459,9 +3427,8 @@
   "title": "Two-Stage Department Filter",
   "desc": "Chain two CTEs: first compute each department's average salary, then filter to departments where the average exceeds 70000. Finally list employees in those departments.",
   "concepts": [
-   "WITH",
-   "chained CTE",
-   "pipeline"
+   "CTE",
+   "chained CTE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -3476,9 +3443,8 @@
   "title": "Three-Stage Pipeline",
   "desc": "Chain three CTEs: (1) department stats (count + avg salary), (2) departments with avg salary < 70000, (3) those departments joined with budget info. Show name, budget, count, and rounded avg. Alias the column as <code>cnt</code>. Alias the average-salary column as <code>avg_salary</code>.",
   "concepts": [
-   "WITH",
-   "chained CTE",
-   "multi-stage"
+   "CTE",
+   "chained CTE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);\n",
@@ -3493,9 +3459,8 @@
   "title": "Active Project Leads (Chain)",
   "desc": "Chain two CTEs: (1) find active projects, (2) get distinct lead IDs from those projects. Then list the employee names and departments of those leads.",
   "concepts": [
-   "WITH",
+   "CTE",
    "chained CTE",
-   "pipeline",
    "JOIN"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);\n",
@@ -3511,9 +3476,9 @@
   "title": "Big Spenders Chain",
   "desc": "Chain two CTEs: (1) total order amount per employee, (2) employees who spent more than 1000 total. Show their name, department, and total spent. Alias the total-spent column as <code>total_spent</code>.",
   "concepts": [
-   "WITH",
+   "CTE",
    "chained CTE",
-   "aggregation"
+   "GROUP BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\nINSERT INTO orders VALUES\n  (1,1,'Widget',500,'2024-01-10'),\n  (2,1,'Gadget',1200,'2024-02-15'),\n  (3,3,'Widget',300,'2024-01-20'),\n  (4,3,'Gadget',800,'2024-03-01'),\n  (5,6,'Tool',450,'2024-03-15'),\n  (6,6,'Widget',600,'2024-02-28'),\n  (7,5,'Gadget',1500,'2024-01-05'),\n  (8,9,'Tool',350,'2024-03-20');\n",
@@ -3528,7 +3493,6 @@
   "title": "Avg Salary Everywhere",
   "desc": "Create a CTE computing the average salary. Use it in SELECT (salary - avg), WHERE (above average), and ORDER BY (by difference descending). Demonstrate the CTE being referenced in three clauses.",
   "concepts": [
-   "WITH",
    "CTE",
    "multi-reference",
    "CROSS JOIN"
@@ -3546,7 +3510,6 @@
   "title": "CTE in JOIN and IN",
   "desc": "Create a CTE for employees earning above 70000 (high_earners). Use it in a JOIN (to find departments with multiple high earners) and reference it again to list the matching employees.",
   "concepts": [
-   "WITH",
    "CTE",
    "multi-reference",
    "JOIN",
@@ -3565,7 +3528,6 @@
   "title": "CTE in IN and NOT IN",
   "desc": "Create a CTE for project lead IDs (non-NULL). Use the same CTE in two subqueries: IN to list employees with projects, and NOT IN to list those without. Alias the column as <code>status</code>.",
   "concepts": [
-   "WITH",
    "CTE",
    "IN",
    "NOT IN",
@@ -3584,7 +3546,6 @@
   "title": "CTE in SELECT and ORDER BY",
   "desc": "Create a CTE computing each department's average salary. Reference it in the SELECT clause (to get avg_salary next to each employee) and in ORDER BY (to sort by department average). Alias the column as <code>dept_avg_salary</code>.",
   "concepts": [
-   "WITH",
    "CTE",
    "multi-reference",
    "ORDER BY"
@@ -3602,9 +3563,8 @@
   "title": "Flatten a Nested Subquery",
   "desc": "Find employees in departments whose average salary exceeds the company-wide average. Use chained CTEs instead of nested subqueries. Show name, department, salary.",
   "concepts": [
-   "WITH",
-   "chained CTE",
-   "readability"
+   "CTE",
+   "chained CTE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -3619,9 +3579,7 @@
   "title": "Salary Spread by Department",
   "desc": "Create a CTE that computes each department's salary range (max - min) as spread, then show employees with their salary and their department's spread. Order by spread descending then salary descending.",
   "concepts": [
-   "WITH",
    "CTE",
-   "readability",
    "ORDER BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -3637,7 +3595,6 @@
   "title": "Employee Project Count (CTE)",
   "desc": "Create a CTE that counts projects per employee (including those with 0 projects using LEFT JOIN), then show name, department, and project_count sorted by count descending then name.",
   "concepts": [
-   "WITH",
    "CTE",
    "LEFT JOIN",
    "GROUP BY",
@@ -3656,7 +3613,6 @@
   "title": "Department Salary Ranking (CTE)",
   "desc": "Using a CTE, compute each department's employee count and rounded average salary. Show departments ordered by average salary descending. Alias the columns as <code>emp_count</code> and <code>avg_salary</code>.",
   "concepts": [
-   "WITH",
    "CTE",
    "GROUP BY",
    "ORDER BY"
@@ -3674,9 +3630,7 @@
   "title": "Count to Ten",
   "desc": "Use a recursive CTE to generate the numbers 1 through 10. Show the number as n.",
   "concepts": [
-   "WITH RECURSIVE",
-   "recursive CTE",
-   "number series"
+   "WITH RECURSIVE"
   ],
   "schema": "",
   "data": "",
@@ -3691,9 +3645,7 @@
   "title": "Org Chart with Level",
   "desc": "Use a recursive CTE to walk the employee-manager hierarchy top-down. Show each employee's id, name, and management level (0 for top managers), ordered by level then name.",
   "concepts": [
-   "WITH RECURSIVE",
-   "recursive CTE",
-   "org chart"
+   "WITH RECURSIVE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -3708,9 +3660,7 @@
   "title": "Engineering Org Chart",
   "desc": "Use a recursive CTE starting from Frank (id=6) to show the entire Engineering reporting chain. Show id, name, and level (0 for Frank).",
   "concepts": [
-   "WITH RECURSIVE",
-   "recursive CTE",
-   "subtree"
+   "WITH RECURSIVE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -3725,9 +3675,7 @@
   "title": "Manager Chain (Bottom-Up)",
   "desc": "Use a recursive CTE starting from Kate (id=11) to walk up the management chain. Show each employee's id, name, and depth (0 for Kate), ordered by depth descending.",
   "concepts": [
-   "WITH RECURSIVE",
-   "recursive CTE",
-   "bottom-up"
+   "WITH RECURSIVE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -3742,9 +3690,7 @@
   "title": "Org Path (Hierarchical Names)",
   "desc": "Use a recursive CTE to build the full hierarchical path for each employee. Show id, name, and the path as a string of names separated by ' → '. Start from top managers.",
   "concepts": [
-   "WITH RECURSIVE",
-   "recursive CTE",
-   "path traversal"
+   "WITH RECURSIVE"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -3760,8 +3706,6 @@
   "desc": "Use a recursive CTE to assign each employee to their ultimate top manager. Then count total reports (direct + indirect) per top manager. Show manager name and total_reports, sorted by count descending then manager name.",
   "concepts": [
    "WITH RECURSIVE",
-   "recursive CTE",
-   "aggregation",
    "GROUP BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -3778,9 +3722,7 @@
   "desc": "Use a recursive CTE to find each employee's depth from the top. Then count how many employees are at each depth level. Show depth and employee_count, ordered by depth.",
   "concepts": [
    "WITH RECURSIVE",
-   "recursive CTE",
-   "GROUP BY",
-   "distribution"
+   "GROUP BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -3889,8 +3831,7 @@
   "concepts": [
    "ROW_NUMBER",
    "RANK",
-   "DENSE_RANK",
-   "contrast"
+   "DENSE_RANK"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -3956,7 +3897,6 @@
   "concepts": [
    "AVG",
    "window function",
-   "moving average",
    "ROUND"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -3990,8 +3930,7 @@
   "desc": "Show name, hire_date, and a running count of employees ordered by hire_date as running_count.",
   "concepts": [
    "COUNT",
-   "window function",
-   "running count"
+   "window function"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -4006,8 +3945,7 @@
   "title": "Salary vs Previous (LAG)",
   "desc": "Show name, salary, previous salary (LAG) ordered by salary descending as prev_salary, and the difference. Note: first row (Frank) has NULL prev_salary.",
   "concepts": [
-   "LAG",
-   "difference"
+   "LAG"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -4022,8 +3960,7 @@
   "title": "Salary vs Next (LEAD)",
   "desc": "Show name, salary, next salary (LEAD) ordered by salary descending as next_salary, and the difference. Last row (Mia) has 0 as next_salary.",
   "concepts": [
-   "LEAD",
-   "difference"
+   "LEAD"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -4039,7 +3976,7 @@
   "desc": "Show name, hire_date, and days between previous hire and current hire as days_since_prev, rounded to 0 decimals. First employee (Frank) shows NULL.",
   "concepts": [
    "LAG",
-   "julianday",
+   "JULIANDAY",
    "ROUND"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -4071,8 +4008,7 @@
   "title": "LEAD with Default Value",
   "desc": "Show name, salary, and LEAD(salary, 1, 0) ordered by salary descending as next_or_zero. The last row shows 0 instead of NULL.",
   "concepts": [
-   "LEAD",
-   "default value"
+   "LEAD"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
@@ -4087,7 +4023,7 @@
   "title": "Multiple Windows in One Query",
   "desc": "Show name, salary, ROW_NUMBER() as rn, RANK() as rnk, and LAG(salary) as prev — three different window functions in one SELECT.",
   "concepts": [
-   "multiple windows",
+   "window function",
    "ROW_NUMBER",
    "RANK",
    "LAG"
@@ -4142,7 +4078,6 @@
   "concepts": [
    "AVG",
    "PARTITION BY",
-   "difference",
    "ROUND"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -4246,7 +4181,7 @@
   "concepts": [
    "CASE",
    "COUNT",
-   "strftime",
+   "STRFTIME",
    "pivot"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -4318,7 +4253,7 @@
   "concepts": [
    "CASE",
    "COUNT",
-   "strftime",
+   "STRFTIME",
    "pivot"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -4409,7 +4344,6 @@
   "concepts": [
    "CASE",
    "COUNT",
-   "percentage",
    "ROUND",
    "GROUP BY"
   ],
@@ -4428,7 +4362,6 @@
   "concepts": [
    "CASE",
    "SUM",
-   "ELSE",
    "pivot"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
@@ -4517,7 +4450,7 @@
   "desc": "Using a CTE, compute each employee's tenure in years as of 2025-01-01 (rounded to 1 dp), then assign NTILE quartile and tenure band (Veteran >=5yr, Established 3-5yr, New <3yr). Order by tenure descending. Alias the columns as <code>years_tenure</code> and <code>tenure_quartile</code>. Alias the tenure-band column as <code>tenure_band</code>.",
   "concepts": [
    "CTE",
-   "julianday",
+   "JULIANDAY",
    "NTILE",
    "CASE",
    "ROUND"
@@ -4701,7 +4634,7 @@
   "desc": "Using orders, show each month with its total revenue aliased as <code>revenue</code>, its order count aliased as <code>order_count</code>, and average order value aliased as <code>avg_amount</code> (rounded to 2 places). The month column is <code>month</code>, from strftime('%Y-%m', order_date). Order by month.",
   "concepts": [
    "GROUP BY",
-   "strftime",
+   "STRFTIME",
    "SUM",
    "COUNT"
   ],
