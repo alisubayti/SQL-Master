@@ -12,7 +12,7 @@ Reads docs/problems.json directly (no external source modules), then checks:
      PRAGMA query_only mutation guard).
   5. JS parity: the grading engine is *extracted from docs/index.html*
      (between the ENGINE markers) and run under Node + sql.js against all
-     277 problems. Skipped with a warning when Node/sql.js is unavailable,
+     286 problems. Skipped with a warning when Node/sql.js is unavailable,
      unless --require-js is passed (CI does this).
 
 Exit code 0 = all checks passed, 1 = failures (listed at the end).

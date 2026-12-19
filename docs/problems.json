@@ -822,21 +822,20 @@
   "hint": "In SQLite, ORDER BY col ASC puts NULLs first. The tiebreaker ', description' ensures deterministic ordering among rows with the same hours_budget (including NULL rows)."
  },
  {
-  "id": 217,
+  "id": 1022,
   "level": 2,
   "seq": 18,
-  "ordered": false,
-  "title": "The Wrong Way",
-  "desc": "Find tasks where assignee_id is NULL. The hint shows why = NULL fails — always use IS NULL.",
+  "ordered": true,
+  "title": "Not Managers",
+  "desc": "List employees who manage nobody. Use EXCEPT: start from all employee names and subtract the names of employees who appear as someone's manager. Order alphabetically.",
   "concepts": [
-   "SELECT",
-   "WHERE",
-   "IS NULL"
+   "EXCEPT",
+   "subquery"
   ],
-  "schema": "CREATE TABLE assigned_tasks (\n  id INTEGER PRIMARY KEY, description TEXT NOT NULL,\n  assignee_id INTEGER, hours_budget REAL,\n  completed INTEGER NOT NULL DEFAULT 0);",
-  "data": "INSERT INTO assigned_tasks VALUES\n  (1,'Update login page',3,8.0,0),\n  (2,'Fix API bug',1,4.0,1),\n  (3,'Write tests',NULL,NULL,0),\n  (4,'Refactor auth',6,12.0,0),\n  (5,'Design review',2,NULL,1),\n  (6,'Deploy v2',NULL,16.0,0),\n  (7,'Performance audit',9,6.0,0),\n  (8,'Code review',NULL,NULL,1),\n  (9,'Server migration',6,20.0,0),\n  (10,'Documentation',5,NULL,1);",
-  "solution": "SELECT * FROM assigned_tasks WHERE assignee_id IS NULL",
-  "hint": "NULL is not a value — it means 'unknown'. Comparisons like = NULL always return false/unknown. Always use IS NULL."
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);",
+  "solution": "SELECT name FROM employees EXCEPT SELECT name FROM employees WHERE id IN (SELECT DISTINCT manager_id FROM employees WHERE manager_id IS NOT NULL)",
+  "hint": "The managers are the ids listed in manager_id (ignore its NULLs). EXCEPT keeps rows in the first SELECT that are not in the second, so subtract manager names from all names."
  },
  {
   "id": 218,
@@ -2732,34 +2731,36 @@
   "hint": "COALESCE replaces NULL with a default value. CAST(manager_id AS TEXT) is needed because || expects strings, but COALESCE works on any compatible type."
  },
  {
-  "id": 620,
+  "id": 1023,
   "level": 6,
   "seq": 21,
-  "ordered": false,
-  "title": "Starts With 'A'",
-  "desc": "Find all employees whose name starts with the letter 'A' (case-insensitive).",
+  "ordered": true,
+  "title": "Long Names",
+  "desc": "Show the names of employees whose name is at least 5 characters long, with the length aliased as <code>name_length</code>. Order by name_length descending, then name.",
   "concepts": [
-   "LIKE"
+   "LENGTH",
+   "ORDER BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
-  "solution": "SELECT * FROM employees WHERE name LIKE 'A%'",
-  "hint": "LIKE 'A%' matches strings starting with 'A' followed by any characters."
+  "solution": "SELECT name, LENGTH(name) AS name_length FROM employees WHERE LENGTH(name) >= 5 ORDER BY name_length DESC, name",
+  "hint": "LENGTH(text) counts characters. Filter with WHERE LENGTH(name) >= 5, then reuse the alias in ORDER BY."
  },
  {
-  "id": 621,
+  "id": 1024,
   "level": 6,
   "seq": 22,
-  "ordered": false,
-  "title": "Ends With 'e'",
-  "desc": "Find all employees whose name ends with the letter 'e' (case-insensitive).",
+  "ordered": true,
+  "title": "Last Two Letters",
+  "desc": "Show each employee's name and its last two letters aliased as <code>ending</code>. Order by name.",
   "concepts": [
-   "LIKE"
+   "SUBSTR",
+   "ORDER BY"
   ],
   "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
-  "solution": "SELECT * FROM employees WHERE name LIKE '%e'",
-  "hint": "LIKE '%e' matches strings ending with 'e' preceded by any characters. In SQLite, LIKE is case-insensitive for ASCII letters."
+  "solution": "SELECT name, SUBSTR(name, -2) AS ending FROM employees ORDER BY name",
+  "hint": "SUBSTR with a negative start counts from the end of the string: SUBSTR(name, -2) takes the final two characters."
  },
  {
   "id": 622,
@@ -4581,5 +4582,149 @@
   "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6),\n  (11,'Kate','Engineering',78000,'2022-06-01','New York',1),\n  (12,'Leo','Engineering',72000,'2023-01-10','Boston',1),\n  (13,'Mia','Marketing',54000,'2023-03-15','Chicago',5),\n  (14,'Noah','Engineering',81000,'2022-09-01','San Francisco',10);\n",
   "solution": "SELECT COUNT(CASE WHEN LENGTH(name) >= 6 THEN 1 END) AS six_plus_chars, COUNT(CASE WHEN LENGTH(name) = 5 THEN 1 END) AS five_chars, COUNT(CASE WHEN LENGTH(name) <= 4 THEN 1 END) AS four_or_less FROM employees",
   "hint": "LENGTH(name) counts characters. The pivot groups into 3 buckets by character count. Each employee falls into exactly one bucket because the ranges are non-overlapping."
+ },
+ {
+  "id": 1025,
+  "level": 2,
+  "seq": 27,
+  "ordered": true,
+  "title": "Departments in Both Eras",
+  "desc": "Show the department names that appear in BOTH current_employees and alumni. Use INTERSECT. Order alphabetically.",
+  "concepts": [
+   "INTERSECT"
+  ],
+  "schema": "CREATE TABLE current_employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  department TEXT NOT NULL, city TEXT NOT NULL);\nCREATE TABLE alumni (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  department TEXT NOT NULL, city TEXT NOT NULL);",
+  "data": "INSERT INTO current_employees VALUES\n  (1,'Alice','Engineering','New York'),\n  (2,'Bob','Marketing','Chicago'),\n  (3,'Charlie','Engineering','New York'),\n  (4,'Diana','HR','Boston'),\n  (5,'Eve','Marketing','Chicago'),\n  (6,'Frank','Engineering','San Francisco'),\n  (7,'Grace','HR','Boston'),\n  (8,'Ivy','Sales','Chicago');\nINSERT INTO alumni VALUES\n  (1,'Charlie','Engineering','New York'),\n  (2,'Eve','Marketing','Chicago'),\n  (3,'Karen','Engineering','San Francisco'),\n  (4,'Leo','Sales','New York'),\n  (5,'Nina','HR','Boston'),\n  (6,'Omar','Support','New York');",
+  "solution": "SELECT department FROM current_employees INTERSECT SELECT department FROM alumni ORDER BY department",
+  "hint": "INTERSECT keeps only rows present in both SELECTs. The ORDER BY goes once, at the very end of the compound query."
+ },
+ {
+  "id": 1026,
+  "level": 2,
+  "seq": 28,
+  "ordered": true,
+  "title": "Alumni Only Names",
+  "desc": "Show the names of people who are in alumni but NOT in current_employees. Use EXCEPT. Order alphabetically.",
+  "concepts": [
+   "EXCEPT"
+  ],
+  "schema": "CREATE TABLE current_employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  department TEXT NOT NULL, city TEXT NOT NULL);\nCREATE TABLE alumni (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  department TEXT NOT NULL, city TEXT NOT NULL);",
+  "data": "INSERT INTO current_employees VALUES\n  (1,'Alice','Engineering','New York'),\n  (2,'Bob','Marketing','Chicago'),\n  (3,'Charlie','Engineering','New York'),\n  (4,'Diana','HR','Boston'),\n  (5,'Eve','Marketing','Chicago'),\n  (6,'Frank','Engineering','San Francisco'),\n  (7,'Grace','HR','Boston'),\n  (8,'Ivy','Sales','Chicago');\nINSERT INTO alumni VALUES\n  (1,'Charlie','Engineering','New York'),\n  (2,'Eve','Marketing','Chicago'),\n  (3,'Karen','Engineering','San Francisco'),\n  (4,'Leo','Sales','New York'),\n  (5,'Nina','HR','Boston'),\n  (6,'Omar','Support','New York');",
+  "solution": "SELECT name FROM alumni EXCEPT SELECT name FROM current_employees ORDER BY name",
+  "hint": "EXCEPT removes rows of the first SELECT that also appear in the second. Put alumni first — order matters here."
+ },
+ {
+  "id": 1027,
+  "level": 4,
+  "seq": 31,
+  "ordered": true,
+  "title": "Every Department, RIGHT JOIN",
+  "desc": "Show every department with its employees — including Support, which has none (its employee name will be NULL). Use RIGHT JOIN with employees on the left and departments on the right. Alias the columns as <code>department</code> and <code>employee</code>. Order by department, then employee.",
+  "concepts": [
+   "RIGHT JOIN"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);",
+  "solution": "SELECT d.name AS department, e.name AS employee FROM employees e RIGHT JOIN departments d ON e.department = d.name ORDER BY d.name, e.name",
+  "hint": "RIGHT JOIN keeps every row of the right table (departments), filling employee columns with NULL where nobody matches. Join on e.department = d.name."
+ },
+ {
+  "id": 1028,
+  "level": 4,
+  "seq": 32,
+  "ordered": true,
+  "title": "Full Outer: Employees and Projects",
+  "desc": "Show employees and the projects they lead in one list, including employees who lead nothing and projects with no lead (the missing side will be NULL). Use FULL JOIN. Alias the columns as <code>employee</code> and <code>project</code>. Order by employee, then project.",
+  "concepts": [
+   "FULL JOIN"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE projects (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  lead_id INTEGER, deadline TEXT NOT NULL, status TEXT NOT NULL);",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO projects VALUES\n  (1,'Alpha',1,'2024-06-01','Active'),\n  (2,'Beta',3,'2024-07-15','Active'),\n  (3,'Gamma',6,'2024-08-01','Active'),\n  (4,'Delta',NULL,'2024-09-01','Planning'),\n  (5,'Epsilon',1,'2024-05-15','Completed'),\n  (6,'Zeta',NULL,'2024-10-01','Planning'),\n  (7,'Eta',9,'2024-06-30','Active');",
+  "solution": "SELECT e.name AS employee, p.name AS project FROM employees e FULL OUTER JOIN projects p ON p.lead_id = e.id ORDER BY e.name, p.name",
+  "hint": "FULL JOIN keeps unmatched rows from BOTH sides: projects with lead_id NULL appear with a NULL employee, and employees leading nothing appear with a NULL project."
+ },
+ {
+  "id": 1029,
+  "level": 4,
+  "seq": 33,
+  "ordered": true,
+  "title": "Department Headcounts, Zero Included",
+  "desc": "Show each department with its employee count, including departments with zero employees. Use RIGHT JOIN (departments on the right) and count e.id aliased as <code>employee_count</code>. Order by department.",
+  "concepts": [
+   "RIGHT JOIN",
+   "GROUP BY",
+   "COUNT"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL,\n  city TEXT NOT NULL, manager_id INTEGER);\nCREATE TABLE departments (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  location TEXT NOT NULL, budget INTEGER NOT NULL);",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO departments VALUES\n  (1,'Engineering','Building A',500000),\n  (2,'Marketing','Building B',300000),\n  (3,'HR','Building A',200000),\n  (4,'Sales','Building C',250000),\n  (5,'Support','Building B',150000);",
+  "solution": "SELECT d.name AS department, COUNT(e.id) AS employee_count FROM employees e RIGHT JOIN departments d ON e.department = d.name GROUP BY d.name ORDER BY d.name",
+  "hint": "COUNT(e.id) counts only matched employees, so Support gets 0. COUNT(*) would wrongly give Support a count of 1 for its NULL-extended row."
+ },
+ {
+  "id": 1030,
+  "level": 9,
+  "seq": 25,
+  "ordered": true,
+  "title": "Salary Earned Before You (Frame)",
+  "desc": "Show each employee in hire order with the total salary earned by employees hired before them, aliased as <code>salary_before</code> (0 for the first hire). Use a frame ending 1 PRECEDING so you never count yourself. Order by hire_date, then id.",
+  "concepts": [
+   "window function",
+   "frame clause"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
+  "solution": "SELECT name, hire_date, COALESCE(SUM(salary) OVER (ORDER BY hire_date, id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS salary_before FROM employees ORDER BY hire_date, id",
+  "hint": "ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING frames every row before the current one. The first row's frame is empty so SUM is NULL — COALESCE turns that into 0."
+ },
+ {
+  "id": 1031,
+  "level": 9,
+  "seq": 26,
+  "ordered": true,
+  "title": "Your Salary Plus the Next Two",
+  "desc": "Ordered by salary ascending, show each employee with the sum of their salary and the next two higher salaries, aliased as <code>next_three_sum</code>. Use a ROWS frame from CURRENT ROW to 2 FOLLOWING. Order by salary.",
+  "concepts": [
+   "window function",
+   "frame clause"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\n",
+  "solution": "SELECT name, salary, SUM(salary) OVER (ORDER BY salary ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) AS next_three_sum FROM employees ORDER BY salary",
+  "hint": "The frame slides with each row: CURRENT ROW to 2 FOLLOWING includes yourself and the next two in salary order. The top two earners have smaller frames."
+ },
+ {
+  "id": 1032,
+  "level": 10,
+  "seq": 23,
+  "ordered": true,
+  "title": "Monthly Revenue Report",
+  "desc": "Using orders, show each month with its total revenue aliased as <code>revenue</code>, its order count aliased as <code>order_count</code>, and average order value aliased as <code>avg_amount</code> (rounded to 2 places). The month column is <code>month</code>, from strftime('%Y-%m', order_date). Order by month.",
+  "concepts": [
+   "GROUP BY",
+   "strftime",
+   "SUM",
+   "COUNT"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO orders VALUES\n  (1,1,'Widget',500,'2024-01-10'),\n  (2,1,'Gadget',1200,'2024-02-15'),\n  (3,3,'Widget',300,'2024-01-20'),\n  (4,3,'Gadget',800,'2024-03-01'),\n  (5,6,'Tool',450,'2024-03-15'),\n  (6,6,'Widget',600,'2024-02-28'),\n  (7,5,'Gadget',1500,'2024-01-05'),\n  (8,9,'Tool',350,'2024-03-20');\n",
+  "solution": "SELECT strftime('%Y-%m', order_date) AS month, ROUND(SUM(amount), 2) AS revenue, COUNT(*) AS order_count, ROUND(AVG(amount), 2) AS avg_amount FROM orders GROUP BY strftime('%Y-%m', order_date) ORDER BY month",
+  "hint": "Group by the strftime('%Y-%m', order_date) expression. Revenue is SUM(amount) per month; order_count is COUNT(*); avg_amount is ROUND(AVG(amount), 2)."
+ },
+ {
+  "id": 1033,
+  "level": 10,
+  "seq": 24,
+  "ordered": true,
+  "title": "Everyone's Biggest Order",
+  "desc": "For each employee who has placed orders, show their single biggest order: name, product, amount and order_date. Use a CTE with ROW_NUMBER() OVER (PARTITION BY employee) and keep rank 1. Order by amount descending.",
+  "concepts": [
+   "CTE",
+   "window function",
+   "ROW_NUMBER"
+  ],
+  "schema": "CREATE TABLE employees (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT NOT NULL,\n  salary INTEGER NOT NULL, hire_date TEXT NOT NULL, city TEXT NOT NULL,\n  manager_id INTEGER);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL,\n  product TEXT NOT NULL, amount REAL NOT NULL,\n  order_date TEXT NOT NULL);\n",
+  "data": "INSERT INTO employees VALUES\n  (1,'Alice','Engineering',85000,'2020-01-15','New York',6),\n  (2,'Bob','Marketing',65000,'2019-03-22','Chicago',5),\n  (3,'Charlie','Engineering',92000,'2018-07-01','New York',6),\n  (4,'Diana','HR',58000,'2021-06-10','Boston',7),\n  (5,'Eve','Marketing',72000,'2020-11-30','Chicago',NULL),\n  (6,'Frank','Engineering',95000,'2017-02-14','San Francisco',NULL),\n  (7,'Grace','HR',61000,'2019-09-05','Boston',NULL),\n  (8,'Hank','Sales',55000,'2022-01-20','New York',9),\n  (9,'Ivy','Sales',67000,'2020-04-18','Chicago',NULL),\n  (10,'Jack','Engineering',88000,'2021-08-25','San Francisco',6);\nINSERT INTO orders VALUES\n  (1,1,'Widget',500,'2024-01-10'),\n  (2,1,'Gadget',1200,'2024-02-15'),\n  (3,3,'Widget',300,'2024-01-20'),\n  (4,3,'Gadget',800,'2024-03-01'),\n  (5,6,'Tool',450,'2024-03-15'),\n  (6,6,'Widget',600,'2024-02-28'),\n  (7,5,'Gadget',1500,'2024-01-05'),\n  (8,9,'Tool',350,'2024-03-20');\n",
+  "solution": "WITH ranked AS (SELECT e.name AS name, o.product, o.amount, o.order_date, ROW_NUMBER() OVER (PARTITION BY o.employee_id ORDER BY o.amount DESC) AS rn FROM orders o JOIN employees e ON e.id = o.employee_id) SELECT name, product, amount, order_date FROM ranked WHERE rn = 1 ORDER BY amount DESC",
+  "hint": "Rank each employee's orders by amount descending inside the partition; the outer query keeps rn = 1. Employees without orders never enter the CTE."
  }
 ]

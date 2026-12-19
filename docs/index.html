@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL Master Game</title>
-<meta name="description" content="SQL Master — practice SQL with 277 interactive problems across 10 levels, graded instantly in your browser against a real SQLite engine. No signup, no install.">
+<meta name="description" content="SQL Master — practice SQL with 286 interactive problems across 10 levels, graded instantly in your browser against a real SQLite engine. No signup, no install.">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SQL Master — 277 interactive SQL problems">
+<meta property="og:title" content="SQL Master — 286 interactive SQL problems">
 <meta property="og:description" content="From SELECT * to recursive CTEs and window functions: write real SQL, get graded instantly in your browser.">
 <meta property="og:url" content="https://alisubayti.github.io/SQL-Master/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SQL Master — 277 interactive SQL problems">
-<meta name="twitter:description" content="Write real SQL, get graded instantly in your browser. 10 levels, 277 problems, no signup.">
+<meta name="twitter:title" content="SQL Master — 286 interactive SQL problems">
+<meta name="twitter:description" content="Write real SQL, get graded instantly in your browser. 10 levels, 286 problems, no signup.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 <script src="sql-wasm.js"></script>
 <style>
@@ -438,6 +438,11 @@ async function init() {
       '<button class="nb" onclick="location.reload()">Retry</button>';
     return;
   }
+  // Drop solved ids that no longer exist (e.g. replaced problems) so
+  // progress counts can never exceed the problem total.
+  const knownIds = new Set(PROBLEMS.map(p => p.id));
+  const keptSolved = [...solved].filter(id => knownIds.has(id));
+  if (keptSolved.length !== solved.size) { solved = new Set(keptSolved); storeJSON('sql_master_solved', [...solved]); }
   document.getElementById('tot').textContent = PROBLEMS.length;
   updateProgress();
   renderLevels();
