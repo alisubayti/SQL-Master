@@ -17,5 +17,5 @@ jobs:
           node-version: '20'
       - name: Install sql.js for JS parity test
         run: npm install --no-save --no-package-lock sql.js@1.14.1
-      - name: Run parity verifier (Python + JS engines, all 298 problems)
+      - name: Run parity verifier (Python + JS engines, all 310 problems)
         run: python3 verify_parity.py --require-js

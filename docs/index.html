@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL Master Game</title>
-<meta name="description" content="SQL Master — practice SQL with 298 interactive problems across 10 levels, graded instantly in your browser against a real SQLite engine. No signup, no install.">
+<meta name="description" content="SQL Master — practice SQL with 310 interactive problems across 10 levels, graded instantly in your browser against a real SQLite engine. No signup, no install.">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SQL Master — 298 interactive SQL problems">
+<meta property="og:title" content="SQL Master — 310 interactive SQL problems">
 <meta property="og:description" content="From SELECT * to recursive CTEs and window functions: write real SQL, get graded instantly in your browser.">
 <meta property="og:url" content="https://alisubayti.github.io/SQL-Master/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SQL Master — 298 interactive SQL problems">
-<meta name="twitter:description" content="Write real SQL, get graded instantly in your browser. 10 levels, 298 problems, no signup.">
+<meta name="twitter:title" content="SQL Master — 310 interactive SQL problems">
+<meta name="twitter:description" content="Write real SQL, get graded instantly in your browser. 10 levels, 310 problems, no signup.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 <script src="sql-wasm.js"></script>
 <style>
@@ -38,7 +38,7 @@ body{background:#0d1117;color:#c9d1d9;font:14px/1.5 -apple-system,BlinkMacSystem
 .lb .badge{position:absolute;top:11px;right:13px;font-size:0.72em;font-weight:600;color:#9aa5b1}
 .lb .badge.done{color:#3fb950}
 .lb.v1{--c:#3fb950}.lb.v2{--c:#58a6ff}.lb.v3{--c:#d29922}.lb.v4{--c:#bc8cff}.lb.v5{--c:#f85149}
-.lb.v6{--c:#56d364}.lb.v7{--c:#f97583}.lb.v8{--c:#79c0ff}.lb.v9{--c:#ffa657}.lb.v10{--c:#ffd33d}.lb.v11{--c:#f778ba}
+.lb.v6{--c:#56d364}.lb.v7{--c:#f97583}.lb.v8{--c:#79c0ff}.lb.v9{--c:#ffa657}.lb.v10{--c:#ffd33d}.lb.v11{--c:#f778ba}.lb.v12{--c:#56d4dd}
 
 /* Problem-number grid (persistent, replaces concept chips and jump) */
 .pg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
@@ -115,7 +115,7 @@ button.sw-hdr{font:inherit;width:100%;text-align:left}
 /* Level intro card */
 .introCard{background:#161b22;border:1px solid #30363d;border-left:3px solid var(--c,#58a6ff);border-radius:8px;padding:14px;margin-bottom:10px}
 .introCard.v1{--c:#3fb950}.introCard.v2{--c:#58a6ff}.introCard.v3{--c:#d29922}.introCard.v4{--c:#bc8cff}.introCard.v5{--c:#f85149}
-.introCard.v6{--c:#56d364}.introCard.v7{--c:#f97583}.introCard.v8{--c:#79c0ff}.introCard.v9{--c:#ffa657}.introCard.v10{--c:#ffd33d}.introCard.v11{--c:#f778ba}
+.introCard.v6{--c:#56d364}.introCard.v7{--c:#f97583}.introCard.v8{--c:#79c0ff}.introCard.v9{--c:#ffa657}.introCard.v10{--c:#ffd33d}.introCard.v11{--c:#f778ba}.introCard.v12{--c:#56d4dd}
 .dml-badge{display:inline-block;margin-top:8px;background:#2a1512;border:1px solid #f778ba;color:#ffa3d7;border-radius:999px;padding:3px 10px;font-size:0.78em}
 .introCard h2{font-size:1.05em;color:#e6edf3;margin-bottom:8px}
 .introCard h3{font-size:0.85em;color:var(--c);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
@@ -385,6 +385,7 @@ const LEVEL_META = [
   {n:9, t:'Window Functions', d:'ROW_NUMBER, RANK, NTILE, LEAD/LAG, running totals', cls:'v9'},
   {n:10, t:'Capstone', d:'Conditional aggregation, pivots, mixed concepts', cls:'v10'},
   {n:11, t:'Modify Data (DML)', d:'INSERT, UPDATE, DELETE — graded on final table state', cls:'v11'},
+  {n:12, t:'Library Domain', d:'Books, members & loans — same SQL, new tables', cls:'v12'},
 ];
 
 // Per-level teaching cards: syntax pattern + a worked example + (where the
@@ -467,6 +468,13 @@ const LEVEL_INTRO = {
     "sql": "UPDATE employees\nSET salary = ROUND(salary * 1.05)\nWHERE department = 'Engineering';",
     "note": "Every Run starts from a fresh copy of the original data, and grading compares the FINAL contents of the target table — experiment freely, then leave the table exactly as the task describes. Multi-statement answers are fine here: separate them with semicolons.",
     "pg": "Postgres/MySQL offer RETURNING to inspect changed rows (SQLite supports it too); MySQL also has UPDATE ... JOIN, which SQLite lacks — use correlated subqueries instead."
+  },
+  "12": {
+    "syntax": "-- the library schema (present in every Level 12 problem)\nmembers(id, name, city, joined_date)\nbooks(id, title, author, genre, published_year)\nloans(id, book_id, member_id, loan_date, due_date, returned_date)\n\n-- loans.returned_date IS NULL means the book is still out.\n-- Join through loans to reach members and books:",
+    "schema": "members · books · loans — one connected little database",
+    "sql": "SELECT b.title, m.name AS member, l.due_date\nFROM loans l\nJOIN books b ON b.id = l.book_id\nJOIN members m ON m.id = l.member_id\nWHERE l.returned_date IS NULL\nORDER BY l.due_date;",
+    "note": "Same SQL you already know — new names. loans is the bridge table: member_id reaches members, book_id reaches books. Dates are ISO text, so comparisons like due_date < '2025-01-01' sort and filter correctly.",
+    "pg": "Postgres would type these as real DATE columns (typed arithmetic instead of text comparisons), and RETURNING works on the final UPDATE."
   }
 };
 

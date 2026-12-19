@@ -4875,5 +4875,205 @@
   "data": "INSERT INTO assigned_tasks VALUES\n  (1,'Update login page',3,8.0,0),\n  (2,'Fix API bug',1,4.0,1),\n  (3,'Write tests',NULL,NULL,0),\n  (4,'Refactor auth',6,12.0,0),\n  (5,'Design review',2,NULL,1),\n  (6,'Deploy v2',NULL,16.0,0),\n  (7,'Performance audit',9,6.0,0),\n  (8,'Code review',NULL,NULL,1),\n  (9,'Server migration',6,20.0,0),\n  (10,'Documentation',5,NULL,1);",
   "solution": "DELETE FROM assigned_tasks WHERE completed = 1 AND assignee_id IS NULL; UPDATE assigned_tasks SET hours_budget = COALESCE(hours_budget, 10) WHERE assignee_id IS NULL",
   "hint": "Run both statements separated by ';'. Step 2's COALESCE(hours_budget, 10) only fills NULL budgets; existing budgets stay."
+ },
+ {
+  "id": 1046,
+  "level": 12,
+  "seq": 1,
+  "ordered": true,
+  "title": "Fiction Books",
+  "desc": "Show the title and author of every Fiction book, ordered by title.",
+  "concepts": [
+   "SELECT",
+   "WHERE",
+   "ORDER BY"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT title, author FROM books WHERE genre = 'Fiction' ORDER BY title",
+  "hint": "Filter books with WHERE genre = 'Fiction', then ORDER BY title."
+ },
+ {
+  "id": 1047,
+  "level": 12,
+  "seq": 2,
+  "ordered": true,
+  "title": "Recent Books",
+  "desc": "Show books published in 2020 or later: title and published_year. Order by published_year descending, then title.",
+  "concepts": [
+   "WHERE",
+   "ORDER BY"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT title, published_year FROM books WHERE published_year >= 2020 ORDER BY published_year DESC, title",
+  "hint": "WHERE published_year >= 2020 keeps recent books; ORDER BY published_year DESC, title sorts newest first with alphabetical ties."
+ },
+ {
+  "id": 1048,
+  "level": 12,
+  "seq": 3,
+  "ordered": true,
+  "title": "Prolific Authors",
+  "desc": "Show authors with at least 2 books in the library, with their book count aliased as <code>book_count</code>. Order by book_count descending, then author.",
+  "concepts": [
+   "GROUP BY",
+   "HAVING",
+   "COUNT"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT author, COUNT(*) AS book_count FROM books GROUP BY author HAVING COUNT(*) >= 2 ORDER BY book_count DESC, author",
+  "hint": "GROUP BY author collapses books per author; HAVING COUNT(*) >= 2 keeps only prolific ones (WHERE cannot filter aggregates)."
+ },
+ {
+  "id": 1049,
+  "level": 12,
+  "seq": 4,
+  "ordered": true,
+  "title": "Who Borrowed What",
+  "desc": "Show who borrowed what: member name aliased as <code>member</code>, book title, and loan_date, for every loan. Order by loan_date, then member.",
+  "concepts": [
+   "JOIN",
+   "ORDER BY"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT m.name AS member, b.title, l.loan_date FROM loans l JOIN members m ON m.id = l.member_id JOIN books b ON b.id = l.book_id ORDER BY l.loan_date, m.name",
+  "hint": "loans carries both foreign keys: JOIN members ON m.id = l.member_id and books ON b.id = l.book_id — three tables, two joins."
+ },
+ {
+  "id": 1050,
+  "level": 12,
+  "seq": 5,
+  "ordered": true,
+  "title": "Members Who Never Borrowed",
+  "desc": "Show the names of members who have never borrowed a book, ordered by name.",
+  "concepts": [
+   "LEFT JOIN",
+   "IS NULL"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT m.name FROM members m LEFT JOIN loans l ON l.member_id = m.id WHERE l.id IS NULL ORDER BY m.name",
+  "hint": "LEFT JOIN keeps every member; members with no loans get NULL loan columns. WHERE l.id IS NULL isolates exactly them."
+ },
+ {
+  "id": 1051,
+  "level": 12,
+  "seq": 6,
+  "ordered": true,
+  "title": "Still Out",
+  "desc": "Show books that are still out on loan: title, borrower name aliased as <code>member</code>, and due_date. Order by due_date.",
+  "concepts": [
+   "JOIN",
+   "IS NULL",
+   "ORDER BY"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT b.title, m.name AS member, l.due_date FROM loans l JOIN books b ON b.id = l.book_id JOIN members m ON m.id = l.member_id WHERE l.returned_date IS NULL ORDER BY l.due_date",
+  "hint": "Still out means returned_date IS NULL. Join loans to books (title) and members (borrower) to label the rows."
+ },
+ {
+  "id": 1052,
+  "level": 12,
+  "seq": 7,
+  "ordered": true,
+  "title": "Loans per Member, Zero Included",
+  "desc": "Show each member with their loan count aliased as <code>loan_count</code>, including members who have never borrowed. Order by loan_count descending, then member name.",
+  "concepts": [
+   "LEFT JOIN",
+   "GROUP BY",
+   "COUNT"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT m.name AS name, COUNT(l.id) AS loan_count FROM members m LEFT JOIN loans l ON l.member_id = m.id GROUP BY m.name ORDER BY loan_count DESC, m.name",
+  "hint": "LEFT JOIN + GROUP BY m.name, counting l.id (not COUNT(*)) so members with no loans count 0 instead of 1."
+ },
+ {
+  "id": 1053,
+  "level": 12,
+  "seq": 8,
+  "ordered": true,
+  "title": "Fiction and Sci-Fi Readers",
+  "desc": "Show the names of members who have borrowed BOTH a Fiction book and a Sci-Fi book. Use INTERSECT on the two borrower lists. Order by name.",
+  "concepts": [
+   "INTERSECT",
+   "JOIN"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT m.name FROM members m JOIN loans l ON l.member_id = m.id JOIN books b ON b.id = l.book_id WHERE b.genre = 'Fiction' INTERSECT SELECT m.name FROM members m JOIN loans l ON l.member_id = m.id JOIN books b ON b.id = l.book_id WHERE b.genre = 'Sci-Fi' ORDER BY name",
+  "hint": "Build each genre's borrower-name list with the same joins, then INTERSECT them. The final ORDER BY applies to the whole compound query."
+ },
+ {
+  "id": 1054,
+  "level": 12,
+  "seq": 9,
+  "ordered": true,
+  "title": "Overdue at New Year",
+  "desc": "As of 2025-01-01, which loans are overdue? Show title, borrower aliased as <code>member</code>, and due_date for loans still out whose due_date is before '2025-01-01'. Order by due_date.",
+  "concepts": [
+   "JOIN",
+   "IS NULL",
+   "WHERE"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT b.title, m.name AS member, l.due_date FROM loans l JOIN books b ON b.id = l.book_id JOIN members m ON m.id = l.member_id WHERE l.returned_date IS NULL AND l.due_date < '2025-01-01' ORDER BY l.due_date",
+  "hint": "Overdue at a fixed date = returned_date IS NULL AND due_date < '2025-01-01'. Loan 13 (due 2025-01-03) is still out but NOT overdue yet — the date filter excludes it."
+ },
+ {
+  "id": 1055,
+  "level": 12,
+  "seq": 10,
+  "ordered": true,
+  "title": "Latest Loan per Member",
+  "desc": "For each member who has borrowed, show their most recent loan: member name aliased as <code>member</code>, book title, and loan_date. Use a CTE with ROW_NUMBER() OVER (PARTITION BY member ORDER BY loan_date DESC) and keep rank 1. Order by member.",
+  "concepts": [
+   "CTE",
+   "window function",
+   "ROW_NUMBER"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "WITH ranked AS (SELECT m.name AS member, b.title, l.loan_date, ROW_NUMBER() OVER (PARTITION BY l.member_id ORDER BY l.loan_date DESC) AS rn FROM loans l JOIN members m ON m.id = l.member_id JOIN books b ON b.id = l.book_id) SELECT member, title, loan_date FROM ranked WHERE rn = 1 ORDER BY member",
+  "hint": "Rank each member's loans newest-first inside their partition, then filter rn = 1 outside. Members with no loans never enter the ranking."
+ },
+ {
+  "id": 1056,
+  "level": 12,
+  "seq": 11,
+  "ordered": true,
+  "title": "Returned vs Still Out by Genre",
+  "desc": "Pivot loans by genre: for each genre show how many loans are returned (aliased <code>returned_count</code>) and how many are still out (aliased <code>still_out_count</code>). Use conditional aggregation. Order by genre.",
+  "concepts": [
+   "GROUP BY",
+   "CASE",
+   "pivot"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "SELECT b.genre, SUM(CASE WHEN l.returned_date IS NOT NULL THEN 1 ELSE 0 END) AS returned_count, SUM(CASE WHEN l.returned_date IS NULL THEN 1 ELSE 0 END) AS still_out_count FROM loans l JOIN books b ON b.id = l.book_id GROUP BY b.genre ORDER BY b.genre",
+  "hint": "CASE inside SUM turns one GROUP BY into two counts: WHEN returned_date IS NOT NULL adds 1 to returned_count, WHEN IS NULL adds 1 to still_out_count."
+ },
+ {
+  "id": 1057,
+  "level": 12,
+  "seq": 12,
+  "ordered": false,
+  "title": "Mark Loan 5 Returned",
+  "desc": "Loan 5 (Maya Patel's Glass Observatory) was returned on '2025-01-15'. Update its returned_date accordingly.",
+  "concepts": [
+   "UPDATE"
+  ],
+  "schema": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL,\n  joined_date TEXT NOT NULL);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,\n  genre TEXT NOT NULL, published_year INTEGER NOT NULL);\nCREATE TABLE loans (\n  id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, member_id INTEGER NOT NULL,\n  loan_date TEXT NOT NULL, due_date TEXT NOT NULL, returned_date TEXT);",
+  "data": "INSERT INTO members VALUES\n  (1,'Omar Haddad','Riyadh','2023-01-10'),\n  (2,'Sara Nasser','Jeddah','2023-03-15'),\n  (3,'Liam Chen','Austin','2022-11-05'),\n  (4,'Maya Patel','London','2024-02-01'),\n  (5,'Jonas Berg','Berlin','2023-07-20'),\n  (6,'Aisha Khan','Dubai','2024-05-12'),\n  (7,'Tom Wright','Chicago','2022-08-30'),\n  (8,'Nora Ali','Cairo','2024-09-18');\nINSERT INTO books VALUES\n  (1,'The Silent Library','Elena Morozova','Fiction',2019),\n  (2,'Dunes of Kepler','Arjun Mehta','Sci-Fi',2021),\n  (3,'A Brief History of Maps','Helen Park','History',2018),\n  (4,'The Glass Observatory','Elena Morozova','Fiction',2022),\n  (5,'Salt and Cinder','Marco Ruiz','Fiction',2024),\n  (6,'Orbits','Arjun Mehta','Sci-Fi',2016),\n  (7,'Empires of the Steppe','Helen Park','History',2020),\n  (8,'The Clockwork Garden','Ivy Zhang','Sci-Fi',2023),\n  (9,'Wintering','Marco Ruiz','Fiction',2015),\n  (10,'The Cartographer''s Daughter','Helen Park','History',2024);\nINSERT INTO loans VALUES\n  (1,1,1,'2024-01-05','2024-01-19','2024-01-18'),\n  (2,2,1,'2024-02-01','2024-02-15',NULL),\n  (3,3,3,'2024-03-10','2024-03-24','2024-03-20'),\n  (4,6,3,'2024-04-01','2024-04-15',NULL),\n  (5,4,4,'2024-05-05','2024-05-19',NULL),\n  (6,8,4,'2024-06-01','2024-06-15','2024-06-14'),\n  (7,7,5,'2024-07-01','2024-07-15','2024-07-15'),\n  (8,9,2,'2024-08-01','2024-08-15','2024-08-10'),\n  (9,5,2,'2024-09-01','2024-09-15','2024-09-12'),\n  (10,10,5,'2024-10-01','2024-10-15',NULL),\n  (11,1,1,'2024-11-01','2024-11-15','2024-11-10'),\n  (12,3,4,'2024-12-01','2024-12-15',NULL),\n  (13,7,3,'2024-12-20','2025-01-03',NULL),\n  (14,6,5,'2024-12-10','2024-12-24',NULL)",
+  "solution": "UPDATE loans SET returned_date = '2025-01-15' WHERE id = 5",
+  "hint": "UPDATE loans SET returned_date = '2025-01-15' WHERE id = 5 — the WHERE clause limits the change to that one loan.",
+  "dml": true,
+  "target_table": "loans"
  }
 ]
